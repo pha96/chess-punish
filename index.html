@@ -99,13 +99,30 @@ button.b:disabled{opacity:.5;cursor:default}
 ul.take{margin:6px 0 0;padding-left:20px;max-width:66ch}
 ul.take li{margin-bottom:6px}
 .legend{font-size:.84rem;color:var(--muted)}
+/* Thumb bar: on phones the current actions stay pinned to the bottom of the screen. */
+.dock{display:none}
 @media (max-width:860px){
-  main{grid-template-columns:minmax(0,1fr)}
-  .boardcol{max-width:560px;width:100%;margin:0 auto}
-  .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .method{grid-template-columns:minmax(0,1fr)}
+  /* Phone order: title, lesson chips, board, coach text, move list, then the three questions. */
+  .wrap{gap:12px;padding:12px 16px 132px}
+  header p{display:none}
+  header h1{font-size:1.3rem;margin:0}
+  .method{grid-template-columns:minmax(0,1fr);order:3}
+  .strip{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 16px;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+  .strip::-webkit-scrollbar{display:none}
+  .strip button{flex:0 0 auto;width:150px;scroll-snap-align:start;padding:6px 10px}
+  main{grid-template-columns:minmax(0,1fr);gap:12px;max-width:560px;width:100%;margin:0 auto}
+  .boardcol{display:contents}
+  .board{order:1}.panel{order:2}.under{order:3}.moves{order:4}
+  .panel .fb:not(.hintbox){order:-1}
+  .panel .btns{display:none}
+  .card{padding:14px}
+  .dock{display:flex;flex-direction:column;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.35);padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+  .dock:empty{display:none}
+  .dock .st{display:flex;align-items:center;gap:8px;font:600 .9rem var(--f-display);min-width:0}
+  .dock .st span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dock .row{display:flex;gap:8px}
+  .dock .row button{flex:1 1 0;min-width:0;padding:12px 8px}
 }
-@media (max-width:420px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:14px}}
 </style>
 </head>
 <body>
@@ -132,6 +149,7 @@ ul.take li{margin-bottom:6px}
     <section class="panel" id="panel" aria-live="polite"></section>
   </main>
 </div>
+<div class="dock" id="dock"></div>
 
 <script id="lessons">
 /* Lesson texts. Each step's "good" is the taught move; "accept" are equally strong moves; "notes" explain specific wrong moves.
@@ -1436,13 +1454,15 @@ async function replayOpening(){
 }
 
 /* ---------- rendering ---------- */
+var stripShown=-1;
 function renderStrip(){
   var h="";
   L.forEach(function(l,i){
     var d=S.done[l.meta.id];
     h+='<button type="button" data-li="'+i+'" aria-current="'+(i===S.li)+'"><span class="n"><span class="dot '+l.meta.you+'"></span>Bài '+(i+1)+(d?' <span class="done">✓</span>':'')+'</span><span class="t">'+esc(l.meta.title)+'</span></button>';
   });
-  $("strip").innerHTML=h;
+  var st=$("strip"),x=st.scrollLeft;st.innerHTML=h;st.scrollLeft=x;
+  if(stripShown!==S.li){stripShown=S.li;var c=st.querySelector('[aria-current="true"]');if(c&&st.scrollWidth>st.clientWidth)st.scrollLeft=c.offsetLeft-st.offsetLeft-16;}
 }
 function renderBoard(){
   var flip=you()==="b",h="",tg={},canMove=S.phase==="ask";
@@ -1490,7 +1510,18 @@ function stepsBar(){
   for(var i=0;i<n;i++)h+='<i class="'+(i<k?"on":i===k?"now":"")+'"></i>';
   return h+'</span>';
 }
-function renderPanel(){
+function renderPanel(){renderPanelInner();syncDock();}
+/* Copy the active buttons (and the verdict, if any) into the phone thumb bar. */
+function syncDock(){
+  var groups=$("panel").querySelectorAll(".btns"),g=groups[groups.length-1],h="";
+  if(g){
+    var badge=$("panel").querySelector(".fb:not(.hintbox) .badge"),mv=$("panel").querySelector(".fb h3");
+    if(badge&&mv)h+='<div class="st fb '+S.fb.g+'" style="background:none;border:0"><span class="badge">'+esc(badge.textContent)+'</span><span>'+esc(mv.textContent)+'</span></div>';
+    h+='<div class="row">'+g.innerHTML+'</div>';
+  }
+  $("dock").innerHTML=h;
+}
+function renderPanelInner(){
   var c=cur(),m=c.meta,h="";
   var side=m.you==="w"?"Bạn cầm Trắng":"Bạn cầm Đen";
   if(S.phase==="done"){
@@ -1554,7 +1585,7 @@ $("board").addEventListener("pointerup",function(e){
 $("board").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var sq=sqOf(e.target);if(sq){e.preventDefault();pick(sq);}}});
 $("strip").addEventListener("click",function(e){var b=e.target.closest("[data-li]");if(b)openLesson(+b.getAttribute("data-li"));});
 $("showThreats").addEventListener("change",renderBoard);
-$("panel").addEventListener("click",function(e){
+document.addEventListener("click",function(e){
   var b=e.target.closest("[data-act]");if(!b||b.disabled)return;
   var a=b.getAttribute("data-act");
   if(a==="hint"){S.hintLv=Math.min(2,S.hintLv+1);render();}
