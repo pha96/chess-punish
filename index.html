@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phản đòn khai cuộc</title>
+<meta name="claude:search" content="Bài học cờ vua tương tác bằng tiếng Việt cho kỳ thủ 1000–1400 Elo: cách phản đòn khi đối thủ tấn công vội trong khai cuộc. Người học đi nước trên bàn cờ qua sáu tình huống (Hậu ra sớm, Fried Liver, Jerome, Englund, Stafford, Mã g5) và được giải thích vì sao từng nước sai bị trừng phạt. Chess opening counterattack trainer, puzzle, luyện khai cuộc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600;700&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a lesson strip on top, then board (left) and coach panel (right); one column on phones.
+   One dark theme by choice, with the green-and-cream board colours chess players know. */
+:root{
+  color-scheme:dark;
+  --bg:#302e2b; --surface:#262421; --ink:#f3f2f0; --muted:#b4b2ae; --line:#3d3a37;
+  --accent:#81b64c; --accent-ink:#ffffff; --accent-deep:#45753c; --accent-soft:#36432a;
+  --sq-light:#ebecd0; --sq-dark:#739552; --sq-last:#ffff33; --sq-sel:#ffff33; --arrow:#ffaa00;
+  --good:#81b64c; --good-bg:#2b3722; --warn:#f7c631; --warn-bg:#3b351d; --bad:#fa412d; --bad-bg:#40231e; --info:#6ea8d8; --info-bg:#22303b;
+  --badge-ink:#1d1c1a;
+  --piece-w:#f9f9f9; --piece-w-edge:#2b2927; --piece-b:#454341; --piece-b-edge:#131211;
+  --f-display:"Lexend","Be Vietnam Pro",system-ui,sans-serif;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-piece:"Noto Sans Symbols 2","Apple Symbols","Segoe UI Symbol","DejaVu Sans",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:18px}
+header h1{font-family:var(--f-display);font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:68ch}
+.method{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none;counter-reset:q}
+.method li{counter-increment:q;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 44px;position:relative;font-size:.92rem}
+.method li::before{content:counter(q);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--badge-ink);font:600 .8rem/22px var(--f-display);text-align:center}
+.method b{display:block;font-family:var(--f-display);font-weight:600}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.strip button{font:inherit;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}
+.strip button:hover{border-color:var(--accent)}
+.strip button[aria-current="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
+.strip .n{font:600 .72rem var(--f-display);color:var(--muted);display:flex;align-items:center;gap:6px}
+.strip .t{font:600 .88rem/1.25 var(--f-display)}
+.dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);display:inline-block;flex:none}
+.dot{border-color:var(--muted)}.dot.w{background:#f9f9f9}.dot.b{background:#111}
+.done{color:var(--good);font-weight:700}
+main{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:22px;align-items:start}
+.boardcol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.board{position:relative;width:100%;aspect-ratio:1;container-type:inline-size;border-radius:4px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.3);touch-action:none;user-select:none;-webkit-user-select:none}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;height:100%}
+.sq{position:relative;border:0;padding:0;margin:0;display:flex;align-items:center;justify-content:center;cursor:default;background:var(--sq-light)}
+.sq.d{background:var(--sq-dark)}
+.sq.last{box-shadow:inset 0 0 0 100px color-mix(in srgb,var(--sq-last) 50%,transparent)}
+.sq.sel{box-shadow:inset 0 0 0 100px color-mix(in srgb,var(--sq-sel) 50%,transparent)}
+.sq.hint{box-shadow:inset 0 0 0 .7cqw var(--info)}
+.sq.own{cursor:pointer}
+.sq.tgt{cursor:pointer}
+.sq.tgt::after{content:"";position:absolute;z-index:2;width:32%;height:32%;border-radius:50%;background:rgba(0,0,0,.16)}
+.sq.tgt.cap::after{width:86%;height:86%;background:none;border:1cqw solid rgba(0,0,0,.16)}
+/* Each piece is an SVG glyph placed by its measured ink box, so it sits dead centre in its square. */
+.pc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.pc text{font-family:var(--f-piece);paint-order:stroke;stroke-linejoin:round}
+.pc .w{fill:var(--piece-w);stroke:var(--piece-w-edge);stroke-width:3.4px}
+.pc .b{fill:var(--piece-b);stroke:var(--piece-b-edge);stroke-width:2.6px}
+.co{position:absolute;z-index:2;font:700 2.1cqw var(--f-body);color:var(--sq-dark);pointer-events:none}
+.co.r{left:.7cqw;top:.3cqw}.co.f{right:.8cqw;bottom:.2cqw}
+.sq.d .co{color:var(--sq-light)}
+svg.arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.under{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;font-size:.88rem;color:var(--muted)}
+.under label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.moves{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.9rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.moves .lab{font:600 .72rem var(--f-display);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:block;margin-bottom:2px}
+.moves .cur{background:var(--accent-soft);border-radius:4px;padding:0 3px;font-weight:600}
+.moves .later{opacity:.4}
+.panel{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.eyebrow{font:600 .75rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:6px}
+.card h2{font-family:var(--f-display);font-size:1.25rem;line-height:1.25;margin:0 0 8px;text-wrap:balance}
+.card p{margin:0 0 10px;max-width:66ch}
+.card p:last-child{margin-bottom:0}
+.ask{font-weight:600}
+.steps{display:flex;gap:5px;margin-left:auto}
+.steps i{width:18px;height:5px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--accent)}.steps i.now{background:var(--warn)}
+.fb{border-left:5px solid var(--line)}
+.fb.best,.fb.alt{border-left-color:var(--good);background:var(--good-bg)}
+.fb.ok,.fb.miss,.fb.inacc{border-left-color:var(--warn);background:var(--warn-bg)}
+.fb.blunder,.fb.mate{border-left-color:var(--bad);background:var(--bad-bg)}
+.fb.hintbox{border-left-color:var(--info);background:var(--info-bg)}
+.badge{display:inline-block;font:600 .74rem var(--f-display);padding:2px 9px;border-radius:99px;color:var(--badge-ink);background:var(--muted);letter-spacing:.02em}
+.best .badge,.alt .badge{background:var(--good)}.ok .badge,.miss .badge,.inacc .badge{background:var(--warn)}.blunder .badge,.mate .badge{background:var(--bad)}.hintbox .badge{background:var(--info)}
+.fb h3{font:600 1.05rem/1.3 var(--f-display);margin:6px 0 6px}
+.fb .gap{margin-top:8px}
+.line{font-variant-numeric:tabular-nums;font-weight:600;overflow-wrap:anywhere}
+.small{font-size:.86rem;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button.b{font:600 .92rem var(--f-body);border-radius:9px;padding:9px 14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+button.b:hover{border-color:var(--accent)}
+button.b.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700;box-shadow:0 3px 0 var(--accent-deep);text-shadow:0 1px 0 rgba(0,0,0,.25)}
+button.b:disabled{opacity:.5;cursor:default}
+ul.take{margin:6px 0 0;padding-left:20px;max-width:66ch}
+ul.take li{margin-bottom:6px}
+.legend{font-size:.84rem;color:var(--muted)}
+@media (max-width:860px){
+  main{grid-template-columns:minmax(0,1fr)}
+  .boardcol{max-width:560px;width:100%;margin:0 auto}
+  .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .method{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:420px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Phản đòn khai cuộc</h1>
+    <p>Đối thủ lao lên tấn công khi quân còn chưa ra hết. Sáu tình huống hay gặp ở mức 1000–1400: bạn đi nước trên bàn cờ, tìm nước vừa đỡ đòn vừa đánh trả. Đi sai, bạn sẽ thấy đối thủ trừng phạt thế nào và vì sao.</p>
+  </header>
+  <ol class="method" aria-label="Ba câu hỏi khi bị tấn công sớm">
+    <li><b>Họ dọa gì thật sự?</b>Đếm số quân đánh và số quân giữ ở ô bị nhắm.</li>
+    <li><b>Quân tấn công có treo không?</b>Ăn được, hoặc đuổi được kèm đe dọa, thì làm ngay.</li>
+    <li><b>Nước nào làm được hai việc?</b>Đỡ đòn bằng một nước ra quân hoặc một nước tạo đe dọa lớn hơn.</li>
+  </ol>
+  <nav class="strip" id="strip" aria-label="Danh sách bài"></nav>
+  <main>
+    <div class="boardcol">
+      <div class="board" id="board"><div class="grid" id="grid"></div><svg class="arrows" id="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg></div>
+      <div class="under">
+        <label><input type="checkbox" id="showThreats" checked> Hiện mũi tên đe dọa</label>
+        <span class="legend">K Vua · Q Hậu · R Xe · B Tượng · N Mã</span>
+      </div>
+      <div class="moves" id="moves"></div>
+    </div>
+    <section class="panel" id="panel" aria-live="polite"></section>
+  </main>
+</div>
+
+<script id="lessons">
+/* Lesson texts. Each step's "good" is the taught move; "accept" are equally strong moves; "notes" explain specific wrong moves.
+   Every claim here was checked against Stockfish; ENGINE below holds the score and refutation of every legal move. */
+var LESSONS=[
+{id:"queen",title:"Hậu ra sớm đòi chiếu hết f7",tag:"1.e4 e5 2.Qh5",you:"b",
+ steps:[
+ {prompt:"Trắng đem Hậu ra ngay nước thứ 2. Hậu h5 đang đánh tốt e5 và nhìn về phía f7.",
+  ask:"Giữ tốt e5 thế nào để không lỡ nhịp ra quân?",threats:["h5e5","h5f7"],
+  idea:"Có một quân nhẹ ra đúng ô tự nhiên của nó là giữ được e5.",piece:"b8",good:"Nc6",
+  why:"Mã ra ô tốt nhất của nó và giữ tốt e5. Bạn đỡ đòn bằng một nước phát triển quân, còn Hậu Trắng thì chưa làm được gì.",
+  need:"Tốt e5 đang bị Hậu đánh. Cần giữ nó, tốt nhất bằng một nước đưa quân ra.",
+  notes:{
+   "g6":"Phản xạ đuổi Hậu, nhưng sớm một nước. Qxe5+ chiếu Vua và bắt luôn Xe h8: bạn mất Xe. Phải giữ e5 trước rồi mới g6.",
+   "Nf6":"Đuổi Hậu bằng cách thí tốt e5 (Qxe5+ Be7). Máy cho là chơi được vì Đen ra quân rất nhanh, nhưng bạn kém một tốt và phải biết chơi gambit. Nc6 giữ tốt mà vẫn ra quân.",
+   "d6":"Giữ được e5 và chơi được. Nhưng tốt d6 nhốt Tượng f8, còn Mã b8 vẫn ở nhà. Nc6 làm cùng việc đó bằng một nước ra quân.",
+   "Qe7":"Giữ e5, chơi được, nhưng Hậu đứng chắn đường Tượng f8. Bị động hơn Nc6.",
+   "Qf6":"Giữ e5, nhưng Hậu chiếm mất ô f6 là ô đẹp nhất của Mã g8.",
+   "Ke7":"Vua bước lên giữ tốt và tự chui vào lưới: Qxe5# chiếu hết."}},
+ {prompt:"3.Bc4. Giờ Hậu h5 và Tượng c4 cùng nhắm f7. Trắng dọa Qxf7# chiếu hết ngay nước sau.",
+  ask:"Tìm nước vừa cắt đường Hậu vừa bắt Hậu phải chạy.",threats:["h5f7","c4f7"],
+  idea:"Một con tốt có thể đứng chắn giữa h5 và f7, và từ đó đánh luôn Hậu.",piece:"g7",good:"g6",
+  why:"Tốt g6 cắt đường h5–f7 và đánh Hậu. Trắng mất thêm một nước để chạy Hậu, còn bạn có sẵn ô g7 cho Tượng. Nhớ thứ tự: Nc6 trước để giữ e5, rồi mới g6.",
+  need:"Trắng dọa Qxf7# ngay nước sau. Nước nào không che hoặc giữ f7 là thua lập tức.",
+  notes:{
+   "Nf6":"Nước tự nhiên nhất và sai nặng nhất. Mã đánh Hậu nhưng không che f7: Qxf7# chiếu hết.",
+   "Qe7":"Giữ được f7, chơi được. Nhưng Hậu chắn Tượng f8 và Trắng không phải trả giá gì cho việc ra Hậu sớm. g6 thủ mà còn lấy được một nhịp.",
+   "Qf6":"Giữ f7 và mời đổi Hậu, chơi được. Nhưng Hậu chiếm ô của Mã g8, và bạn chưa bắt Trắng mất nhịp nào.",
+   "Nh6":"Mã giữ được f7 nhưng đứng ở biên; sau d3 Tượng c1 nhắm thẳng vào nó. Thủ thuần túy.",
+   "d5":"Thí tốt mở đường, nhưng không đủ: Bxd5 và f7 vẫn bị dọa, bạn kém một tốt."}},
+ {prompt:"4.Qf3. Hậu lùi một bước và lại dọa Qxf7# theo cột f.",
+  ask:"Che cột f bằng nước nào có ích nhất?",threats:["f3f7","c4f7"],
+  idea:"Che cột f bằng một nước ra quân ở cánh Vua.",piece:"g8",good:"Nf6",
+  why:"Mã chắn cột f, ra đúng ô đẹp nhất và mở đường nhập thành. Trắng đã đi Hậu hai lần; bạn có hai Mã ra trận. Thế chủ động bắt đầu nghiêng về bạn.",
+  need:"Trắng lại dọa Qxf7#. Phải che cột f hoặc giữ f7.",
+  notes:{
+   "Qe7":"Giữ được f7, chơi được. Nhưng Mã g8 vẫn ở nhà và Hậu chắn Tượng f8.",
+   "Qf6":"Mời đổi Hậu, chơi được. Nhưng ô f6 là của Mã, và đổi Hậu là tha cho Trắng.",
+   "f5":"Táo bạo, máy cho là chơi được, nhưng mở toang đường chéo a2–g8 trước Vua bạn. Nf6 chắc hơn nhiều.",
+   "Nh6":"Giữ f7 nhưng Mã ra biên, nơi nó kiểm soát ít ô nhất.",
+   "f6":"Chắn được cột f nhưng lấy mất ô f6 của Mã và làm yếu Vua.",
+   "Nd4":"Đánh Hậu bằng Mã là ý đúng, nhưng sớm một nước. f7 chưa được che: Qxf7# chiếu hết."}},
+ {prompt:"5.Qb3. Hậu đi lần thứ ba, xếp sau Tượng c4 để đánh f7 lần nữa (dọa Bxf7+).",
+  ask:"Giữ f7, hay có đe dọa nào lớn hơn?",threats:["c4f7"],
+  idea:"Hậu b3 và tốt c2 có thể bị cùng một quân Mã tấn công.",piece:"c6",good:"Nd4",
+  why:"Mã nhảy vào trung tâm, đánh Hậu b3 và dọa Nxc2+ bắt Vua lẫn Xe. Trắng không giữ nổi mọi thứ. Nếu Bxf7+ thì Ke7, và cả Hậu lẫn Tượng Trắng cùng bị đánh.",
+  need:"Trắng dọa Bxf7+. Bạn có thể giữ f7, hoặc tạo đe dọa mạnh hơn để Trắng không kịp hưởng lợi.",
+  notes:{
+   "Qe7":"Giữ f7 chắc chắn và bạn vẫn hơn thế vì Trắng chậm ra quân. Nhưng đó là thủ thuần túy; Nd4 thắng quân ngay.",
+   "d5":"Phản công trung tâm tốt: chặn Tượng c4, mở Tượng c8, bạn có lợi thế. Nd4 còn mạnh hơn vì đánh thẳng vào Hậu.",
+   "Nxe4":"Ăn tốt nhưng bỏ f7: Bxf7+ Ke7, Vua bạn kẹt giữa bàn.",
+   "Na5":"Đánh cả Hậu và Tượng, nhưng Bxf7+ Ke7 Qc3! Hậu vừa thoát vừa đánh Mã a5 và tốt e5.",
+   "Bg7":"Ra quân bình thường nhưng quên f7: Bxf7+ ăn tốt kèm chiếu, Vua mất quyền nhập thành.",
+   "d6":"Ra quân bình thường nhưng quên f7: Bxf7+ ăn tốt kèm chiếu, Vua mất quyền nhập thành.",
+   "Bc5":"Ra quân bình thường nhưng quên f7: Bxf7+ ăn tốt kèm chiếu, Vua mất quyền nhập thành."}},
+ {auto:true},
+ {prompt:"Trắng cứ ăn 6.Bxf7+. Vua bạn chỉ có một nước là 6...Ke7 (Hậu b3 giữ Tượng nên không ăn được). Trắng chạy Hậu sang 7.Qc4, vừa né Mã vừa giữ Tượng f7.",
+  ask:"Tượng f7 chỉ còn Hậu c4 bảo vệ. Khai thác thế nào?",threats:[],
+  idea:"Đuổi Hậu khỏi đường chéo c4–f7 bằng một con tốt.",piece:"b7",good:"b5",
+  why:"Tốt b5 đánh Hậu (Qxb5 thì Nxb5). Hậu phải rời đường chéo c4–f7, và Kxf7 ăn Tượng. Bạn hơn hẳn một quân, còn Hậu Trắng sắp phải đi lần thứ năm chỉ để mất một Tượng.",
+  accept:{"c6":"Cũng thắng: c6 chuẩn bị d5 cắt đường Hậu–Tượng, và Tượng f7 không còn lối thoát."},
+  need:"Tượng f7 đang mắc kẹt, chỉ có Hậu c4 giữ. Hãy đuổi hoặc cắt quân bảo vệ đó.",
+  notes:{
+   "Nxc2+":"Bắt Vua lẫn Xe trông hấp dẫn, nhưng Hậu c4 đang canh ô c2: Qxc2 và bạn mất Mã.",
+   "d5":"Đúng ý cắt đường chéo, nhưng Bxd5 và Tượng thoát. Bạn vẫn hơn thế, chỉ là lỡ mất một quân."}}
+ ],
+ end:"Sau 8.Qd3 Kxf7, Đen hơn một Tượng. Trắng đi Hậu năm lần trong tám nước; mỗi lần như vậy bạn có thêm một quân ra trận.",
+ take:["Thứ tự quyết định tất cả: Nc6 (giữ e5), rồi g6 (đuổi Hậu), rồi Nf6 (che f7). Đảo thứ tự là mất Xe hoặc bị chiếu hết.",
+  "Mỗi nước thủ của bạn là một nước ra quân; mỗi nước công của Trắng là một nước đi Hậu.",
+  "Khi quân đã ra đủ, chuyển từ che chắn sang đe dọa lớn hơn (Nd4)."]},
+
+{id:"ng5",title:"Mã nhảy g5 không ai yểm trợ",tag:"Italian · 4.Ng5?",you:"b",
+ steps:[
+ {prompt:"Trắng nhảy Mã lên g5, cùng Tượng c4 nhắm vào f7. Trông đáng sợ, nhưng hãy nhìn kỹ ô g5 trước khi lo phòng thủ.",
+  ask:"Nước nào giải quyết gọn mối đe dọa?",threats:["g5f7","c4f7"],
+  idea:"Đếm xem quân Trắng nào đang bảo vệ Mã g5. Tốt d2 đang che đường của Tượng c1.",piece:"d8",good:"Qxg5",
+  why:"Mã g5 không có quân nào bảo vệ, vì Tượng c1 bị chính tốt d2 chặn. Ăn Mã là xóa luôn mối đe dọa lên f7, hơn hẳn một quân, và Hậu còn nhắm tiếp vào g2.",
+  need:"Mã g5 không được bảo vệ. Mọi nước không ăn nó đều bỏ lỡ một quân cho không.",
+  notes:{
+   "Nh6":"Giữ được f7, nhưng Mã ra biên và bạn bỏ qua một quân Mã cho không. Trắng rút Mã về f3 là hòa vốn.",
+   "Qf6":"Giữ f7 và dọa f2, nhưng chậm một nhịp. Trắng nhập thành, và nếu giờ mới Qxg5 thì d4! vừa mở Tượng c1 đánh Hậu vừa đánh Tượng c5: Trắng gỡ lại quân.",
+   "Qe7":"Giữ f7 chưa đủ: Trắng vẫn Nxf7 và đánh Xe h8. Hậu ăn lại thì Bxf7+, bạn mất Hậu đổi hai quân nhẹ.",
+   "Bxf2+":"Thí Tượng rồi mới Qxg5: được Mã nhưng mất Tượng, chỉ lời một tốt. Ăn thẳng Qxg5 thì lời trọn một Mã.",
+   "d5":"Mở Tượng c8 đánh Mã g5 là đúng tinh thần phản đòn, nhưng ở đây không cần: Mã đang treo, cứ ăn.",
+   "Nf6":"Ra quân nhưng bỏ ngỏ f7: Bxf7+ Ke7, Vua mất quyền nhập thành và bạn kém một tốt. Trong khi Mã g5 đang cho không."}},
+ {prompt:"5.d4! Trắng chưa chịu thua: tốt d4 mở đường cho Tượng c1 đánh Hậu g5, đồng thời đánh Tượng c5. Hai quân của bạn cùng bị tấn công.",
+  ask:"Cứu Hậu thế nào để vẫn giữ thế đánh?",threats:["c1g5","d4c5"],
+  idea:"Đừng chỉ nghĩ tới chạy. Hậu g5 đang nhìn thẳng vào một con tốt không ai giữ ở cánh Vua Trắng.",piece:"g5",good:"Qxg2",
+  why:"Hậu thoát đòn bằng cách ăn tốt g2 và đánh luôn Xe h1. Nếu Trắng ăn Tượng (dxc5) thì Qxh1+ và bạn được Xe. Trắng phải lo Xe trước, không ăn Tượng yên ổn được.",
+  accept:{"Bb4+":"Cũng rất mạnh: Tượng thoát bằng một nước chiếu, Hậu vẫn giữ nguyên các đe dọa (c3 thì Qxg2)."},
+  need:"Cả Hậu g5 lẫn Tượng c5 đang bị đánh. Nước đúng phải cứu Hậu và tạo đe dọa mạnh hơn đe dọa của Trắng.",
+  notes:{
+   "Qg6":"Hậu an toàn và vẫn nhắm g2, e4. Chơi được, nhưng bạn trả lại Tượng c5 (dxc5) và chỉ còn hơn hai tốt thay vì hơn một quân.",
+   "Qe7":"Lùi Hậu bị động: dxc5 và Trắng lấy lại quân. Lợi thế một Mã bốc hơi.",
+   "Qf6":"Lùi Hậu bị động: dxc5 và Trắng lấy lại quân. Lợi thế một Mã bốc hơi.",
+   "Qd8":"Lùi Hậu về nhà: dxc5 và Trắng lấy lại quân. Lợi thế một Mã bốc hơi.",
+   "Qh4":"Giữ Hậu và nhắm e4, f2, nhưng Qf3! che f2 rồi dxc5: bạn trả lại quân, chỉ còn hơn chút ít.",
+   "exd4":"Cứu Tượng nhưng quên Hậu: Bxg5.",
+   "Nxd4":"Cứu Tượng nhưng quên Hậu: Bxg5.",
+   "Bxd4":"Cứu Tượng nhưng quên Hậu: Bxg5.",
+   "Qxc1":"Đổi Hậu lấy Tượng: Qxc1 và bạn mất Hậu."}},
+ {prompt:"6.Rf1. Trắng cứu Xe. Tượng c5 của bạn vẫn bị tốt d4 đánh.",
+  ask:"Giữ nhịp tấn công bằng nước nào?",threats:["d4c5"],
+  idea:"Có một nước chiếu ăn tốt, buộc Trắng phải che Vua.",piece:"g2",good:"Qxe4+",
+  why:"Chiếu và ăn tốt. Trắng phải che Vua (Be2 hoặc Qe2), không có thời gian ăn Tượng c5. Bạn hơn một Mã và hai tốt, sắp ăn tiếp tốt d4, còn Vua Trắng kẹt giữa bàn.",
+  accept:{"Nxd4":"Cũng thắng dễ: Mã ăn tốt, che luôn Tượng c5 và dọa Nxc2+.","exd4":"Cũng thắng dễ: tốt ăn lại và giữ Tượng c5.","Bxd4":"Cũng thắng dễ: Tượng tự cứu bằng cách ăn tốt.","Bb4+":"Cũng thắng dễ: Tượng thoát bằng một nước chiếu.","d5":"Cũng thắng dễ: phản công trung tâm, mở Tượng c8."},
+  need:"Tượng c5 đang bị tốt d4 đánh. Bạn đang hơn một quân: cứu Tượng, tốt nhất là kèm một đe dọa.",
+  notes:{
+   "Qxh2":"Ham tốt biên: dxc5 và Tượng mất. Bạn vẫn hơn tốt, nhưng trả lại quân vô ích.",
+   "Qxf1+":"Thí Hậu lấy Xe không có lý do: Kxf1."}}
+ ],
+ end:"Sau 7.Be2 Nxd4, Đen hơn một Mã và ba tốt. Cuộc tấn công của Trắng kết thúc ngay từ nước thứ 4, khi quân Mã nhảy lên mà không có ai yểm trợ.",
+ take:["Trước khi phòng thủ, hỏi: quân tấn công có được bảo vệ không? Ở mức 1000–1400, câu trả lời thường là không.",
+  "Khi quân mình bị đánh, tìm nước thoát kèm đe dọa (Qxg2 đánh Xe h1) trước khi nghĩ tới lùi.",
+  "Nước chiếu ăn quân lấy được nhịp: đối thủ phải đỡ chiếu, không kịp làm việc khác."]},
+
+{id:"fried",title:"Chặn đòn Fried Liver",tag:"Two Knights · 4.Ng5",you:"b",
+ steps:[
+ {prompt:"Trắng đi Mã lần hai để cùng Tượng c4 đánh f7, dọa Nxf7 bắt Hậu lẫn Xe. Lần này không ăn được Mã g5: Mã f6 của bạn đang chắn đường Hậu d8.",
+  ask:"Không ăn được quân tấn công thì làm gì với quân yểm trợ?",threats:["g5f7","c4f7"],
+  idea:"Chặn đường chéo của Tượng c4 bằng một con tốt trung tâm. Con tốt đó còn đánh luôn Tượng.",piece:"d7",good:"d5",
+  why:"d5 đóng đường chéo c4–f7, đánh Tượng và mở đường cho Tượng c8. Một nước tốt làm ba việc. Trắng phải ăn exd5, và bạn tiếp tục lấy nhịp.",
+  need:"Trắng dọa Nxf7 bắt Hậu và Xe. Không ăn được Mã g5; phải cắt đường Tượng c4 hoặc giữ f7 thật chắc.",
+  notes:{
+   "h6":"Đuổi Mã, nhưng Mã đi luôn tới nơi nó muốn: Nxf7! bắt Hậu và Xe h8.",
+   "d6":"Mở Tượng nhưng không chặn đường chéo c4–f7: Nxf7 bắt Hậu và Xe.",
+   "Be7":"Ra quân nhưng f7 vẫn chỉ có Vua giữ: Nxf7 bắt Hậu và Xe.",
+   "Qe7":"Giữ f7 thêm một lần, nhưng Bxf7+ vẫn ăn được (Qxf7 thì Nxf7 mất Hậu). Vua phải chạy sang d8: mất tốt, mất nhập thành.",
+   "Bc5":"Đây là đòn phản công Traxler: rất sắc nhưng đòi thuộc lý thuyết, sai một nước là thua. Sau Bxf7+ máy chấm Trắng hơn. d5 lành mạnh hơn nhiều.",
+   "Nxe4":"Ăn tốt nhưng bỏ f7: Bxf7+ Ke7 rồi d4, Vua bạn kẹt giữa bàn."}},
+ {prompt:"5.exd5. Trắng ăn tốt, và tốt d5 giờ đánh Mã c6. Phản xạ tự nhiên là ăn lại bằng Mã f6. Đó chính là điều Trắng mong.",
+  ask:"Mã c6 nên đi đâu?",threats:["d5c6"],
+  idea:"Đưa Mã c6 tới ô mà từ đó nó tấn công Tượng c4.",piece:"c6",good:"Na5",
+  why:"Mã tránh đòn và đánh Tượng c4, quân chủ lực của cuộc tấn công. Trắng lại tốn một nước lo Tượng. Bạn kém một tốt, nhưng nước nào của bạn cũng bắt Trắng phải phản ứng.",
+  need:"Mã c6 đang bị tốt d5 đánh và f7 vẫn là điểm yếu. Mã f6 phải ở lại canh; Mã c6 nên chạy tới ô có đe dọa.",
+  notes:{
+   "Nxd5":{cls:"blunder",t:"Nước ăn lại tự nhiên, và là cái bẫy nổi tiếng nhất ở mức này. Mã f6 rời vị trí, f7 hết người che: Nxf7! Kxf7 Qf3+, Vua bạn phải ra e6 để giữ Mã d5 và hứng tấn công giữa bàn. Đó là đòn Fried Liver."},
+   "Nd4":"Một biến lý thuyết thật (biến Fritz), máy cho là chơi được nhưng rất rối. Na5 dễ chơi hơn nhiều.",
+   "b5":"Một biến lý thuyết thật (biến Ulvestad), máy cho là chơi được nhưng rất rối. Na5 dễ chơi hơn nhiều.",
+   "Nb4":"Mã né được nhưng không đánh gì. Trắng nhập thành và yên ổn giữ con tốt thừa.",
+   "h6":"Đuổi Mã lúc này là mời Nxf7! Kxf7 dxc6+: Trắng hơn hai tốt và Vua bạn lộ.",
+   "Qxd5":"Tượng c4 đang canh d5: Bxd5 và bạn mất Hậu."}},
+ {prompt:"6.Bb5+. Tượng né Mã bằng một nước chiếu.",
+  ask:"Che chiếu bằng quân nào?",threats:["b5e8"],
+  idea:"Che bằng tốt, để chính tốt đó đánh lại Tượng. Chấp nhận thí một tốt lấy tốc độ.",piece:"c7",good:"c6",
+  why:"Tốt che chiếu và đánh ngược lại Tượng b5. Bạn thí hẳn một tốt (dxc6 bxc6), đổi lại Tượng Trắng phải chạy tiếp và mọi quân của bạn có đường mở.",
+  accept:{"Bd7":"Cũng là lý thuyết: che chiếu bằng một nước ra quân. Chắc hơn, ít sắc hơn c6."},
+  need:"Vua đang bị chiếu từ b5. Cách che tốt nhất là cách khiến Tượng phải đi tiếp.",
+  notes:{
+   "Nd7":"Che được chiếu nhưng Mã f6 bỏ cánh Vua: Ne6! fxe6 dxe6, Trắng lấy lại quân vì Mã d7 bị ghim.",
+   "Nc6":"Mã quay về đúng ô bị tốt đánh: dxc6 và mất quân.",
+   "Ke7":"Vua tự bước ra giữa bàn và mất quyền nhập thành.",
+   "Qd7":"Che chiếu bằng Hậu: Bxd7+ và mất Hậu."}},
+ {prompt:"7.dxc6. Trắng ăn tốt. Tốt c6 giờ dọa cxb7+ (chiếu mở từ Tượng b5) rồi ăn Tượng c8.",
+  ask:"Ăn lại bằng quân nào?",threats:["c6b7"],
+  idea:"Ăn lại bằng tốt, để tốt đó lại đánh Tượng.",piece:"b7",good:"bxc6",
+  why:"Ăn lại bằng tốt b, và tốt c6 đánh Tượng b5 lần nữa. Đây là lần thứ ba liên tiếp bạn bắt quân Tượng này phải đi.",
+  need:"Tốt c6 dọa cxb7+ chiếu mở rồi ăn Tượng c8. Phải ăn nó ngay.",
+  notes:{
+   "Nxc6":"Ăn lại được và Mã về trung tâm, nhưng Tượng b5 không còn bị đuổi. Trắng có một nước rảnh để củng cố (d3) và giữ tốt thừa. bxc6 giữ được nhịp."}},
+ {prompt:"8.Be2. Tượng lùi về. Đếm lại: Trắng đã đi Tượng bốn lần, Mã hai lần. Mã g5 giờ đứng một mình.",
+  ask:"Bạn kém một tốt. Lấy nhịp tiếp theo ở đâu?",threats:[],
+  idea:"Mã g5 không còn Tượng c4 đồng hành. Giờ mới là lúc đuổi nó.",piece:"h7",good:"h6",
+  why:"Đuổi Mã đúng lúc: f7 không còn bị Tượng nhắm nên Nxf7 vô nghĩa. Mã phải lùi, bạn thêm một nhịp. Ở nước 4, h6 là sai lầm; ở nước 8, nó là nước mạnh nhất.",
+  need:"Bạn đã thí một tốt để lấy tốc độ. Nước nào không ép Trắng là cho Trắng thời gian củng cố và hơn tốt.",
+  notes:{
+   "e4":"Đúng ý, sai thứ tự. Mã g5 đang nhắm e4, và d3! phá tốt ngay. Đuổi Mã trước rồi mới đẩy e4.",
+   "Bd6":"Ra quân bình thường. Nhưng bạn đang kém một tốt: chơi bình thường là Trắng d3, nhập thành và yên ổn hơn tốt. Phải tiếp tục lấy nhịp bằng h6.",
+   "Be7":"Ra quân bình thường. Nhưng bạn đang kém một tốt: chơi bình thường là Trắng d3, nhập thành và yên ổn hơn tốt. Phải tiếp tục lấy nhịp bằng h6.",
+   "Bc5":"Ra quân bình thường. Nhưng bạn đang kém một tốt: chơi bình thường là Trắng d3, nhập thành và yên ổn hơn tốt. Phải tiếp tục lấy nhịp bằng h6.",
+   "Nd5":"Mở Hậu đánh Mã g5 là ý hay, nhưng d4! và Trắng phản công trung tâm trước.",
+   "Bg4":"Tượng e2 đang canh g4: Bxg4 và mất Tượng."}},
+ {prompt:"9.Nf3. Mã lùi về và lại đánh tốt e5.",
+  ask:"Giữ tốt e5, hay có cách khác?",threats:["f3e5"],
+  idea:"Tốt bị đánh có thể tiến lên và đánh lại quân đang đánh nó.",piece:"e5",good:"e4",
+  why:"Tốt bị đánh thì tiến lên đánh lại: e4 đuổi Mã lần nữa. Bạn chiếm không gian, hai Tượng có đường mở, Vua sắp nhập thành. Máy chấm cân bằng dù bạn kém một tốt: đó là giá trị của thế chủ động.",
+  need:"Tốt e5 đang bị Mã f3 đánh. Giữ nó bị động là trả lại thế chủ động cho bên đang hơn tốt.",
+  notes:{
+   "Bd6":"Giữ tốt bằng một nước ra quân, chơi được. Nhưng Trắng d3, nhập thành và giữ tốt thừa mà không bị quấy rầy.",
+   "Qc7":"Giữ được tốt nhưng bị động. Trắng d3, nhập thành và giữ tốt thừa.",
+   "Nd5":"Bỏ tốt e5: Nxe5, bạn kém hai tốt.",
+   "Bg4":"Bỏ tốt e5: Nxe5, và Mã còn đánh luôn Tượng g4."}}
+ ],
+ end:"Sau 10.Ne5 Bc5 hoặc Bd6, bạn ra quân nhanh và nhập thành ngay. Thế cờ cân bằng, chưa thắng, nhưng người cầm lái là bạn.",
+ take:["Không ăn được quân tấn công thì cắt đường quân yểm trợ: d5 chặn Tượng c4.",
+  "Đừng ăn lại theo phản xạ: 5...Nxd5 kéo Mã f6 khỏi vị trí canh f7.",
+  "d5, Na5, c6, bxc6, h6, e4: cả sáu nước của Đen đều đánh vào một quân Trắng.",
+  "Cùng một nước có thể sai ở nước 4 và đúng ở nước 8 (h6). Hỏi lại ba câu hỏi ở mỗi nước."]},
+
+{id:"jerome",title:"Thí quân liều lĩnh ở f7",tag:"Gambit Jerome · 4.Bxf7+",you:"b",
+ steps:[
+ {prompt:"Trắng thí Tượng lấy tốt f7 kèm chiếu. Đây là gambit Jerome.",
+  ask:"Nhận quân hay tránh?",threats:["f7e8"],
+  idea:"Trắng mới có hai quân ra trận. Đòn thí này có đủ lực lượng theo sau không?",piece:"e8",good:"Kxf7",
+  why:"Cứ nhận. Trắng mới ra hai quân, không đủ lực lượng để chiếu hết. Mất quyền nhập thành là cái giá rẻ cho cả một quân Tượng.",
+  need:"Vua chỉ có ba nước. Hai nước kia mất tốt và mất nhập thành mà không được gì.",
+  notes:{
+   "Kf8":"Từ chối quà: Vua vẫn mất nhập thành, Trắng lời một tốt và rút Tượng về an toàn.",
+   "Ke7":"Từ chối quà: Vua vẫn mất nhập thành, lại đứng chắn Hậu và Tượng, còn Trắng lời một tốt."}},
+ {prompt:"5.Nxe5+. Trắng thí tiếp Mã, chiếu lần nữa.",
+  ask:"Lại một quân cho không?",threats:["e5f7"],
+  idea:"Mã e5 đang chiếu và có một quân của bạn ăn được nó.",piece:"c6",good:"Nxe5",
+  why:"Ăn tiếp. Bạn hơn hai quân nhẹ; Trắng buộc phải dùng Hậu một mình để gỡ gạc.",
+  need:"Mã e5 đang chiếu Vua. Ăn nó là đơn giản và mạnh nhất.",
+  notes:{
+   "Kf8":"Vua né và bạn vẫn hơn quân, nhưng sau Nxc6 Trắng gỡ lại được một quân. Sao không ăn Mã?",
+   "Ke8":"Vua né, nhưng Nxc6 rồi Trắng dọa Qh5+: bạn trả lại gần hết lợi thế.",
+   "Ke6":"Vua ra giữa bàn: Qg4+ Kxe5 d4+, và Vua bị săn đuổi."}},
+ {prompt:"6.Qh5+. Hậu chiếu và đồng thời đánh Mã e5; sau Mã là Tượng c5. Bạn sẽ phải trả lại một quân. Câu hỏi là trả thế nào cho khéo.",
+  ask:"Vua đi đâu an toàn nhất?",threats:["h5f7","h5e5"],
+  idea:"Chọn ô mà ở đó Hậu Trắng không thể vừa chiếu vừa ăn thêm quân thứ hai.",piece:"f7",good:"Kf8",
+  why:"Vua lùi vào chỗ kín. Trắng chỉ ăn lại được một quân (Qxe5), và Hậu Trắng sau đó đứng giữa bàn cho bạn đuổi lấy nhịp.",
+  accept:{"Ng6":"Cũng tốt: Mã che chiếu, Trắng lấy lại Tượng bằng Qd5+ rồi Qxc5. Bạn vẫn hơn một quân lấy hai tốt."},
+  need:"Hậu h5 chiếu và nhắm Mã e5. Bạn không giữ được tất cả; hãy trả lại ít nhất mà Vua vẫn an toàn.",
+  notes:{
+   "g6":{cls:"ok",t:"Che chiếu và đuổi Hậu, nhưng Qxe5 đánh luôn Xe h8. Phải biết nước Qe7! tiếp theo mới giữ được lợi thế. Mạnh nhưng dễ sai; Kf8 đơn giản hơn."},
+   "Ke6":{cls:"ok",t:"Vua giữ cả hai quân, và máy cho là chơi được. Nhưng Vua đứng giữa bàn trước Hậu Trắng thì rất khó chơi chính xác. Kf8 an toàn mà vẫn hơn quân."},
+   "Ke7":"Qxe5+ ăn Mã kèm chiếu, rồi Qxc5+ ăn Tượng cũng kèm chiếu: Trắng lấy lại cả hai quân.",
+   "Kf6":"Qf5+ rồi Qxe5+ và Qxc5+: Trắng lấy lại cả hai quân kèm chiếu."}},
+ {prompt:"7.Qxe5. Hậu ăn Mã và đánh Tượng c5. Tượng đang treo, lại còn bị ăn kèm chiếu (Qxc5+).",
+  ask:"Giữ Tượng c5 thế nào để lấy luôn một nhịp?",threats:["e5c5"],
+  idea:"Một nước tốt vừa giữ Tượng c5 vừa đánh thẳng vào Hậu.",piece:"d7",good:"d6",
+  why:"Tốt d6 giữ Tượng c5, đánh Hậu và mở đường Tượng c8. Hậu lại phải chạy. Bạn hơn một quân nhẹ đổi hai tốt, và đến lượt bạn ra quân: Nf6, Kf7, Rf8.",
+  accept:{"d5":"Cũng rất tốt: tốt d5 đứng chắn giữa Hậu và Tượng c5, đồng thời mở đường cho Tượng c8.","Qe7":"Cũng tốt và rất thực dụng: Hậu giữ Tượng c5 và mời đổi Hậu khi bạn đang hơn quân."},
+  need:"Tượng c5 đang treo và bị ăn kèm chiếu (Qxc5+). Giữ nó, tốt nhất là kèm đe dọa lên Hậu.",
+  notes:{
+   "Nf6":"Ra quân và đánh Hậu, nhưng quên Tượng: Qxc5+ ăn kèm chiếu. Trắng gỡ lại hết và còn hơn hai tốt.",
+   "Qf6":"Mời đổi Hậu nhưng quên Tượng: Qxc5+ ăn kèm chiếu.",
+   "Bb6":"Cứu được Tượng nhưng chỉ là lùi. d6 giữ Tượng tại chỗ và còn đuổi Hậu.",
+   "Bd6":"Tượng đánh Hậu, nhưng đứng chắn tốt d7 và nhốt luôn Tượng c8.",
+   "Be7":"Cứu được Tượng nhưng lùi về thế bị động. d6 giữ Tượng tại chỗ và còn đuổi Hậu.",
+   "Bxf2+":"Thí lại Tượng không có lý do: Kxf2, và lợi thế của bạn biến mất."}}
+ ],
+ end:"Sau 8.Qg3 Nf6, Đen hơn một quân nhẹ đổi hai tốt và có thời gian đưa Vua về g8 bằng tay (Kf7, Rf8, Kg8).",
+ take:["Đối thủ thí quân khi mới ra hai, ba quân thì thường không đủ lực. Nhận quân trước, rồi tính.",
+  "Khi hơn nhiều quân, sẵn sàng trả lại một phần để Vua an toàn (Kf8).",
+  "Hậu đối phương đứng giữa bàn là mục tiêu: nước ra quân nên kèm một đòn đuổi Hậu (d6)."]},
+
+{id:"englund",title:"Hậu đi ăn tốt b2",tag:"Gambit Englund · 4...Qb4+",you:"w",
+ steps:[
+ {prompt:"Gambit Englund. Hậu Đen chiếu từ b4, đồng thời đánh Tượng f4 và nhìn xuống tốt b2. Có sáu cách che chiếu.",
+  ask:"Cách che nào lo được cả Tượng f4?",threats:["b4e1","b4f4","b4b2"],
+  idea:"Che chiếu bằng chính quân đang bị đánh.",piece:"f4",good:"Bd2",
+  why:"Tượng lùi về che chiếu, thoát đòn đánh, và từ d2 chính nó đánh Hậu b4. Tốt b2 vẫn treo, nhưng đó là mồi.",
+  need:"Hậu b4 chiếu Vua và đánh Tượng f4. Nước che chiếu phải lo được cả Tượng.",
+  notes:{
+   "Qd2":"Che được chiếu và giữ Tượng f4, nhưng Qxb2! bắt Xe a1. Nếu Qc3 cố đổi Hậu thì Bb4 ghim và ăn Hậu.",
+   "c3":"Che được chiếu nhưng bỏ Tượng: Qxf4.",
+   "Nbd2":"Che được chiếu nhưng bỏ Tượng: Qxf4.",
+   "Nfd2":"Che được chiếu nhưng bỏ Tượng: Qxf4.",
+   "Nc3":"Sau Qxf4 có Nd5! dọa Nxc7+ nên máy cho là Trắng vẫn ổn. Nhưng bạn cho không một quân và phải tính thật chính xác. Bd2 không mất gì cả."}},
+ {prompt:"5...Qxb2. Hậu ăn tốt và đánh Xe a1. Đây là cái bẫy chính của Englund: Đen mong bạn đi 6.Bc3 để bắt Hậu.",
+  ask:"Giữ Xe a1 bằng nước nào?",threats:["b2a1"],
+  idea:"Giữ Xe bằng một nước ra quân. Rồi đếm xem Hậu b2 còn mấy ô để lùi.",piece:"b1",good:"Nc3",
+  why:"Mã ra quân, và Hậu d1 giờ bảo vệ Xe a1. Quan trọng hơn: Hậu b2 gần hết đường về. Bạn dọa Rb1 đuổi Hậu rồi Nb5 hoặc Nd5 đánh c7. Thí một tốt, đổi lại ba bốn nhịp.",
+  need:"Hậu b2 đang đánh Xe a1. Nước nào không giữ Xe là mất Xe.",
+  notes:{
+   "Bc3":"Đúng cái bẫy. Trông như bắt được Hậu, nhưng Bb4! ghim Tượng c3 vào Vua. Nếu Qd2 thì Bxc3 Qxc3 Qc1#: chiếu hết.",
+   "c3":"Đóng được đường chéo nhưng không giữ Xe: Qxa1.",
+   "e3":"Ra quân nhưng bỏ Xe: Qxa1.",
+   "e4":"Ra quân nhưng bỏ Xe: Qxa1.",
+   "Na3":"Mã chắn đường nhưng tự treo: Qxa3."}},
+ {prompt:"6...Bb4. Mã c3 giờ bị Tượng b4 và Hậu b2 cùng đánh, mà chỉ có Tượng d2 giữ. Đen dọa Bxc3 thắng quân.",
+  ask:"Gỡ thế bị đánh đôi thế nào?",threats:["b4c3","b2c3"],
+  idea:"Đuổi Hậu khỏi b2 trước. Xe a1 đang chờ một cột mở.",piece:"a1",good:"Rb1",
+  why:"Xe chiếm cột b mở và đánh Hậu. Hậu chỉ còn ô a3 (Qxc2 thì Qxc2). Mã c3 hết bị đánh đôi từ b2, và Tượng b4 giờ nằm trên cột của Xe.",
+  need:"Mã c3 bị Tượng b4 và Hậu b2 cùng đánh, chỉ có Tượng d2 giữ. Đen dọa Bxc3.",
+  notes:{
+   "Nd5":"Đúng ý (đánh c7 và Tượng b4) nhưng sớm một nước: Bxd2+ và bạn phải ăn lại bằng Vua, vì ăn bằng quân khác thì mất Xe a1.",
+   "Ne4":"Mã né, nhưng Bxd2+ đổi Tượng, Hậu Đen thoát và giữ tốt thừa.",
+   "Na4":"Mã đánh Hậu, nhưng Bxd2+ trước, rồi Hậu chiếu ở b4 và thoát.",
+   "Nb5":"Mã nhảy vào ô Hậu đang canh: Bxd2+ rồi Qxb5.",
+   "Qb1":"Mời đổi Hậu, nhưng Bxc3 trước và bạn mất quân.",
+   "Qc1":"Mời đổi Hậu, nhưng Bxc3 trước và bạn mất quân."}},
+ {prompt:"7...Qa3. Hậu Đen bị dồn ra biên nhưng vẫn cùng Tượng b4 đánh Mã c3. Vua Đen còn ở e8, và tốt c7 chỉ có Vua trông chừng từ xa.",
+  ask:"Cứu Mã c3 bằng nước tạo hai đe dọa?",threats:["b4c3","a3c3"],
+  idea:"Cho Mã nhảy tới ô vừa an toàn, vừa đánh Tượng b4, vừa nhắm c7.",piece:"c3",good:"Nd5",
+  why:"Mã thoát đòn, cùng Xe b1 và Tượng d2 đánh Tượng b4, và dọa Nxc7+ bắt Vua lẫn Xe. Đen không đỡ sạch được cả hai: phải đổi Tượng rồi Kd8, bỏ quyền nhập thành.",
+  accept:{"Rb3":"Cũng mạnh: Rb3 đuổi Hậu thêm lần nữa (Qa5), rồi mới Nd5."},
+  need:"Mã c3 vẫn bị Tượng b4 và Hậu a3 đánh. Tìm nước cứu Mã mà tạo luôn hai đe dọa.",
+  notes:{
+   "Rxb4":"Thí Xe lấy Tượng là không cần: Nxb4, và bạn chỉ còn chút lợi thế.",
+   "Nb5":"Đánh Hậu và c7, nhưng Bxd2+ Qxd2 Qxa2: Hậu Đen thoát, lại ăn thêm một tốt.",
+   "Qc1":"Đổi Hậu là giải thoát cho Đen. Hậu a3 đang là quân tệ nhất trên bàn.",
+   "Ne4":"Mã thoát nhưng không dọa gì: Bxd2+ rồi Qxa2, Đen hơn hai tốt.",
+   "e3":"Ra quân nhưng bỏ Mã: Bxc3.",
+   "e4":"Ra quân nhưng bỏ Mã: Bxc3."}}
+ ],
+ end:"Sau 8...Bxd2+ 9.Qxd2 Kd8 (đỡ Nxc7+), Đen mất quyền nhập thành, Hậu lạc ở a3 và chưa có quân nào khác ra trận. Quân số bằng nhau nhưng máy chấm Trắng hơn rõ, khoảng +2.",
+ take:["Hậu đối phương đi ăn tốt b2 sớm: giữ quân bằng nước ra quân (Nc3), rồi dùng từng nước ra quân để đuổi Hậu (Rb1, Nd5).",
+  "Nước bắt Hậu quá dễ (6.Bc3??) thường là bẫy. Kiểm tra nước ghim Bb4 trước.",
+  "Lợi thế ở đây là thời gian chứ không phải quân: sau tám nước Trắng có bốn quân hoạt động, Đen có một Hậu lạc và một Vua kẹt."]},
+
+{id:"stafford",title:"Hóa giải gambit Stafford",tag:"Gambit Stafford · 5...Bc5",you:"w",
+ steps:[
+ {prompt:"Gambit Stafford: Đen thí một tốt lấy đường mở. Tượng c5 nhắm f2, Mã f6 sắp nhảy g4, Hậu sắp ra h4. Bạn đang hơn một tốt.",
+  ask:"Nước ra quân nào khóa trước ô g4?",threats:["c5f2","f6g4"],
+  idea:"Quân nào ra mà canh được ô g4 và che luôn cột e?",piece:"f1",good:"Be2",
+  why:"Tượng ra quân, canh ô g4 (Ng4 sẽ bị Bxg4) và che cột e. Trông khiêm tốn, nhưng nó chặn ý đồ chính của Đen và chuẩn bị cho đòn phản công ở trung tâm.",
+  need:"Đen dọa Ng4 dồn quân vào f2, và có sẵn các đòn Nxe4, Bxf2+. Cần một nước ra quân canh g4 và che Vua.",
+  notes:{
+   "Bg5":"Nước ghim trông rất tự nhiên, và thua ngay: Nxe4! Nếu Bxd8 thì Bxf2+ Ke2 Bg4# chiếu hết. Nếu dxe4 thì Bxf2+ rồi Qxd1.",
+   "Nc3":"Ra quân tự nhiên nhưng bỏ ngỏ g4: Ng4! và f2 bị đánh hai lần. Be3 thì Nxe3 fxe3 Bxe3: bạn trả lại tốt, Vua kẹt giữa.",
+   "h3":{cls:"ok",t:"Chặn được Ng4 và máy cho là tốt, nhưng không ra quân và vẫn để ngỏ các đòn thí Nxe4, Bxf2+ rất rối. Be2 canh g4 mà còn chuẩn bị nhập thành."},
+   "Be3":"Đổi được Tượng nguy hiểm, nhưng fxe3 làm hỏng cấu trúc tốt, và Qd6–Qb4+ gây khó chịu. Chơi được, kém Be2.",
+   "d4":"Tốt d4 treo: Bxd4, vì Qxd4 thì Qxd4 mất Hậu.",
+   "Bf4":"Ra quân nhưng bỏ ngỏ g4: Ng4, và f2 sụp.",
+   "c3":"Kế hoạch c3–d4 là đúng, nhưng phải Be2 trước. Giờ Nxe4! và nếu dxe4 thì Bxf2+ rồi Qxd1."}},
+ {prompt:"6...h5. Đen chống lưng cho Ng4: nếu Bxg4 thì hxg4 mở cột h cho Xe.",
+  ask:"Tượng c5 là linh hồn cuộc tấn công. Chuẩn bị gì cho nó?",threats:["f6g4","c5f2"],
+  idea:"Chuẩn bị một nước tốt sẽ đóng đường chéo c5–f2 và đuổi luôn Tượng.",piece:"c2",good:"c3",
+  why:"c3 chuẩn bị d4: tốt sẽ đóng đường chéo c5–f2 và đuổi Tượng cùng lúc. Bạn chưa vội nhập thành, vì cánh Vua chính là nơi Đen đang dồn quân.",
+  need:"Đen sắp Ng4 rồi Qh4 đánh f2 và h2. Đừng nhập thành vào vùng tấn công; hãy chuẩn bị chặn Tượng c5.",
+  notes:{
+   "O-O":"Nhập thành vào đúng nơi Đen đang tấn công: Ng4! rồi Qh4, phía sau là tốt h5 và Xe h8. Vẫn giữ được, nhưng phải thủ rất chính xác.",
+   "h3":"Chặn được Ng4 và chơi được, nhưng Tượng c5 vẫn nguyên đó. c3–d4 trị tận gốc.",
+   "Bxh5":"Tốt h5 có Mã f6 và Xe h8 bảo vệ: Nxh5, bạn mất Tượng đổi một tốt.",
+   "d4":"Sớm một nước: Qxd4! đổi Hậu và Đen lấy lại tốt. Cần c3 trước để tốt d4 có chỗ dựa.",
+   "Nc3":"Ra quân, nhưng Mã chiếm mất ô c3 của tốt. Không còn c3–d4 thì Tượng c5 cứ thế nhắm f2."}},
+ {prompt:"7...Ng4. Mã và Tượng cùng đánh f2. Đen dọa Nxf2 bắt Hậu lẫn Xe.",
+  ask:"Đỡ f2 bằng nước nào để lấy luôn một nhịp?",threats:["g4f2","c5f2"],
+  idea:"Chính là nước bạn vừa chuẩn bị.",piece:"d3",good:"d4",
+  why:"Tốt đóng đường chéo: f2 chỉ còn Mã đánh, Vua giữ đủ. Đồng thời Tượng c5 bị đánh. Thủ và công trong một nước: Đen phải lo Tượng thay vì tấn công tiếp.",
+  need:"Ô f2 bị Mã g4 và Tượng c5 đánh hai lần, chỉ có Vua giữ. Đen dọa Nxf2 bắt Hậu và Xe.",
+  notes:{
+   "Bxg4":"Loại được Mã, nhưng hxg4 mở cột h cho Xe h8 và Đen có đôi Tượng. Chơi được, song lợi thế gần như hết.",
+   "O-O":"Giữ f2 bằng Xe, nhưng Qh4! dọa Qxh2#. Sau Bxg4 hxg4, cột h mở toang.",
+   "Rf1":"Giữ f2, nhưng Nxh2 ăn tốt và đánh Xe.",
+   "h3":"Đuổi Mã? Nxf2! bắt Hậu và Xe.",
+   "f3":"Đuổi Mã? Nf2! bắt Hậu và Xe.",
+   "Be3":"Bxe3 fxe3 Nxe3: mất tốt và cánh Vua vỡ."}},
+ {prompt:"8...Qh4. Đen bỏ mặc Tượng c5 và dồn Hậu vào: dọa Qxf2+.",
+  ask:"Tượng c5 đang treo. Ăn ngay, hay còn việc gấp hơn?",threats:["h4f2","g4f2"],
+  idea:"Hậu h4 đứng trên đường chéo mà một con tốt của bạn có thể chặn, kèm đánh Hậu.",piece:"g2",good:"g3",
+  why:"Tốt g3 đánh Hậu và cắt đường h4–f2. Hậu phải đi thêm nước nữa, trong khi Tượng c5 vẫn treo. Đừng ăn Tượng vội: dxc5 thì Qxf2+.",
+  need:"Đen dọa Qxf2+ (f2 bị Hậu và Mã đánh). Tượng c5 treo, nhưng ăn nó là mất f2.",
+  notes:{
+   "dxc5":"Tham ăn Tượng: Qxf2+ Kd2 và Vua bạn bị lùa ra giữa bàn. Đen có đủ bù đắp cho quân đã thí.",
+   "Bxg4":"Giải tỏa được và vẫn hơn, nhưng Đen ăn lại Bxg4 kèm đánh Hậu d1 và lấy lại nhịp. g3 mạnh hơn nhiều.",
+   "Rf1":"Giữ f2, nhưng Nxh2 ăn tốt và đánh Xe.",
+   "O-O":"Nhập thành vào đúng họng súng: Qxh2# chiếu hết."}},
+ {prompt:"9...Qf6. Hậu lùi nhưng vẫn nhắm f2 lần thứ ba, lần này theo cột f.",
+  ask:"Đóng cột f bằng quân nào?",threats:["f6f2","g4f2"],
+  idea:"Chắn cột f bằng một quân đồng thời đánh Mã g4.",piece:"e2",good:"Bf3",
+  why:"Tượng chắn cột f, f2 an toàn. Tượng c5 phải lùi, rồi h3 đuổi nốt Mã g4 về biên. Cuộc tấn công đã hết; bạn hơn một tốt, có trung tâm c3–d4–e4 và đôi Tượng.",
+  accept:{"f3":"Cũng tốt: tốt đóng cột f và đánh thẳng Mã g4.","f4":"Cũng tốt: tốt đóng cột f; tiếp theo là h3 đuổi Mã."},
+  need:"f2 lại bị Hậu f6 và Mã g4 đánh. Tượng c5 vẫn treo, nhưng dxc5 lúc này là Qxf2+.",
+  notes:{
+   "dxc5":"Vẫn là cái bẫy cũ: Qxf2+ Kd2, và Vua bạn bị lùa ra giữa bàn.",
+   "h3":"Đuổi Mã trước khi che f2: Qxf2+.",
+   "Bxg4":"Đen ăn lại Bxg4 kèm đánh Hậu d1 và lấy lại thế.",
+   "O-O":"Giữ được f2 và vẫn hơn, nhưng Vua vào đúng cánh có tốt h5 chờ sẵn. Bf3 đóng cột f mà không cam kết gì.",
+   "Be3":"Nxe3 fxe3: cấu trúc tốt hỏng và Đen có đôi Tượng."}}
+ ],
+ end:"Sau 10...Bb6 11.h3 Nh6, quân Đen bị đẩy lùi hết. Trắng hơn một tốt, sắp ăn tiếp tốt h5, và máy chấm khoảng +4.",
+ take:["Chống gambit không phải là co cụm: một nước thủ chắc (Be2) để chuẩn bị phản công trung tâm (c3–d4).",
+  "Chặn đường quân tấn công bằng tốt kèm nhịp: d4 đánh Tượng, g3 đánh Hậu.",
+  "Đừng nhập thành vào vùng đối thủ đang dồn quân, và đừng ăn quân treo khi f2 còn bị dọa (dxc5?? Qxf2+)."]}
+];
+</script>
+<script id="engine">
+var ENGINE=[{"id":"queen","intro":[{"u":"e2e4","s":"e4"},{"u":"e7e5","s":"e5"},{"u":"d1h5","s":"Qh5"}],"steps":[{"fen":"rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2","main":"Nc6","reply":{"u":"f1c4","s":"Bc4"},"mv":[["b8c6","Nc6",30,null,"f1c4 g7g6 h5f3 g8f6 g1e2","Bc4 g6 Qf3 Nf6 Ne2"],
+["d7d6","d6",23,null,"f1c4 g7g6 h5d1 f8g7 g1f3","Bc4 g6 Qd1 Bg7 Nf3"],
+["d8e7","Qe7",20,null,"b1c3 g8f6 h5d1 c7c6 g1f3","Nc3 Nf6 Qd1 c6 Nf3"],
+["g8f6","Nf6",-2,null,"h5e5 f8e7 e5f4 e8g8 b1c3","Qxe5+ Be7 Qf4 O-O Nc3"],
+["d8f6","Qf6",-20,null,"b1c3 b8c6 f1c4 f8c5 g1f3","Nc3 Nc6 Bc4 Bc5 Nf3"],
+["f8d6","Bd6",-37,null,"f1c4 d8e7 g1e2 g8f6 h5h4","Bc4 Qe7 Ne2 Nf6 Qh4"],
+["g8e7","Ne7",-39,null,"g1f3 e7c6 f3e5 g7g6 e5c6","Nf3 Nec6 Nxe5 g6 Nxc6"],
+["a7a6","a6",-91,null,"h5e5 g8e7 b1c3 b8c6 e5g5","Qxe5+ Ne7 Nc3 Nc6 Qg5"],
+["g7g5","g5",-111,null,"d2d4 g8f6 h5e2 e5d4 c1g5","d4 Nf6 Qe2 exd4 Bxg5"],
+["h7h6","h6",-118,null,"h5e5 g8e7 b1c3 b8c6 e5g3","Qxe5+ Ne7 Nc3 Nc6 Qg3"],
+["f8e7","Be7",-121,null,"f1c4 g7g6 h5e5 g8f6 b1c3","Bc4 g6 Qxe5 Nf6 Nc3"],
+["d7d5","d5",-123,null,"h5e5 d8e7 e5d5 g8f6 d5b5","Qxe5+ Qe7 Qxd5 Nf6 Qb5+"],
+["a7a5","a5",-155,null,"h5e5 g8e7 b1a3 b8c6 e5g3","Qxe5+ Ne7 Na3 Nc6 Qg3"],
+["b7b6","b6",-162,null,"h5e5 g8e7 b1c3 b8c6 e5g3","Qxe5+ Ne7 Nc3 Nc6 Qg3"],
+["c7c6","c6",-180,null,"h5e5 g8e7 b1c3 d7d5 e4d5","Qxe5+ Ne7 Nc3 d5 exd5"],
+["c7c5","c5",-209,null,"h5e5 d8e7 e5e7 f8e7 b1c3","Qxe5+ Qe7 Qxe7+ Bxe7 Nc3"],
+["b8a6","Na6",-216,null,"h5e5 d8e7 e5e7 g8e7 b1c3","Qxe5+ Qe7 Qxe7+ Nxe7 Nc3"],
+["f8b4","Bb4",-220,null,"h5e5 e8f8 c2c3 b4e7 d2d4","Qxe5+ Kf8 c3 Be7 d4"],
+["g8h6","Nh6",-295,null,"h5e5 d8e7 e5e7 f8e7 d2d4","Qxe5+ Qe7 Qxe7+ Bxe7 d4"],
+["f8c5","Bc5",-325,null,"h5e5 c5e7 e5g7 e7f6 g7g3","Qxe5+ Be7 Qxg7 Bf6 Qg3"],
+["b7b5","b5",-370,null,"h5e5 g8e7 f1b5 c8b7 b1c3","Qxe5+ Ne7 Bxb5 Bb7 Nc3"],
+["g7g6","g6",-601,null,"h5e5 d8e7 e5h8 b8c6 h8c3","Qxe5+ Qe7 Qxh8 Nc6 Qc3"],
+["f8a3","Ba3",-683,null,"b1a3 d7d6 h5e2 g8f6 d2d3","Nxa3 d6 Qe2 Nf6 d3"],
+["d8h4","Qh4",-813,null,"h5h4 b8c6 e1d1 f8e7 h4g3","Qxh4 Nc6 Kd1 Be7 Qg3"],
+["d8g5","Qg5",-865,null,"h5g5 b8c6 b1c3 g8f6 d2d3","Qxg5 Nc6 Nc3 Nf6 d3"],
+["e8e7","Ke7",null,-1,"h5e5","Qxe5#"]]},
+{"fen":"r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3","main":"g6","reply":{"u":"h5f3","s":"Qf3"},"mv":[["g7g6","g6",26,null,"h5f3 g8f6 g1e2 f8g7 d2d3","Qf3 Nf6 Ne2 Bg7 d3"],
+["d8e7","Qe7",4,null,"h5d1 g8f6 b1c3 c6d4 d2d3","Qd1 Nf6 Nc3 Nd4 d3"],
+["d8f6","Qf6",-11,null,"b1c3 f8c5 f2f4 g7g6 h5e2","Nc3 Bc5 f4 g6 Qe2"],
+["g8h6","Nh6",-22,null,"d2d3 g7g6 h5g5 d8g5 c1g5","d3 g6 Qg5 Qxg5 Bxg5"],
+["d7d5","d5",-168,null,"c4d5 d8f6 d5c6 b7c6 h5f3","Bxd5 Qf6 Bxc6+ bxc6 Qf3"],
+["e8e7","Ke7",-477,null,"h5f7 e7d6 d2d4 c6d4 f7d5","Qxf7+ Kd6 d4 Nxd4 Qd5+"],
+["d8h4","Qh4",null,-2,"h5f7 e8d8 f7f8","Qxf7+ Kd8 Qxf8#"],
+["d8g5","Qg5",null,-2,"h5f7 e8d8 f7f8","Qxf7+ Kd8 Qxf8#"],
+["a7a6","a6",null,-1,"h5f7","Qxf7#"],
+["b7b6","b6",null,-1,"h5f7","Qxf7#"],
+["d7d6","d6",null,-1,"h5f7","Qxf7#"],
+["h7h6","h6",null,-1,"h5f7","Qxf7#"],
+["a7a5","a5",null,-1,"h5f7","Qxf7#"],
+["b7b5","b5",null,-1,"h5f7","Qxf7#"],
+["g7g5","g5",null,-1,"h5f7","Qxf7#"],
+["c6b4","Nb4",null,-1,"h5f7","Qxf7#"],
+["c6d4","Nd4",null,-1,"h5f7","Qxf7#"],
+["c6a5","Na5",null,-1,"h5f7","Qxf7#"],
+["c6e7","Nce7",null,-1,"h5f7","Qxf7#"],
+["c6b8","Nb8",null,-1,"h5f7","Qxf7#"],
+["g8f6","Nf6",null,-1,"h5f7","Qxf7#"],
+["g8e7","Nge7",null,-1,"c4f7","Bxf7#"],
+["f8a3","Ba3",null,-1,"h5f7","Qxf7#"],
+["f8b4","Bb4",null,-1,"h5f7","Qxf7#"],
+["f8c5","Bc5",null,-1,"h5f7","Qxf7#"],
+["f8d6","Bd6",null,-1,"h5f7","Qxf7#"],
+["f8e7","Be7",null,-1,"h5f7","Qxf7#"],
+["a8b8","Rb8",null,-1,"h5f7","Qxf7#"]]},
+{"fen":"r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 1 4","main":"Nf6","reply":{"u":"f3b3","s":"Qb3"},"mv":[["g8f6","Nf6",26,null,"g1e2 f8g7 d2d3 e8g8 h2h3","Ne2 Bg7 d3 O-O h3"],
+["f7f5","f5",24,null,"g1e2 g8f6 b1c3 c6a5 d2d3","Ne2 Nf6 Nbc3 Na5 d3"],
+["d8e7","Qe7",10,null,"g1e2 c6a5 c4b3 f8g7 d2d3","Ne2 Na5 Bb3 Bg7 d3"],
+["g8h6","Nh6",7,null,"g1e2 c6a5 c4b3 a5b3 f3b3","Ne2 Na5 Bb3 Nxb3 Qxb3"],
+["d8f6","Qf6",-3,null,"f3d1 f8g7 a2a4 f6d8 b1c3","Qd1 Bg7 a4 Qd8 Nc3"],
+["f7f6","f6",-53,null,"g1e2 g8h6 a2a4 f8g7 b1c3","Ne2 Nh6 a4 Bg7 Nbc3"],
+["d7d5","d5",-146,null,"c4d5 d8d7 g1e2 f8g7 d2d3","Bxd5 Qd7 Ne2 Bg7 d3"],
+["e8e7","Ke7",-828,null,"f3f7 e7d6 f7d5 d6e7 d2d4","Qxf7+ Kd6 Qd5+ Ke7 d4"],
+["d8h4","Qh4",null,-2,"f3f7 e8d8 f7f8","Qxf7+ Kd8 Qxf8#"],
+["d8g5","Qg5",null,-2,"f3f7 e8d8 f7f8","Qxf7+ Kd8 Qxf8#"],
+["a7a6","a6",null,-1,"f3f7","Qxf7#"],
+["b7b6","b6",null,-1,"f3f7","Qxf7#"],
+["d7d6","d6",null,-1,"f3f7","Qxf7#"],
+["h7h5","h5",null,-1,"f3f7","Qxf7#"],
+["c6b4","Nb4",null,-1,"f3f7","Qxf7#"],
+["c6d4","Nd4",null,-1,"f3f7","Qxf7#"],
+["c6a5","Na5",null,-1,"f3f7","Qxf7#"],
+["c6e7","Nce7",null,-1,"f3f7","Qxf7#"],
+["c6b8","Nb8",null,-1,"f3f7","Qxf7#"],
+["g8e7","Nge7",null,-1,"f3f7","Qxf7#"],
+["f8a3","Ba3",null,-1,"f3f7","Qxf7#"],
+["f8b4","Bb4",null,-1,"f3f7","Qxf7#"],
+["f8c5","Bc5",null,-1,"f3f7","Qxf7#"],
+["f8d6","Bd6",null,-1,"f3f7","Qxf7#"],
+["f8h6","Bh6",null,-1,"f3f7","Qxf7#"],
+["f8e7","Be7",null,-1,"f3f7","Qxf7#"],
+["f8g7","Bg7",null,-1,"f3f7","Qxf7#"],
+["a8b8","Rb8",null,-1,"f3f7","Qxf7#"],
+["g6g5","g5",null,-1,"f3f7","Qxf7#"],
+["h7h6","h6",null,-1,"f3f7","Qxf7#"],
+["a7a5","a5",null,-1,"f3f7","Qxf7#"],
+["b7b5","b5",null,-1,"f3f7","Qxf7#"]]},
+{"fen":"r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/1Q6/PPPP1PPP/RNB1K1NR b KQkq - 3 5","main":"Nd4","reply":{"u":"c4f7","s":"Bxf7+"},"mv":[["c6d4","Nd4",476,null,"b3a4 f6e4 c2c3 b7b5 a4d1","Qa4 Nxe4 c3 b5 Qd1"],
+["d7d5","d5",239,null,"c4b5 f6e4 b1c3 e4c3 b3c3","Bb5 Nxe4 Nc3 Nxc3 Qxc3"],
+["d8e7","Qe7",158,null,"g1f3 f6e4 e1g1 e4c5 b3e3","Nf3 Nxe4 O-O Nc5 Qe3"],
+["a7a5","a5",46,null,"c4f7 e8e7 f7d5 c6d4 b3g3","Bxf7+ Ke7 Bd5 Nd4 Qg3"],
+["f8c5","Bc5",4,null,"c4f7 e8e7 g1f3 h8f8 f7d5","Bxf7+ Ke7 Nf3 Rf8 Bd5"],
+["f8h6","Bh6",-9,null,"c4f7 e8f8 g1f3 f8g7 f7c4","Bxf7+ Kf8 Nf3 Kg7 Bc4"],
+["f8e7","Be7",-17,null,"c4f7 e8f8 g1f3 c6d4 f3d4","Bxf7+ Kf8 Nf3 Nd4 Nxd4"],
+["f8d6","Bd6",-30,null,"c4f7 e8f8 g1f3 f8g7 f7c4","Bxf7+ Kf8 Nf3 Kg7 Bc4"],
+["f8g7","Bg7",-32,null,"c4f7 e8f8 g1f3 f6e4 f7d5","Bxf7+ Kf8 Nf3 Nxe4 Bd5"],
+["d7d6","d6",-37,null,"c4f7 e8e7 g1f3 f8h6 b1c3","Bxf7+ Ke7 Nf3 Bh6 Nc3"],
+["e8e7","Ke7",-47,null,"g1e2 f6e4 d2d4 e5d4 c4f7","Ne2 Nxe4 d4 exd4 Bxf7"],
+["f6e4","Nxe4",-67,null,"c4f7 e8e7 g1f3 e4f6 f7d5","Bxf7+ Ke7 Nf3 Nf6 Bd5"],
+["c6a5","Na5",-84,null,"c4f7 e8e7 b3c3 a5c6 f7b3","Bxf7+ Ke7 Qc3 Nc6 Bb3"],
+["g6g5","g5",-90,null,"c4f7 e8e7 g1e2 c6a5 b3a3","Bxf7+ Ke7 Ne2 Na5 Qa3+"],
+["f8b4","Bb4",-108,null,"c4f7 e8f8 f7d5 d8e7 c2c3","Bxf7+ Kf8 Bd5 Qe7 c3"],
+["a7a6","a6",-115,null,"c4f7 e8e7 g1f3 f8h6 e1g1","Bxf7+ Ke7 Nf3 Bh6 O-O"],
+["f6h5","Nh5",-122,null,"c4f7 e8e7 g1f3 f8h6 f7c4","Bxf7+ Ke7 Nf3 Bh6 Bc4"],
+["b7b6","b6",-127,null,"c4f7 e8e7 f7d5 f6d5 b3d5","Bxf7+ Ke7 Bd5 Nxd5 Qxd5"],
+["a8b8","Rb8",-136,null,"c4f7 e8e7 g1f3 d7d6 d2d3","Bxf7+ Ke7 Nf3 d6 d3"],
+["h7h6","h6",-154,null,"c4f7 e8e7 f7g6 h8g8 b3f7","Bxf7+ Ke7 Bxg6 Rg8 Qf7+"],
+["b7b5","b5",-191,null,"c4f7 e8e7 g1f3 a7a5 f7d5","Bxf7+ Ke7 Nf3 a5 Bd5"],
+["h7h5","h5",-203,null,"c4f7 e8e7 g1f3 c6a5 b3c3","Bxf7+ Ke7 Nf3 Na5 Qc3"],
+["c6b4","Nb4",-206,null,"c4f7 e8e7 g1f3 d7d6 e1g1","Bxf7+ Ke7 Nf3 d6 O-O"],
+["f6g4","Ng4",-216,null,"c4f7 e8e7 g1f3 f8h6 f7d5","Bxf7+ Ke7 Nf3 Bh6 Bd5"],
+["c6b8","Nb8",-344,null,"c4f7 e8e7 d2d4 b8c6 g1f3","Bxf7+ Ke7 d4 Nc6 Nf3"],
+["f6d5","Nd5",-467,null,"c4d5 c6d4 b3d3 c7c6 c2c3","Bxd5 Nd4 Qd3 c6 c3"],
+["f8a3","Ba3",-496,null,"b1a3 e8g8 g1e2 c6a5 b3c3","Nxa3 O-O Ne2 Na5 Qc3"],
+["h8g8","Rg8",-606,null,"c4f7 e8e7 f7g8 d7d5 g1f3","Bxf7+ Ke7 Bxg8 d5 Nf3"],
+["f6g8","Ng8",-653,null,"c4f7 e8e7 f7g8 d8e8 g8d5","Bxf7+ Ke7 Bxg8 Qe8 Bd5"],
+["c6e7","Ne7",null,-1,"c4f7","Bxf7#"]]},
+{"fen":"r1bqkb1r/pppp1B1p/5np1/4p3/3nP3/1Q6/PPPP1PPP/RNB1K1NR b KQkq - 0 6","main":"Ke7","reply":{"u":"b3c4","s":"Qc4"},"mv":[["e8e7","Ke7",485,null,"b3c4 b7b5 c4d3 e7f7 g1f3","Qc4 b5 Qd3 Kxf7 Nf3"]]},
+{"fen":"r1bq1b1r/ppppkB1p/5np1/4p3/2QnP3/8/PPPP1PPP/RNB1K1NR b KQ - 2 7","main":"b5","reply":{"u":"c4d3","s":"Qd3"},"mv":[["b7b5","b5",535,null,"c4d3 e7f7 c2c3 d4e6 g1f3","Qd3 Kxf7 c3 Ne6 Nf3"],
+["c7c6","c6",462,null,"g1e2 d7d5 f7d5 c6d5 e4d5","Ne2 d5 Bxd5 cxd5 exd5"],
+["a7a5","a5",369,null,"b1a3 b7b5 a3b5 c8a6 a2a4","Na3 b5 Nxb5 Ba6 a4"],
+["f8h6","Bh6",321,null,"b1a3 b7b5 a3b5 d4b5 g1f3","Na3 b5 Nxb5 Nxb5 Nf3"],
+["f8g7","Bg7",316,null,"b1a3 b7b5 a3b5 d4b5 g1f3","Na3 b5 Nxb5 Nxb5 Nf3"],
+["d7d5","d5",266,null,"f7d5 f6d5 e4d5 b7b5 c4c3","Bxd5 Nxd5 exd5 b5 Qc3"],
+["a8b8","Rb8",257,null,"g1f3 d4f3 g2f3 c7c6 d2d4","Nf3 Nxf3+ gxf3 c6 d4"],
+["a7a6","a6",227,null,"g1f3 d4f3 g2f3 c7c6 d2d4","Nf3 Nxf3+ gxf3 c6 d4"],
+["d7d6","d6",223,null,"b1a3 c7c6 c2c3 d6d5 c4a4","Na3 c6 c3 d5 Qa4"],
+["f6e4","Nxe4",195,null,"f7d5 c7c6 d5e4 d7d5 c4c3","Bd5 c6 Bxe4 d5 Qc3"],
+["g6g5","g5",154,null,"g1f3 d4f3 g2f3 c7c6 c4b3","Nf3 Nxf3+ gxf3 c6 Qb3"],
+["b7b6","b6",135,null,"g1f3 b6b5 c4b4 c7c5 b4c5","Nf3 b5 Qb4+ c5 Qxc5+"],
+["f6g4","Ng4",96,null,"g1e2 b7b5 c4d3 g4f2 e1f2","Ne2 b5 Qd3 Nxf2 Kxf2"],
+["f6h5","Nh5",94,null,"c2c3 d4c2 e1d1 b7b5 c4d5","c3 Nc2+ Kd1 b5 Qd5"],
+["h7h5","h5",81,null,"f7g6 d7d5 e4d5 h8g8 c2c3","Bxg6 d5 exd5 Rg8 c3"],
+["h7h6","h6",78,null,"f7g6 d7d5 e4d5 h8g8 c2c3","Bxg6 d5 exd5 Rg8 c3"],
+["c7c5","c5",-7,null,"a2a4 f6e4 f7d5 e4f6 g1f3","a4 Nxe4 Bd5 Nf6 Nf3"],
+["f6e8","Ne8",-10,null,"f7e8 e7e8 g1f3 d4f3 g2f3","Bxe8 Kxe8 Nf3 Nxf3+ gxf3"],
+["d4c2","Nxc2+",-89,null,"c4c2 e7f7 g1f3 d7d6 d2d4","Qxc2 Kxf7 Nf3 d6 d4"],
+["d4c6","Nc6",-146,null,"g1f3 d7d6 d2d3 c6a5 c4a4","Nf3 d6 d3 Na5 Qa4"],
+["d4f5","Nf5",-159,null,"e4f5 d7d5 f7d5 d8d5 c4d5","exf5 d5 Bxd5 Qxd5 Qxd5"],
+["d4b5","Nb5",-209,null,"c4b5 e7f7 g1f3 d7d6 b1c3","Qxb5 Kxf7 Nf3 d6 Nc3"],
+["e7d6","Kd6",-275,null,"f2f4 d8e7 g1f3 d4f3 g2f3","f4 Qe7 Nf3 Nxf3+ gxf3"],
+["f6d5","Nd5",-316,null,"f7d5 c7c6 g1e2 c6d5 e4d5","Bxd5 c6 Ne2 cxd5 exd5"],
+["h8g8","Rg8",-344,null,"f7g8 d7d5 g8d5 f6d5 d2d3","Bxg8 d5 Bxd5 Nxd5 d3"],
+["f6g8","Ng8",-348,null,"f7g8 c7c6 c4f7 e7d6 g1f3","Bxg8 c6 Qf7+ Kd6 Nf3"],
+["d4e6","Ne6",-379,null,"f7e6 d7e6 g1f3 d8d6 d2d3","Bxe6 dxe6 Nf3 Qd6 d3"],
+["d4e2","Ne2",-459,null,"g1e2 c7c6 d2d4 d7d5 f7d5","Nxe2 c6 d4 d5 Bxd5"],
+["d4f3","Nf3+",-574,null,"g1f3 c7c6 d2d4 d7d5 e4d5","Nxf3 c6 d4 d5 exd5"],
+["d4b3","Nb3",-589,null,"c4b3 c7c6 f7c4 f6e4 d2d3","Qxb3 c6 Bc4 Nxe4 d3"],
+["d8e8","Qe8",-620,null,"f7e8 e7e8 c2c3 d7d5 c4a4","Bxe8 Kxe8 c3 d5 Qa4+"]]}]},{"id":"ng5","intro":[{"u":"e2e4","s":"e4"},{"u":"e7e5","s":"e5"},{"u":"g1f3","s":"Nf3"},{"u":"b8c6","s":"Nc6"},{"u":"f1c4","s":"Bc4"},{"u":"f8c5","s":"Bc5"},{"u":"f3g5","s":"Ng5"}],"steps":[{"fen":"r1bqk1nr/pppp1ppp/2n5/2b1p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4","main":"Qxg5","reply":{"u":"d2d4","s":"d4"},"mv":[["d8g5","Qxg5",573,null,"e1g1 g5g6 b1c3 g8e7 c3d5","O-O Qg6 Nc3 Nge7 Nd5"],
+["d7d5","d5",164,null,"d2d4 c5b4 c2c3 d5c4 c3b4","d4 Bb4+ c3 dxc4 cxb4"],
+["c5f2","Bxf2+",112,null,"e1f2 d8g5 b1c3 g8f6 d2d3","Kxf2 Qxg5 Nc3 Nf6 d3"],
+["g8h6","Nh6",-20,null,"g5f3 h6g4 e1g1 g4f6 d2d4","Nf3 Ng4 O-O Nf6 d4"],
+["d8f6","Qf6",-20,null,"e1g1 f6g5 d2d4 g5e7 d4c5","O-O Qxg5 d4 Qe7 dxc5"],
+["d7d6","d6",-95,null,"d2d4 c6d4 c4f7 e8f8 c2c3","d4 Nxd4 Bxf7+ Kf8 c3"],
+["c5b6","Bb6",-109,null,"g5f7 d8h4 d2d4 h4e4 e1f1","Nxf7 Qh4 d4 Qxe4+ Kf1"],
+["g8f6","Nf6",-112,null,"c4f7 e8e7 f7c4 h8f8 b1c3","Bxf7+ Ke7 Bc4 Rf8 Nc3"],
+["c6d4","Nd4",-129,null,"c4f7 e8f8 d2d3 d8f6 f7g8","Bxf7+ Kf8 d3 Qf6 Bxg8"],
+["h7h6","h6",-155,null,"g5f7 d8h4 d2d4 h4e4 e1f1","Nxf7 Qh4 d4 Qxe4+ Kf1"],
+["d8e7","Qe7",-160,null,"g5f7 e7h4 e1g1 g8f6 d2d4","Nxf7 Qh4 O-O Nf6 d4"],
+["e8f8","Kf8",-177,null,"d2d4 c6d4 b2b4 d7d5 c4d5","d4 Nxd4 b4 d5 Bxd5"],
+["a7a5","a5",-187,null,"d2d4 c6d4 g5f7 d8h4 e1g1","d4 Nxd4 Nxf7 Qh4 O-O"],
+["c6a5","Na5",-200,null,"c4f7 e8f8 d2d4 e5d4 f7h5","Bxf7+ Kf8 d4 exd4 Bh5"],
+["b7b5","b5",-206,null,"c4f7 e8f8 d2d4 e5d4 f7d5","Bxf7+ Kf8 d4 exd4 Bd5"],
+["a7a6","a6",-218,null,"d2d4 c6d4 g5f7 d8h4 e1g1","d4 Nxd4 Nxf7 Qh4 O-O"],
+["b7b6","b6",-223,null,"d2d4 c6d4 b2b4 c5b4 c2c3","d4 Nxd4 b4 Bxb4+ c3"],
+["g7g6","g6",-235,null,"d2d4 c6d4 c4f7 e8e7 c2c3","d4 Nxd4 Bxf7+ Ke7 c3"],
+["a8b8","Rb8",-255,null,"d2d4 c6d4 c4f7 e8f8 f7g8","d4 Nxd4 Bxf7+ Kf8 Bxg8"],
+["c6b4","Nb4",-260,null,"c4f7 e8f8 d2d4 e5d4 a2a3","Bxf7+ Kf8 d4 exd4 a3"],
+["f7f5","f5",-281,null,"d2d4 c6d4 c4g8 h8g8 d1h5","d4 Nxd4 Bxg8 Rxg8 Qh5+"],
+["h7h5","h5",-342,null,"d2d4 c5d4 g5f7 d8f6 e1g1","d4 Bxd4 Nxf7 Qf6 O-O"],
+["c5d4","Bd4",-378,null,"g5f7 d8h4 d1f3 d7d5 f7h8","Nxf7 Qh4 Qf3 d5 Nxh8"],
+["e8e7","Ke7",-401,null,"g5f7 d8f8 d2d4 c5d4 c2c3","Nxf7 Qf8 d4 Bxd4 c3"],
+["c5b4","Bb4",-421,null,"g5f7 d8h4 e1g1 c6a5 g2g3","Nxf7 Qh4 O-O Na5 g3"],
+["g8e7","Nge7",-455,null,"g5f7 h8f8 d2d4 c5d4 f7d8","Nxf7 Rf8 d4 Bxd4 Nxd8"],
+["c5e3","Be3",-471,null,"g5f7 e3f2 e1f2 d8f6 f2g1","Nxf7 Bxf2+ Kxf2 Qf6+ Kg1"],
+["c6b8","Nb8",-496,null,"d2d4 c5d4 g5f7 d8h4 d1f3","d4 Bxd4 Nxf7 Qh4 Qf3"],
+["f7f6","f6",-496,null,"g5f7 d8e7 f7h8 c5f2 e1f2","Nf7 Qe7 Nxh8 Bxf2+ Kxf2"],
+["c5d6","Bd6",-558,null,"g5f7 d8h4 d2d3 d6c5 e1g1","Nxf7 Qh4 d3 Bc5 O-O"],
+["c5a3","Ba3",-559,null,"g5f7 d8h4 b1a3 d7d5 d2d3","Nxf7 Qh4 Nxa3 d5 d3"],
+["c6e7","Nce7",-571,null,"g5f7 d7d5 f7d8 d5c4 d8f7","Nxf7 d5 Nxd8 dxc4 Nf7"],
+["c5f8","Bf8",-659,null,"c4f7 e8e7 b1c3 h7h6 c3d5","Bxf7+ Ke7 Nc3 h6 Nd5+"],
+["c5e7","Be7",-731,null,"g5f7 d7d5 f7d8 e7d8 c4b5","Nxf7 d5 Nxd8 Bxd8 Bb5"]]},
+{"fen":"r1b1k1nr/pppp1ppp/2n5/2b1p1q1/2BPP3/8/PPP2PPP/RNBQK2R b KQkq - 0 5","main":"Qxg2","reply":{"u":"h1f1","s":"Rf1"},"mv":[["g5g2","Qxg2",666,null,"d4c5 g2h1 c4f1 h1e4 c1e3","dxc5 Qxh1+ Bf1 Qxe4+ Be3"],
+["c5b4","Bb4+",558,null,"e1f1 g5d8 d4e5 c6e5 c4e2","Kf1 Qd8 dxe5 Nxe5 Be2"],
+["g5g6","Qg6",323,null,"d4c5 g6g2 h1f1 g2e4 d1e2","dxc5 Qxg2 Rf1 Qxe4+ Qe2"],
+["g5h4","Qh4",222,null,"d1f3 g8f6 d4c5 c6d4 f3d3","Qf3 Nf6 dxc5 Nd4 Qd3"],
+["g5e7","Qe7",30,null,"d4c5 e7c5 d1d3 g8f6 e1g1","dxc5 Qxc5 Qd3 Nf6 O-O"],
+["g5f6","Qf6",-71,null,"d4c5 f6g6 e1g1 g6e4 b2b3","dxc5 Qg6 O-O Qxe4 b3"],
+["g5d8","Qd8",-87,null,"d4c5 d7d6 b1c3 c6d4 c5d6","dxc5 d6 Nc3 Nd4 cxd6"],
+["g5c1","Qxc1",-343,null,"d1c1 c5d4 c1g5 g7g6 b1d2","Qxc1 Bxd4 Qg5 g6 Nd2"],
+["c6d4","Nxd4",-593,null,"c1g5 d7d5 e4d5 c8f5 b1c3","Bxg5 d5 exd5 Bf5 Nc3"],
+["c5e7","Be7",-599,null,"c1g5 e7g5 d4d5 c6e7 h2h4","Bxg5 Bxg5 d5 Nce7 h4"],
+["c5d4","Bxd4",-615,null,"c1g5 d4b2 b1d2 b2c3 e1g1","Bxg5 Bxb2 Nd2 Bc3 O-O"],
+["d7d5","d5",-617,null,"c1g5 c6d4 e4d5 c8f5 e1g1","Bxg5 Nxd4 exd5 Bf5 O-O"],
+["g5f4","Qf4",-618,null,"c1f4 c5d4 f4g3 d4b2 b1d2","Bxf4 Bxd4 Bg3 Bxb2 Nd2"],
+["h7h6","h6",-626,null,"c1g5 h6g5 d4c5 g8f6 b1d2","Bxg5 hxg5 dxc5 Nf6 Nd2"],
+["g5g3","Qg3",-635,null,"f2g3 c6d4 c2c3 g8f6 c3d4","fxg3 Nxd4 c3 Nf6 cxd4"],
+["g5f5","Qf5",-640,null,"e4f5 c6d4 b1c3 g8f6 e1g1","exf5 Nxd4 Nc3 Nf6 O-O"],
+["d7d6","d6",-648,null,"c1g5 c6d4 c2c3 d4e6 c4e6","Bxg5 Nxd4 c3 Ne6 Bxe6"],
+["g8f6","Nf6",-650,null,"c1g5 c5d4 b1d2 d4b2 g5f6","Bxg5 Bxd4 Nd2 Bxb2 Bxf6"],
+["a7a6","a6",-657,null,"c1g5 c5d4 c2c3 d4a7 c4b3","Bxg5 Bxd4 c3 Ba7 Bb3"],
+["c5b6","Bb6",-657,null,"c1g5 d7d6 c2c3 e5d4 g5f4","Bxg5 d6 c3 exd4 Bf4"],
+["g5d2","Qd2+",-664,null,"c1d2 c5d4 c2c3 d4b6 d2g5","Bxd2 Bxd4 c3 Bb6 Bg5"],
+["a7a5","a5",-672,null,"c1g5 c5d4 c2c3 d4a7 b1a3","Bxg5 Bxd4 c3 Ba7 Na3"],
+["c6a5","Na5",-672,null,"c1g5 c5d4 c2c3 d4f2 e1f2","Bxg5 Bxd4 c3 Bxf2+ Kxf2"],
+["c5a3","Ba3",-675,null,"c1g5 a3b2 b1d2 h7h6 g5h4","Bxg5 Bxb2 Nd2 h6 Bh4"],
+["e5d4","exd4",-680,null,"c1g5 d4d3 g5f4 d3c2 d1c2","Bxg5 d3 Bf4 dxc2 Qxc2"],
+["g5e3","Qe3+",-680,null,"c1e3 c6d4 b1c3 d7d6 c3d5","Bxe3 Nxd4 Nc3 d6 Nd5"],
+["b7b6","b6",-683,null,"c1g5 c6d4 c2c3 d4e6 c4e6","Bxg5 Nxd4 c3 Ne6 Bxe6"],
+["c6e7","Nce7",-689,null,"c1g5 c5d4 c2c3 d4b6 b1d2","Bxg5 Bxd4 c3 Bb6 Nd2"],
+["h7h5","h5",-689,null,"c1g5 d7d5 c4b5 d5e4 c2c3","Bxg5 d5 Bb5 dxe4 c3"],
+["g5h6","Qh6",-693,null,"c1h6 g8h6 d4c5 d7d6 c2c3","Bxh6 Nxh6 dxc5 d6 c3"],
+["g8e7","Nge7",-698,null,"c1g5 c6d4 g5e7 c5e7 c4d3","Bxg5 Nxd4 Bxe7 Bxe7 Bd3"],
+["c6d8","Nd8",-705,null,"c1g5 c5d4 c2c3 d4b6 g5e3","Bxg5 Bxd4 c3 Bb6 Be3"],
+["g8h6","Nh6",-706,null,"c1g5 d7d5 d4c5 d5c4 b1c3","Bxg5 d5 dxc5 dxc4 Nc3"],
+["f7f6","f6",-711,null,"c1g5 c6d4 g5e3 d7d5 c2c3","Bxg5 Nxd4 Be3 d5 c3"],
+["a8b8","Rb8",-713,null,"c1g5 h7h6 g5e3 c5d4 b1d2","Bxg5 h6 Be3 Bxd4 Nd2"],
+["b7b5","b5",-714,null,"c1g5 c6d4 c4d3 c8b7 c2c3","Bxg5 Nxd4 Bd3 Bb7 c3"],
+["g5g4","Qg4",-716,null,"d1g4 c5f8 g4h5 g7g6 h5d1","Qxg4 Bf8 Qh5 g6 Qd1"],
+["g7g6","g6",-717,null,"c1g5 h7h6 g5c1 c6d4 c2c3","Bxg5 h6 Bc1 Nxd4 c3"],
+["e8f8","Kf8",-717,null,"c1g5 d7d5 d4c5 d5c4 b1c3","Bxg5 d5 dxc5 dxc4 Nc3"],
+["c5d6","Bd6",-725,null,"c1g5 c6d4 c2c3 d4e6 g5e3","Bxg5 Nxd4 c3 Ne6 Be3"],
+["c6b4","Nb4",-728,null,"c1g5 c5d4 c2c3 d7d5 e4d5","Bxg5 Bxd4 c3 d5 exd5"],
+["c5f8","Bf8",-737,null,"c1g5 f8e7 g5e7 g8e7 c4f7","Bxg5 Be7 Bxe7 Ngxe7 Bxf7+"],
+["e8d8","Kd8",-748,null,"c1g5 c5e7 g5e3 g8f6 c2c3","Bxg5+ Be7 Be3 Nf6 c3"],
+["c6b8","Nb8",-754,null,"c1g5 c5d4 c2c3 d4b6 d1f3","Bxg5 Bxd4 c3 Bb6 Qf3"],
+["f7f5","f5",-775,null,"c1g5 c6d4 c2c3 d4c2 d1c2","Bxg5 Nxd4 c3 Nc2+ Qxc2"],
+["g5h5","Qh5",-812,null,"d1h5 c5b4 c2c3 g7g6 h5f3","Qxh5 Bb4+ c3 g6 Qf3"],
+["e8e7","Ke7",-859,null,"c1g5 f7f6 d4c5 f6g5 b1c3","Bxg5+ f6 dxc5 fxg5 Nc3"]]},
+{"fen":"r1b1k1nr/pppp1ppp/2n5/2b1p3/2BPP3/8/PPP2PqP/RNBQKR2 b Qkq - 1 6","main":"Qxe4+","reply":{"u":"c4e2","s":"Be2"},"mv":[["g2e4","Qxe4+",873,null,"d1e2 e4e2 c4e2 e5d4 f1g1","Qe2 Qxe2+ Bxe2 exd4 Rg1"],
+["c6d4","Nxd4",765,null,"b1c3 g8f6 c1e3 e8g8 c4d3","Nc3 Nf6 Be3 O-O Bd3"],
+["d7d5","d5",751,null,"d4c5 d5c4 c1e3 g8e7 d1e2","dxc5 dxc4 Be3 Nge7 Qe2"],
+["c5d4","Bxd4",744,null,"b1d2 g2g6 d1e2 d4b6 d2f3","Nd2 Qg6 Qe2 Bb6 Nf3"],
+["c5b4","Bb4+",742,null,"c2c3 g2e4 c1e3 e5d4 d1b3","c3 Qxe4+ Be3 exd4 Qb3"],
+["e5d4","exd4",700,null,"d1h5 g2e4 e1d1 e4g6 h5c5","Qh5 Qxe4+ Kd1 Qg6 Qxc5"],
+["c5b6","Bb6",693,null,"b1d2 e5d4 d2f3 b6a5 c2c3","Nd2 exd4 Nf3 Ba5+ c3"],
+["c5d6","Bd6",689,null,"b1d2 e5d4 d2f3 c6e5 f3e5","Nd2 exd4 Nf3 Ne5 Nxe5"],
+["c5e7","Be7",687,null,"b1d2 d7d6 d4d5 c6d8 c4d3","Nd2 d6 d5 Nd8 Bd3"],
+["c5f8","Bf8",677,null,"b1d2 e5d4 d2f3 f8b4 c2c3","Nd2 exd4 Nf3 Bb4+ c3"],
+["c6b4","Nb4",584,null,"d4c5 g2e4 c1e3 b4c2 e1d2","dxc5 Qxe4+ Be3 Nxc2+ Kd2"],
+["b7b5","b5",549,null,"d4c5 b5c4 b1c3 c6d4 c1e3","dxc5 bxc4 Nc3 Nd4 Be3"],
+["b7b6","b6",494,null,"d4c5 g2e4 d1e2 e4e2 c4e2","dxc5 Qxe4+ Qe2 Qxe2+ Bxe2"],
+["d7d6","d6",462,null,"d4c5 g2e4 d1e2 e4e2 c4e2","dxc5 Qxe4+ Qe2 Qxe2+ Bxe2"],
+["g8e7","Nge7",450,null,"d4c5 g2e4 d1e2 e4e2 c4e2","dxc5 Qxe4+ Qe2 Qxe2+ Bxe2"],
+["g8f6","Nf6",441,null,"d4c5 g2e4 d1e2 c6d4 e2e4","dxc5 Qxe4+ Qe2 Nd4 Qxe4"],
+["c6a5","Na5",428,null,"d4c5 a5c4 d1e2 d7d5 b1c3","dxc5 Nxc4 Qe2 d5 Nc3"],
+["c5a3","Ba3",402,null,"b1a3 g2e4 c1e3 c6d4 c4d3","Nxa3 Qxe4+ Be3 Nxd4 Bd3"],
+["a7a6","a6",393,null,"d4c5 g2e4 d1e2 e4e2 c4e2","dxc5 Qxe4+ Qe2 Qxe2+ Bxe2"],
+["h7h6","h6",391,null,"d4c5 g2e4 d1e2 e4e2 c4e2","dxc5 Qxe4+ Qe2 Qxe2+ Bxe2"],
+["f7f6","f6",386,null,"d4c5 g2e4 d1e2 e4e2 c4e2","dxc5 Qxe4+ Qe2 Qxe2+ Bxe2"],
+["e8e7","Ke7",381,null,"d4c5 g2e4 d1e2 e4e2 c4e2","dxc5 Qxe4+ Qe2 Qxe2+ Bxe2"],
+["e8d8","Kd8",375,null,"d4c5 g2e4 d1e2 e4e2 c4e2","dxc5 Qxe4+ Qe2 Qxe2+ Bxe2"],
+["h7h5","h5",371,null,"d4c5 g2e4 d1e2 e4e2 c4e2","dxc5 Qxe4+ Qe2 Qxe2+ Bxe2"],
+["e8f8","Kf8",369,null,"d4c5 g2e4 d1e2 e4e2 c4e2","dxc5 Qxe4+ Qe2 Qxe2+ Bxe2"],
+["f7f5","f5",369,null,"d4c5 g2e4 d1e2 e4e2 c4e2","dxc5 Qxe4+ Qe2 Qxe2+ Bxe2"],
+["a8b8","Rb8",364,null,"d4c5 g2e4 d1e2 e4e2 c4e2","dxc5 Qxe4+ Qe2 Qxe2+ Bxe2"],
+["g7g6","g6",362,null,"d4c5 g2e4 d1e2 e4e2 c4e2","dxc5 Qxe4+ Qe2 Qxe2+ Bxe2"],
+["g8h6","Nh6",359,null,"d4c5 g2e4 d1e2 e4e2 c4e2","dxc5 Qxe4+ Qe2 Qxe2+ Bxe2"],
+["g2g6","Qg6",358,null,"d4c5 g6e4 d1e2 e4e2 c4e2","dxc5 Qxe4+ Qe2 Qxe2+ Bxe2"],
+["g7g5","g5",331,null,"d4c5 g2e4 d1e2 e4e2 c4e2","dxc5 Qxe4+ Qe2 Qxe2+ Bxe2"],
+["a7a5","a5",320,null,"d4c5 g2e4 d1e2 e4e2 c4e2","dxc5 Qxe4+ Qe2 Qxe2+ Bxe2"],
+["c6e7","Nce7",241,null,"d4c5 g2e4 c4e2 g8f6 b1c3","dxc5 Qxe4+ Be2 Nf6 Nc3"],
+["c6d8","Nd8",227,null,"d4c5 g2e4 d1e2 e4e2 c4e2","dxc5 Qxe4+ Qe2 Qxe2+ Bxe2"],
+["g2h2","Qxh2",227,null,"d4c5 d7d6 c5d6 g8f6 d6c7","dxc5 d6 cxd6 Nf6 dxc7"],
+["g2h3","Qh3",161,null,"d4c5 c6d4 b1d2 g8f6 c2c3","dxc5 Nd4 Nd2 Nf6 c3"],
+["c6b8","Nb8",78,null,"d4c5 g2e4 c4e2 g8e7 b1c3","dxc5 Qxe4+ Be2 Ne7 Nc3"],
+["g2f1","Qxf1+",-97,null,"e1f1 c6d4 d1h5 d7d5 c4d5","Kxf1 Nxd4 Qh5 d5 Bxd5"],
+["g2f2","Qxf2+",-580,null,"f1f2 c6d4 c4f7 e8e7 f7c4","Rxf2 Nxd4 Bxf7+ Ke7 Bc4"],
+["g2f3","Qf3",-624,null,"d1f3 c5b4 c1d2 g8f6 d4d5","Qxf3 Bb4+ Bd2 Nf6 d5"],
+["g2g5","Qg5",-630,null,"c1g5 c5d4 c2c3 h7h6 g5e3","Bxg5 Bxd4 c3 h6 Be3"],
+["g2g4","Qg4",-630,null,"d1g4 c5f8 d4d5 c6d4 g4d1","Qxg4 Bf8 d5 Nd4 Qd1"],
+["g2h1","Qh1",-632,null,"f1h1 c5d4 b1c3 d4c3 b2c3","Rxh1 Bxd4 Nc3 Bxc3+ bxc3"],
+["g2g3","Qg3",-655,null,"c4f7 e8f7 f2g3 g8f6 d4c5","Bxf7+ Kxf7 fxg3+ Nf6 dxc5"],
+["g2g1","Qg1",-659,null,"f1g1 c5d4 c2c3 d4b6 c1e3","Rxg1 Bxd4 c3 Bb6 Be3"]]}]},{"id":"fried","intro":[{"u":"e2e4","s":"e4"},{"u":"e7e5","s":"e5"},{"u":"g1f3","s":"Nf3"},{"u":"b8c6","s":"Nc6"},{"u":"f1c4","s":"Bc4"},{"u":"g8f6","s":"Nf6"},{"u":"f3g5","s":"Ng5"}],"steps":[{"fen":"r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4","main":"d5","reply":{"u":"e4d5","s":"exd5"},"mv":[["d7d5","d5",-26,null,"e4d5 c6a5 c4b5 c7c6 d5c6","exd5 Na5 Bb5+ c6 dxc6"],
+["f8c5","Bc5",-107,null,"c4f7 e8e7 f7b3 h8f8 e1g1","Bxf7+ Ke7 Bb3 Rf8 O-O"],
+["d8e7","Qe7",-197,null,"c4f7 e8d8 f7b3 d8e8 d2d3","Bxf7+ Kd8 Bb3 Ke8 d3"],
+["f6e4","Nxe4",-220,null,"c4f7 e8e7 d2d4 h7h6 g5e4","Bxf7+ Ke7 d4 h6 Nxe4"],
+["b7b5","b5",-349,null,"c4f7 e8e7 f7b3 c6d4 g5f7","Bxf7+ Ke7 Bb3 Nd4 Nf7"],
+["c6a5","Na5",-360,null,"c4f7 e8e7 d2d4 d7d6 d4d5","Bxf7+ Ke7 d4 d6 d5"],
+["c6d4","Nd4",-377,null,"g5f7 d8e7 f7h8 d7d5 c2c3","Nxf7 Qe7 Nxh8 d5 c3"],
+["f6d5","Nd5",-407,null,"d2d4 h7h6 e4d5 c6a5 g5f7","d4 h6 exd5 Na5 Nxf7"],
+["f8b4","Bb4",-440,null,"g5f7 d8e7 f7h8 d7d5 e4d5","Nxf7 Qe7 Nxh8 d5 exd5"],
+["c6b4","Nb4",-475,null,"g5f7 d8e7 f7h8 d7d5 c4b5","Nxf7 Qe7 Nxh8 d5 Bb5+"],
+["a7a6","a6",-519,null,"g5f7 d8e7 f7h8 d7d5 e4d5","Nxf7 Qe7 Nxh8 d5 exd5"],
+["d7d6","d6",-520,null,"g5f7 d8e7 f7h8 c8e6 d2d3","Nxf7 Qe7 Nxh8 Be6 d3"],
+["f8d6","Bd6",-535,null,"g5f7 d8e7 f7h8 d6c5 b1c3","Nxf7 Qe7 Nxh8 Bc5 Nc3"],
+["f8a3","Ba3",-574,null,"b1a3 e8g8 d2d3 h7h6 g5f3","Nxa3 O-O d3 h6 Nf3"],
+["a8b8","Rb8",-580,null,"g5f7 d8e7 f7h8 d7d5 c4d5","Nxf7 Qe7 Nxh8 d5 Bxd5"],
+["g7g6","g6",-589,null,"g5f7 d8e7 f7h8 d7d5 e4d5","Nxf7 Qe7 Nxh8 d5 exd5"],
+["e8e7","Ke7",-595,null,"g5f7 d8e8 f7h8 d7d5 e4d5","Nxf7 Qe8 Nxh8 d5 exd5"],
+["h7h5","h5",-597,null,"g5f7 d8e7 f7h8 d7d5 c4d5","Nxf7 Qe7 Nxh8 d5 Bxd5"],
+["a7a5","a5",-607,null,"g5f7 d8e7 f7h8 d7d5 e4d5","Nxf7 Qe7 Nxh8 d5 exd5"],
+["f8e7","Be7",-619,null,"g5f7 d7d5 f7d8 d5c4 d8c6","Nxf7 d5 Nxd8 dxc4 Nxc6"],
+["b7b6","b6",-622,null,"g5f7 d8e7 f7h8 d7d5 e4d5","Nxf7 Qe7 Nxh8 d5 exd5"],
+["c6b8","Nb8",-629,null,"g5f7 d7d5 f7d8 d5c4 d8b7","Nxf7 d5 Nxd8 dxc4 Nxb7"],
+["f6g4","Ng4",-632,null,"c4f7 e8e7 b1c3 h7h6 c3d5","Bxf7+ Ke7 Nc3 h6 Nd5+"],
+["h7h6","h6",-636,null,"g5f7 d8e7 f7h8 d7d5 e4d5","Nxf7 Qe7 Nxh8 d5 exd5"],
+["h8g8","Rg8",-643,null,"c4f7 e8e7 b1c3 c6d4 f7g8","Bxf7+ Ke7 Nc3 Nd4 Bxg8"],
+["f6g8","Ng8",-658,null,"c4f7 e8e7 b1c3 h7h6 c3d5","Bxf7+ Ke7 Nc3 h6 Nd5+"],
+["f6h5","Nh5",-784,null,"c4f7 e8e7 f7h5 g7g6 h5e2","Bxf7+ Ke7 Bxh5 g6 Be2"],
+["c6e7","Ne7",null,-1,"c4f7","Bxf7#"]]},
+{"fen":"r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5","main":"Na5","reply":{"u":"c4b5","s":"Bb5+"},"mv":[["c6a5","Na5",-3,null,"c4b5 c7c6 d5c6 b7c6 d1f3","Bb5+ c6 dxc6 bxc6 Qf3"],
+["c6d4","Nd4",-51,null,"c2c3 b7b5 c4f1 f6d5 g5f7","c3 b5 Bf1 Nxd5 Nxf7"],
+["c6b4","Nb4",-54,null,"e1g1 c8g4 f2f3 g4h5 f1e1","O-O Bg4 f3 Bh5 Re1"],
+["b7b5","b5",-55,null,"c4f1 c6d4 c2c3 f6d5 g5f7","Bf1 Nd4 c3 Nxd5 Nxf7"],
+["f6d5","Nxd5",-121,null,"g5f7 e8f7 d1f3 f7e6 b1c3","Nxf7 Kxf7 Qf3+ Ke6 Nc3"],
+["c6e7","Ne7",-192,null,"d2d4 c8g4 f2f3 g4h5 d4e5","d4 Bg4 f3 Bh5 dxe5"],
+["c8g4","Bg4",-225,null,"g5f7 g4d1 f7d8 d1c2 d5c6","Nxf7 Bxd1 Nxd8 Bxc2 dxc6"],
+["c6b8","Nb8",-283,null,"d5d6 c8e6 g5e6 f7e6 d6c7","d6 Be6 Nxe6 fxe6 dxc7"],
+["h7h6","h6",-296,null,"g5f7 e8f7 d5c6 f7g6 b1c3","Nxf7 Kxf7 dxc6+ Kg6 Nc3"],
+["f6g4","Ng4",-317,null,"d5c6 d8g5 d1f3 a8b8 f3f7","dxc6 Qxg5 Qf3 Rb8 Qxf7+"],
+["f8c5","Bc5",-377,null,"d5c6 c5f2 e1f2 d8d4 f2f1","dxc6 Bxf2+ Kxf2 Qd4+ Kf1"],
+["f6g8","Ng8",-459,null,"d1h5 g7g6 h5f3 c8f5 d5c6","Qh5 g6 Qf3 Bf5 dxc6"],
+["d8d7","Qd7",-469,null,"d5c6 d7c6 d2d3 c6g2 d1f3","dxc6 Qxc6 d3 Qxg2 Qf3"],
+["d8d6","Qd6",-508,null,"d5c6 d6c6 d2d3 c6g2 d1f3","dxc6 Qxc6 d3 Qxg2 Qf3"],
+["f8b4","Bb4",-523,null,"d5c6 e8g8 b1c3 e5e4 c6b7","dxc6 O-O Nc3 e4 cxb7"],
+["f8d6","Bd6",-546,null,"d5c6 e8g8 d2d3 h7h6 c6b7","dxc6 O-O d3 h6 cxb7"],
+["e5e4","e4",-566,null,"d5c6 f8c5 d2d4 c5d4 g5f7","dxc6 Bc5 d4 Bxd4 Nxf7"],
+["f8e7","Be7",-570,null,"d5c6 e8g8 d2d3 h7h6 g5e4","dxc6 O-O d3 h6 Ne4"],
+["a7a5","a5",-584,null,"d5c6 f8c5 e1g1 e8g8 b1c3","dxc6 Bc5 O-O O-O Nc3"],
+["a8b8","Rb8",-600,null,"d5c6 f8c5 c4f7 e8e7 d1e2","dxc6 Bc5 Bxf7+ Ke7 Qe2"],
+["d8d5","Qxd5",-610,null,"c4d5 f6d5 e1g1 f7f6 g5e4","Bxd5 Nxd5 O-O f6 Ne4"],
+["c8f5","Bf5",-616,null,"d5c6 f8c5 c6b7 a8b8 d2d4","dxc6 Bc5 cxb7 Rb8 d4"],
+["f8a3","Ba3",-625,null,"b1a3 f6d5 d2d3 h7h6 g5e4","Nxa3 Nxd5 d3 h6 Ne4"],
+["f6d7","Nd7",-632,null,"g5f7 d8h4 d5c6 h4c4 c6d7","Nxf7 Qh4 dxc6 Qxc4 cxd7+"],
+["b7b6","b6",-639,null,"d5c6 f8c5 c4f7 e8e7 d2d4","dxc6 Bc5 Bxf7+ Ke7 d4"],
+["h7h5","h5",-650,null,"d5c6 f8c5 e1g1 f6g4 d2d4","dxc6 Bc5 O-O Ng4 d4"],
+["c8d7","Bd7",-650,null,"d5c6 d7c6 c4f7 e8d7 e1g1","dxc6 Bxc6 Bxf7+ Kd7 O-O"],
+["g7g6","g6",-660,null,"d5c6 f8c5 e1g1 e8g8 b1c3","dxc6 Bc5 O-O O-O Nc3"],
+["a7a6","a6",-661,null,"d5c6 f8c5 c4f7 e8e7 d1e2","dxc6 Bc5 Bxf7+ Ke7 Qe2"],
+["f6e4","Ne4",-670,null,"g5e4 c6d4 c2c3 d8h4 d2d3","Nxe4 Nd4 c3 Qh4 d3"],
+["c8h3","Bh3",-679,null,"g5h3 f6d5 e1g1 h7h6 b1c3","Nxh3 Nxd5 O-O h6 Nc3"],
+["d8e7","Qe7",-685,null,"d5c6 h7h6 g5f7 h8h7 d1e2","dxc6 h6 Nxf7 Rh7 Qe2"],
+["h8g8","Rg8",-689,null,"d5c6 f8c5 d2d4 d8d4 d1d4","dxc6 Bc5 d4 Qxd4 Qxd4"],
+["c8e6","Be6",-704,null,"d5e6 f7e6 e1g1 f8d6 b1c3","dxe6 fxe6 O-O Bd6 Nc3"],
+["f6h5","Nh5",-745,null,"d1h5 g7g6 h5f3 d8g5 d5c6","Qxh5 g6 Qf3 Qxg5 dxc6"],
+["e8e7","Ke7",-774,null,"d5c6 d8d6 c6b7 c8b7 d1e2","dxc6 Qd6 cxb7 Bxb7 Qe2"],
+["e8d7","Kd7",-820,null,"d5c6 d7c6 g5f7 d8d4 d1f3","dxc6+ Kxc6 Nxf7 Qd4 Qf3+"]]},
+{"fen":"r1bqkb1r/ppp2ppp/5n2/nB1Pp1N1/8/8/PPPP1PPP/RNBQK2R b KQkq - 2 6","main":"c6","reply":{"u":"d5c6","s":"dxc6"},"mv":[["c7c6","c6",0,null,"d5c6 b7c6 d1f3 f8e7 b5c6","dxc6 bxc6 Qf3 Be7 Bxc6+"],
+["c8d7","Bd7",-28,null,"d1e2 f8e7 g5f3 e8g8 f3e5","Qe2 Be7 Nf3 O-O Nxe5"],
+["f6d7","Nd7",-169,null,"g5e6 f7e6 d5e6 h7h5 e1g1","Ne6 fxe6 dxe6 h5 O-O"],
+["e8e7","Ke7",-314,null,"e1g1 h7h6 d1e2 h6g5 e2e5","O-O h6 Qe2 hxg5 Qxe5+"],
+["a5c6","Nc6",-683,null,"d5c6 a8b8 b1c3 b7c6 b5c6","dxc6 Rb8 Nc3 bxc6 Bxc6+"],
+["d8d7","Qd7",-711,null,"b5d7 c8d7 b1c3 f8b4 e1g1","Bxd7+ Bxd7 Nc3 Bb4 O-O"]]},
+{"fen":"r1bqkb1r/pp3ppp/2P2n2/nB2p1N1/8/8/PPPP1PPP/RNBQK2R b KQkq - 0 7","main":"bxc6","reply":{"u":"b5e2","s":"Be2"},"mv":[["b7c6","bxc6",-20,null,"b5d3 f6d5 g5f3 f8d6 e1g1","Bd3 Nd5 Nf3 Bd6 O-O"],
+["a5c6","Nxc6",-66,null,"d2d3 f8c5 b5c6 b7c6 e1g1","d3 Bc5 Bxc6+ bxc6 O-O"],
+["e8e7","Ke7",-471,null,"d1e2 d8c7 c6b7 c8b7 e1g1","Qe2 Qc7 cxb7 Bxb7 O-O"],
+["f6d7","Nd7",-669,null,"c6d7 c8d7 b5d7 d8d7 e1g1","cxd7+ Bxd7 Bxd7+ Qxd7 O-O"],
+["c8d7","Bd7",-752,null,"c6d7 f6d7 g5e4 a7a6 b5e2","cxd7+ Nxd7 Ne4 a6 Be2"],
+["b7b6","b6",-754,null,"c6c7 d8d7 b5d7 c8d7 d2d4","c7+ Qd7 Bxd7+ Bxd7 d4"],
+["f8e7","Be7",-756,null,"c6b7 c8d7 b5d7 f6d7 d1f3","cxb7+ Bd7 Bxd7+ Nxd7 Qf3"],
+["c8g4","Bg4",-758,null,"c6b7 e8e7 b7a8q d8a8 f2f3","cxb7+ Ke7 bxa8=Q Qxa8 f3"],
+["h7h6","h6",-817,null,"c6b7 c8d7 b5d7 e8d7 g5f7","cxb7+ Bd7 Bxd7+ Kxd7 Nxf7"],
+["h7h5","h5",-818,null,"c6b7 c8d7 b7a8r d8a8 b5d7","cxb7+ Bd7 bxa8=R Qxa8 Bxd7+"],
+["a7a6","a6",-819,null,"c6b7 a6b5 b7a8q f8c5 g5e4","cxb7+ axb5 bxa8=Q Bc5 Ne4"],
+["h8g8","Rg8",-825,null,"c6b7 c8d7 b5d7 e8d7 b7a8b","cxb7+ Bd7 Bxd7+ Kxd7 bxa8=B"],
+["e5e4","e4",-826,null,"c6b7 c8d7 b7a8q d8a8 b5d7","cxb7+ Bd7 bxa8=Q Qxa8 Bxd7+"],
+["f8d6","Bd6",-836,null,"c6b7 c8d7 b5d7 e8d7 b7a8r","cxb7+ Bd7 Bxd7+ Kxd7 bxa8=R"],
+["d8d5","Qd5",-839,null,"c6b7 f6d7 b7a8q d5a8 e1g1","cxb7+ Nd7 bxa8=Q Qxa8 O-O"],
+["c8f5","Bf5",-841,null,"c6b7 f6d7 b7a8r d8a8 g5f3","cxb7+ Nd7 bxa8=R Qxa8 Nf3"],
+["f8c5","Bc5",-844,null,"c6b7 c8d7 b7a8r c5f2 e1f2","cxb7+ Bd7 bxa8=R Bxf2+ Kxf2"],
+["f8b4","Bb4",-873,null,"c6b7 c8d7 b5d7 e8d7 b7a8q","cxb7+ Bd7 Bxd7+ Kxd7 bxa8=Q"],
+["c8h3","Bh3",-899,null,"c6b7 h3d7 b5d7 e8d7 b7a8b","cxb7+ Bd7 Bxd7+ Kxd7 bxa8=B"],
+["d8d7","Qd7",-900,null,"c6d7 c8d7 b5d7 f6d7 e1g1","cxd7+ Bxd7 Bxd7+ Nxd7 O-O"],
+["a5c4","Nc4",-901,null,"c6b7 c8d7 b5d7 e8d7 b7a8r","cxb7+ Bd7 Bxd7+ Kxd7 bxa8=R"],
+["c8e6","Be6",-901,null,"c6b7 e8e7 b7a8r d8a8 e1g1","cxb7+ Ke7 bxa8=R Qxa8 O-O"],
+["f8a3","Ba3",-906,null,"c6b7 c8d7 b5d7 e8d7 b7a8b","cxb7+ Bd7 Bxd7+ Kxd7 bxa8=B"],
+["g7g6","g6",-916,null,"c6b7 c8d7 b5d7 e8d7 b7a8q","cxb7+ Bd7 Bxd7+ Kxd7 bxa8=Q"],
+["f6e4","Ne4",-938,null,"c6b7 c8d7 b5d7 e8d7 d1g4","cxb7+ Bd7 Bxd7+ Kxd7 Qg4+"],
+["a8b8","Rb8",-940,null,"c6c7 c8d7 b5d7 f6d7 c7d8r","c7+ Bd7 Bxd7+ Nxd7 cxd8=R+"],
+["d8b6","Qb6",-960,null,"c6b7 b6b5 b7a8q b5c4 d2d3","cxb7+ Qxb5 bxa8=Q Qc4 d3"],
+["d8d3","Qd3",-966,null,"c6b7 d3b5 b7a8q b5a6 g5e4","cxb7+ Qxb5 bxa8=Q Qa6 Ne4"],
+["d8d2","Qxd2+",-1026,null,"c1d2 a5c6 d1f3 c8d7 f3b3","Bxd2 Nxc6 Qf3 Bd7 Qb3"],
+["a5b3","Nb3",-1044,null,"c6b7 c8d7 b5d7 e8d7 b7a8q","cxb7+ Bd7 Bxd7+ Kxd7 bxa8=Q"],
+["f6g4","Ng4",-1328,null,"c6b7 c8d7 b5d7 e8d7 d1g4","cxb7+ Bd7 Bxd7+ Kxd7 Qxg4+"],
+["f6h5","Nh5",-1441,null,"d1h5 d8d5 c6b7 e8d8 b7a8r","Qxh5 Qd5 cxb7+ Kd8 bxa8=R"],
+["d8c7","Qc7",-1518,null,"c6b7 e8e7 b7a8q h7h6 g5f3","cxb7+ Ke7 bxa8=Q h6 Nf3"],
+["d8d4","Qd4",-1560,null,"c6b7 e8d8 b7a8q d8c7 g5f7","cxb7+ Kd8 bxa8=Q Kc7 Nxf7"],
+["d8d6","Qd6",-1842,null,"c6b7 e8e7 b7a8q d6c5 d1e2","cxb7+ Ke7 bxa8=Q Qc5 Qe2"],
+["f6d5","Nd5",-2067,null,"c6b7 e8e7 b7a8q f7f5 a8a7","cxb7+ Ke7 bxa8=Q f5 Qxa7+"],
+["d8e7","Qe7",-2071,null,"c6b7 e8d8 b7a8q e5e4 b1c3","cxb7+ Kd8 bxa8=Q e4 Nc3"],
+["f6g8","Ng8",-2227,null,"c6b7 e8e7 b7a8q f7f5 d2d4","cxb7+ Ke7 bxa8=Q f5 d4"]]},
+{"fen":"r1bqkb1r/p4ppp/2p2n2/n3p1N1/8/8/PPPPBPPP/RNBQK2R b KQkq - 1 8","main":"h6","reply":{"u":"g5f3","s":"Nf3"},"mv":[["h7h6","h6",10,null,"g5h3 g7g5 b1c3 f8g7 d2d3","Nh3 g5 Nc3 Bg7 d3"],
+["f6d5","Nd5",-74,null,"d2d4 f8e7 c2c4 a5c4 e2c4","d4 Be7 c4 Nxc4 Bxc4"],
+["a8b8","Rb8",-98,null,"d2d3 f8e7 e1g1 e8g8 f1e1","d3 Be7 O-O O-O Re1"],
+["f8d6","Bd6",-100,null,"d2d3 d6c7 e1g1 a8b8 b1d2","d3 Bc7 O-O Rb8 Nd2"],
+["f8c5","Bc5",-101,null,"d2d3 e8g8 e1g1 c5b6 g5e4","d3 O-O O-O Bb6 Ne4"],
+["c8f5","Bf5",-105,null,"d2d3 h7h6 g5f3 f8d6 e1g1","d3 h6 Nf3 Bd6 O-O"],
+["f8e7","Be7",-107,null,"d2d3 d8c7 e1g1 e8g8 b1d2","d3 Qc7 O-O O-O Nd2"],
+["d8c7","Qc7",-107,null,"b1c3 f8e7 d2d4 h7h6 d4e5","Nc3 Be7 d4 h6 dxe5"],
+["g7g6","g6",-107,null,"d2d3 f8g7 e1g1 e8g8 f1e1","d3 Bg7 O-O O-O Re1"],
+["c6c5","c5",-112,null,"d2d3 a5c6 c2c3 f8e7 e2f3","d3 Nc6 c3 Be7 Bf3"],
+["c8b7","Bb7",-113,null,"d2d3 c6c5 e1g1 f8e7 e2f3","d3 c5 O-O Be7 Bf3"],
+["f8b4","Bb4",-117,null,"a2a3 b4d6 d2d3 e8g8 e1g1","a3 Bd6 d3 O-O O-O"],
+["f6d7","Nd7",-122,null,"d2d3 f8e7 g5e4 e8g8 e1g1","d3 Be7 Ne4 O-O O-O"],
+["a5b7","Nb7",-122,null,"d2d3 f8d6 g5e4 f6e4 d3e4","d3 Bd6 Ne4 Nxe4 dxe4"],
+["d8d7","Qd7",-133,null,"d2d3 f8e7 e1g1 c6c5 g5e4","d3 Be7 O-O c5 Ne4"],
+["c8d7","Bd7",-140,null,"d2d3 f8e7 e1g1 e8g8 g5f3","d3 Be7 O-O O-O Nf3"],
+["d8b6","Qb6",-141,null,"d2d3 f8e7 e1g1 e8g8 g5f3","d3 Be7 O-O O-O Nf3"],
+["d8d6","Qd6",-150,null,"d2d3 f8e7 e1g1 e8g8 g5e4","d3 Be7 O-O O-O Ne4"],
+["a7a6","a6",-150,null,"d2d3 f6d5 e1g1 f8d6 c2c4","d3 Nd5 O-O Bd6 c4"],
+["f6g8","Ng8",-169,null,"d2d3 g8e7 e1g1 e7g6 e2g4","d3 Ne7 O-O Ng6 Bg4"],
+["d8e7","Qe7",-169,null,"d2d3 e7c7 e1g1 f8e7 f1e1","d3 Qc7 O-O Be7 Re1"],
+["h7h5","h5",-187,null,"e1g1 f8e7 d2d3 f6g4 g5f3","O-O Be7 d3 Ng4 Nf3"],
+["e5e4","e4",-190,null,"d2d3 e4d3 d1d3 f8e7 d3d8","d3 exd3 Qxd3 Be7 Qxd8+"],
+["d8d5","Qd5",-191,null,"e1g1 d5d8 d2d3 f8d6 g5e4","O-O Qd8 d3 Bd6 Ne4"],
+["d8d4","Qd4",-193,null,"d2d3 f8d6 b1d2 e8g8 e1g1","d3 Bd6 Nd2 O-O O-O"],
+["h8g8","Rg8",-220,null,"b1c3 h7h6 g5e4 f6e4 c3e4","Nc3 h6 Nge4 Nxe4 Nxe4"],
+["f6g4","Ng4",-230,null,"e2g4 d8g5 g4f3 f8d6 e1g1","Bxg4 Qxg5 Bf3 Bd6 O-O"],
+["e8e7","Ke7",-304,null,"d2d3 e7e8 e1g1 d8c7 f1e1","d3 Ke8 O-O Qc7 Re1"],
+["c8e6","Be6",-431,null,"g5e6 f7e6 d2d3 f8c5 e2h5","Nxe6 fxe6 d3 Bc5 Bh5+"],
+["f6h5","Nh5",-575,null,"g5f7 e8f7 e2h5 g7g6 h5f3","Nxf7 Kxf7 Bxh5+ g6 Bf3"],
+["a5c4","Nc4",-611,null,"e2c4 f8c5 b1c3 c5f2 e1f2","Bxc4 Bc5 Nc3 Bxf2+ Kxf2"],
+["c8g4","Bg4",-625,null,"e2g4 h7h6 g5h3 d8d4 g4e2","Bxg4 h6 Nh3 Qd4 Be2"],
+["a5b3","Nb3",-646,null,"a2b3 h7h6 g5f3 e5e4 f3e5","axb3 h6 Nf3 e4 Ne5"],
+["f8a3","Ba3",-656,null,"b1a3 h7h6 g5f3 e5e4 f3e5","Nxa3 h6 Nf3 e4 Ne5"],
+["c8a6","Ba6",-681,null,"e2a6 h7h6 g5h3 g7g5 d1e2","Bxa6 h6 Nh3 g5 Qe2"],
+["e8d7","Kd7",-727,null,"g5f7 d8e8 f7h8 f8d6 e1g1","Nxf7 Qe8 Nxh8 Bd6 O-O"],
+["f6e4","Ne4",-738,null,"g5e4 f7f5 e4g3 f8d6 d2d3","Nxe4 f5 Ng3 Bd6 d3"],
+["c8h3","Bh3",-792,null,"g5h3 f8d6 e1g1 e8g8 d2d3","Nxh3 Bd6 O-O O-O d3"],
+["d8d3","Qd3",-915,null,"e2d3 h7h6 g5f7 e8f7 d3e2","Bxd3 h6 Nxf7 Kxf7 Be2"],
+["d8d2","Qxd2+",-924,null,"b1d2 f8e7 c2c3 e8g8 b2b4","Nxd2 Be7 c3 O-O b4"]]},
+{"fen":"r1bqkb1r/p4pp1/2p2n1p/n3p3/8/5N2/PPPPBPPP/RNBQK2R b KQkq - 1 9","main":"e4","reply":{"u":"f3e5","s":"Ne5"},"mv":[["e5e4","e4",33,null,"f3e5 d8d4 e5g4 c8g4 e2g4","Ne5 Qd4 Ng4 Bxg4 Bxg4"],
+["f8d6","Bd6",-82,null,"d2d3 e8g8 e1g1 c6c5 f1e1","d3 O-O O-O c5 Re1"],
+["d8c7","Qc7",-112,null,"d2d3 f8d6 e1g1 c8f5 b1c3","d3 Bd6 O-O Bf5 Nc3"],
+["f8c5","Bc5",-123,null,"d2d3 e8g8 e1g1 f8e8 a2a3","d3 O-O O-O Re8 a3"],
+["c8b7","Bb7",-140,null,"f3e5 f8d6 d2d4 e8g8 e5f3","Nxe5 Bd6 d4 O-O Nf3"],
+["a8b8","Rb8",-144,null,"f3e5 f8d6 d2d4 c6c5 c2c3","Nxe5 Bd6 d4 c5 c3"],
+["f6d7","Nd7",-145,null,"e1g1 f8d6 d2d3 e8g8 b1c3","O-O Bd6 d3 O-O Nc3"],
+["c6c5","c5",-148,null,"f3e5 f8d6 e2b5 e8f8 f2f4","Nxe5 Bd6 Bb5+ Kf8 f4"],
+["d8d6","Qd6",-150,null,"d2d4 e5e4 f3e5 d6c7 c1f4","d4 e4 Ne5 Qc7 Bf4"],
+["d8b6","Qb6",-153,null,"f3e5 f8d6 d2d4 e8g8 e1g1","Nxe5 Bd6 d4 O-O O-O"],
+["d8e7","Qe7",-154,null,"d2d4 e5e4 f3e5 e7c7 c1f4","d4 e4 Ne5 Qc7 Bf4"],
+["f6g4","Ng4",-160,null,"d2d3 f8d6 e1g1 e8g8 h2h3","d3 Bd6 O-O O-O h3"],
+["c8f5","Bf5",-176,null,"f3e5 f8d6 e5f3 e8g8 e1g1","Nxe5 Bd6 Nf3 O-O O-O"],
+["f8e7","Be7",-182,null,"f3e5 d8c7 d2d4 e8g8 e1g1","Nxe5 Qc7 d4 O-O O-O"],
+["d8d5","Qd5",-182,null,"b1c3 d5e6 d2d3 f8d6 e1g1","Nc3 Qe6 d3 Bd6 O-O"],
+["c8e6","Be6",-188,null,"f3e5 f8d6 e5f3 e8g8 e1g1","Nxe5 Bd6 Nf3 O-O O-O"],
+["a7a6","a6",-201,null,"f3e5 f8d6 d2d4 c6c5 e1g1","Nxe5 Bd6 d4 c5 O-O"],
+["f8b4","Bb4",-222,null,"f3e5 d8c7 e5f3 b4d6 e1g1","Nxe5 Qc7 Nf3 Bd6 O-O"],
+["f6d5","Nd5",-227,null,"f3e5 f8d6 d2d4 e8g8 c2c4","Nxe5 Bd6 d4 O-O c4"],
+["f6h5","Nh5",-254,null,"f3e5 h5f4 e2f3 d8g5 d2d4","Nxe5 Nf4 Bf3 Qg5 d4"],
+["f6e4","Ne4",-273,null,"e1g1 e4f2 f1f2 e5e4 e2f1","O-O Nxf2 Rxf2 e4 Bf1"],
+["h6h5","h5",-274,null,"f3e5 f8d6 d2d4 e8g8 e1g1","Nxe5 Bd6 d4 O-O O-O"],
+["d8d7","Qd7",-281,null,"f3e5 d7c7 d2d4 f8d6 e1g1","Nxe5 Qc7 d4 Bd6 O-O"],
+["c8g4","Bg4",-287,null,"f3e5 g4f5 e1g1 f8d6 d2d4","Nxe5 Bf5 O-O Bd6 d4"],
+["g7g5","g5",-289,null,"f3e5 f8g7 d2d4 a8b8 h2h4","Nxe5 Bg7 d4 Rb8 h4"],
+["g7g6","g6",-295,null,"f3e5 f8g7 d2d4 c6c5 d4c5","Nxe5 Bg7 d4 c5 dxc5"],
+["f6h7","Nh7",-300,null,"f3e5 f8d6 d2d4 e8g8 e1g1","Nxe5 Bd6 d4 O-O O-O"],
+["c8d7","Bd7",-307,null,"f3e5 d7f5 d2d4 f8d6 e1g1","Nxe5 Bf5 d4 Bd6 O-O"],
+["a5b7","Nb7",-322,null,"f3e5 f8d6 d2d4 d6e5 d4e5","Nxe5 Bd6 d4 Bxe5 dxe5"],
+["f6g8","Ng8",-326,null,"f3e5 f8d6 d2d4 g8e7 e1g1","Nxe5 Bd6 d4 Ne7 O-O"],
+["h8g8","Rg8",-453,null,"f3e5 d8d4 e5f3 d4b6 d2d4","Nxe5 Qd4 Nf3 Qb6 d4"],
+["c8h3","Bh3",-511,null,"g2h3 e5e4 f3h4 d8c8 e2g4","gxh3 e4 Nh4 Qc8 Bg4"],
+["e8e7","Ke7",-543,null,"f3e5 d8c7 d2d4 e7e8 e1g1","Nxe5 Qc7 d4 Ke8 O-O"],
+["h8h7","Rh7",-552,null,"f3e5 f8d6 d2d4 c8b7 e1g1","Nxe5 Bd6 d4 Bb7 O-O"],
+["a5c4","Nc4",-562,null,"e2c4 e5e4 f3e5 f8c5 c4f7","Bxc4 e4 Ne5 Bc5 Bxf7+"],
+["e8d7","Kd7",-577,null,"f3e5 d7e8 e1g1 f8d6 d2d4","Nxe5+ Ke8 O-O Bd6 d4"],
+["c8a6","Ba6",-583,null,"e2a6 e5e4 f3g1 f8d6 a6e2","Bxa6 e4 Ng1 Bd6 Be2"],
+["a5b3","Nb3",-631,null,"a2b3 e5e4 f3e5 f8d6 d2d4","axb3 e4 Ne5 Bd6 d4"],
+["f8a3","Ba3",-665,null,"b1a3 e5e4 f3e5 e8g8 d2d4","Nxa3 e4 Ne5 O-O d4"],
+["d8d4","Qd4",-839,null,"f3d4 e5d4 d2d3 f8b4 e1f1","Nxd4 exd4 d3 Bb4+ Kf1"],
+["d8d3","Qd3",-885,null,"e2d3 e5e4 d3e4 f6e4 e1g1","Bxd3 e4 Bxe4 Nxe4 O-O"],
+["d8d2","Qxd2+",-967,null,"c1d2 a5b7 f3e5 f8d6 e5d3","Bxd2 Nb7 Nxe5 Bd6 Nd3"]]}]},{"id":"jerome","intro":[{"u":"e2e4","s":"e4"},{"u":"e7e5","s":"e5"},{"u":"g1f3","s":"Nf3"},{"u":"b8c6","s":"Nc6"},{"u":"f1c4","s":"Bc4"},{"u":"f8c5","s":"Bc5"},{"u":"c4f7","s":"Bxf7+"}],"steps":[{"fen":"r1bqk1nr/pppp1Bpp/2n5/2b1p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 4","main":"Kxf7","reply":{"u":"f3e5","s":"Nxe5+"},"mv":[["e8f7","Kxf7",327,null,"f3e5 c6e5 d1h5 e5g6 h5d5","Nxe5+ Nxe5 Qh5+ Ng6 Qd5+"],
+["e8e7","Ke7",-250,null,"f7d5 g8f6 c2c3 c5b6 e1g1","Bd5 Nf6 c3 Bb6 O-O"],
+["e8f8","Kf8",-256,null,"f7d5 d7d6 c2c3 g8f6 e1g1","Bd5 d6 c3 Nf6 O-O"]]},
+{"fen":"r1bq2nr/pppp1kpp/2n5/2b1N3/4P3/8/PPPP1PPP/RNBQK2R b KQ - 0 5","main":"Nxe5","reply":{"u":"d1h5","s":"Qh5+"},"mv":[["c6e5","Nxe5",315,null,"d1h5 f7f8 h5e5 d7d5 d2d4","Qh5+ Kf8 Qxe5 d5 d4"],
+["f7f8","Kf8",216,null,"e5c6 d7c6 e1g1 d8d6 d2d3","Nxc6 dxc6 O-O Qd6 d3"],
+["f7e8","Ke8",-28,null,"e5c6 d8h4 d2d4 h4e4 d1e2","Nxc6 Qh4 d4 Qxe4+ Qe2"],
+["f7e6","Ke6",-119,null,"d1g4 e6e5 d2d4 c5d4 c1f4","Qg4+ Kxe5 d4+ Bxd4 Bf4+"],
+["f7e7","Ke7",-173,null,"d1h5 c5f2 e1f2 d8f8 f2g1","Qh5 Bxf2+ Kxf2 Qf8+ Kg1"],
+["f7f6","Kf6",-330,null,"d2d4 c6e5 d4e5 f6g6 d1g4","d4 Nxe5 dxe5+ Kg6 Qg4+"]]},
+{"fen":"r1bq2nr/pppp1kpp/8/2b1n2Q/4P3/8/PPPP1PPP/RNB1K2R b KQ - 1 6","main":"Kf8","reply":{"u":"h5e5","s":"Qxe5"},"mv":[["f7f8","Kf8",316,null,"h5e5 d7d6 e5g3 h7h5 h2h3","Qxe5 d6 Qg3 h5 h3"],
+["e5g6","Ng6",255,null,"h5d5 f7e8 d5c5 g8f6 d2d3","Qd5+ Ke8 Qxc5 Nf6 d3"],
+["g7g6","g6",248,null,"h5e5 d8e7 e5f4 e7f6 f4g3","Qxe5 Qe7 Qf4+ Qf6 Qg3"],
+["f7e6","Ke6",202,null,"h5f5 e6d6 f2f4 d8h4 g2g3","Qf5+ Kd6 f4 Qh4+ g3"],
+["f7e7","Ke7",-543,null,"h5e5 e7f8 e5c5 d7d6 c5e3","Qxe5+ Kf8 Qxc5+ d6 Qe3"],
+["f7f6","Kf6",-556,null,"h5f5 f6e7 f5e5 e7f8 e5c5","Qf5+ Ke7 Qxe5+ Kf8 Qxc5+"]]},
+{"fen":"r1bq1knr/pppp2pp/8/2b1Q3/4P3/8/PPPP1PPP/RNB1K2R b KQ - 0 7","main":"d6","reply":{"u":"e5g3","s":"Qg3"},"mv":[["d7d5","d5",291,null,"d2d4 c5e7 b1c3 g8f6 f2f3","d4 Be7 Nc3 Nf6 f3"],
+["d8e7","Qe7",277,null,"e5f4 e7f7 d2d3 d7d6 b1c3","Qf4+ Qf7 d3 d6 Nc3"],
+["d7d6","d6",257,null,"e5g3 h7h5 h2h4 d8e8 d2d3","Qg3 h5 h4 Qe8 d3"],
+["c5b6","Bb6",239,null,"b1c3 d8h4 e5g3 h4g3 h2g3","Nc3 Qh4 Qg3 Qxg3 hxg3"],
+["c5d6","Bd6",218,null,"e5h5 d8e7 d2d3 c7c6 b1c3","Qh5 Qe7 d3 c6 Nc3"],
+["c5e7","Be7",208,null,"e5f4 f8e8 b1c3 d7d6 d2d4","Qf4+ Ke8 Nc3 d6 d4"],
+["c5b4","Bb4",175,null,"e1g1 d7d5 a2a3 b4e7 e5f4","O-O d5 a3 Be7 Qf4+"],
+["b7b6","b6",137,null,"d2d4 c5b4 c1d2 a7a5 e5f4","d4 Bb4+ Bd2 a5 Qf4+"],
+["c5f2","Bxf2+",-171,null,"e1f2 d8h4 g2g3 h4h3 e5c7","Kxf2 Qh4+ g3 Qh3 Qxc7"],
+["c5e3","Be3",-450,null,"d2e3 d7d6 e5f4 g8f6 b1c3","dxe3 d6 Qf4+ Nf6 Nc3"],
+["h7h5","h5",-472,null,"e5c5 d7d6 c5e3 d6d5 d2d3","Qxc5+ d6 Qe3 d5 d3"],
+["g8f6","Nf6",-473,null,"e5c5 d7d6 c5e3 d6d5 d2d3","Qxc5+ d6 Qe3 d5 d3"],
+["g8e7","Ne7",-490,null,"e5c5 d7d5 d2d3 b7b6 c5e3","Qxc5 d5 d3 b6 Qe3"],
+["h7h6","h6",-506,null,"e5c5 g8e7 d2d3 d7d5 f2f4","Qxc5+ Ne7 d3 d5 f4"],
+["a7a5","a5",-514,null,"e5c5 d7d6 c5e3 d6d5 d2d3","Qxc5+ d6 Qe3 d5 d3"],
+["a7a6","a6",-525,null,"e5c5 d7d6 c5e3 d6d5 e1g1","Qxc5+ d6 Qe3 d5 O-O"],
+["d8f6","Qf6",-532,null,"e5c5 d7d6 c5e3 h7h5 e1g1","Qxc5+ d6 Qe3 h5 O-O"],
+["c5a3","Ba3",-537,null,"b1a3 g8f6 e1g1 d7d6 e5d4","Nxa3 Nf6 O-O d6 Qd4"],
+["c7c6","c6",-549,null,"e5c5 d7d6 c5e3 d6d5 d2d3","Qxc5+ d6 Qe3 d5 d3"],
+["d8e8","Qe8",-551,null,"e5c5 d7d6 c5e3 g8f6 d2d3","Qxc5+ d6 Qe3 Nf6 d3"],
+["f8f7","Kf7",-552,null,"e5h5 f7f8 h5c5 d7d6 c5e3","Qh5+ Kf8 Qxc5+ d6 Qe3"],
+["d8h4","Qh4",-562,null,"e5c5 d7d6 c5e3 g8f6 d2d3","Qxc5+ d6 Qe3 Nf6 d3"],
+["g8h6","Nh6",-571,null,"e5c5 d7d6 c5e3 h6g4 e3g3","Qxc5+ d6 Qe3 Ng4 Qg3"],
+["b7b5","b5",-572,null,"e5c5 d8e7 c5e7 g8e7 d2d3","Qxc5+ Qe7 Qxe7+ Nxe7 d3"],
+["c5d4","Bd4",-574,null,"e5d4 d7d5 d2d3 g8f6 f2f3","Qxd4 d5 d3 Nf6 f3"],
+["a8b8","Rb8",-574,null,"e5c5 g8e7 d2d3 b7b6 c5e3","Qxc5+ Ne7 d3 b6 Qe3"],
+["g7g6","g6",-600,null,"e5c5 d7d6 c5c3 d6d5 d2d3","Qxc5+ d6 Qc3 d5 d3"],
+["g7g5","g5",-602,null,"e5c5 d7d6 c5d4 g8f6 b1c3","Qxc5+ d6 Qd4 Nf6 Nc3"],
+["d8g5","Qg5",-724,null,"e5g5 c5e7 g5b5 d7d5 d2d3","Qxg5 Be7 Qb5 d5 d3"]]}]},{"id":"englund","intro":[{"u":"d2d4","s":"d4"},{"u":"e7e5","s":"e5"},{"u":"d4e5","s":"dxe5"},{"u":"b8c6","s":"Nc6"},{"u":"g1f3","s":"Nf3"},{"u":"d8e7","s":"Qe7"},{"u":"c1f4","s":"Bf4"},{"u":"e7b4","s":"Qb4+"}],"steps":[{"fen":"r1b1kbnr/pppp1ppp/2n5/4P3/1q3B2/5N2/PPP1PPPP/RN1QKB1R w KQkq - 5 5","main":"Bd2","reply":{"u":"b4b2","s":"Qxb2"},"mv":[["f4d2","Bd2",214,null,"b4c5 b1c3 c6e5 e2e4 e5f3","Qc5 Nc3 Nxe5 e4 Nxf3+"],
+["b1c3","Nc3",90,null,"b4f4 c3d5 f4e4 d5c7 e8d8","Qxf4 Nd5 Qe4 Nxc7+ Kd8"],
+["c2c3","c3",-453,null,"b4f4 e2e3 f4f5 f1d3 f5e6","Qxf4 e3 Qf5 Bd3 Qe6"],
+["b1d2","Nbd2",-461,null,"b4f4 g2g3 f4h6 f1g2 h6e6","Qxf4 g3 Qh6 Bg2 Qe6"],
+["d1d2","Qd2",-499,null,"b4b2 c2c3 b2a1 d2c2 d7d6","Qxb2 c3 Qxa1 Qc2 d6"],
+["f3d2","Nfd2",-564,null,"b4f4 b1c3 f4e5 d2f3 e5f6","Qxf4 Nc3 Qxe5 Nf3 Qf6"]]},
+{"fen":"r1b1kbnr/pppp1ppp/2n5/4P3/8/5N2/PqPBPPPP/RN1QKB1R w KQkq - 0 6","main":"Nc3","reply":{"u":"f8b4","s":"Bb4"},"mv":[["b1c3","Nc3",255,null,"f8b4 a1b1 b2a3 c3d5 b4a5","Bb4 Rb1 Qa3 Nd5 Ba5"],
+["e5e6","e6",-291,null,"b2a1 e6f7 e8f7 e2e4 f7e8","Qxa1 exf7+ Kxf7 e4 Ke8"],
+["e2e4","e4",-298,null,"b2a1 f1c4 c6e5 d2c3 f8b4","Qxa1 Bc4 Nxe5 Bc3 Bb4"],
+["e2e3","e3",-361,null,"b2a1 f1c4 d7d5 c4d5 a1b2","Qxa1 Bc4 d5 Bxd5 Qb2"],
+["c2c3","c3",-460,null,"b2a1 d1b3 c6a5 b3c2 a5c4","Qxa1 Qb3 Na5 Qc2 Nc4"],
+["b1a3","Na3",-467,null,"b2a3 a1b1 a3e7 e2e4 c6e5","Qxa3 Rb1 Qe7 e4 Nxe5"],
+["d2c3","Bc3",-478,null,"f8b4 c3d2 b2a1 c2c3 b4c5","Bb4 Bd2 Qxa1 c3 Bc5"],
+["a2a3","a3",-483,null,"b2a1 e2e3 f8a3 f1c4 d7d5","Qxa1 e3 Bxa3 Bc4 d5"],
+["h2h4","h4",-484,null,"b2a1 e2e3 d7d5 e5d6 a1f6","Qxa1 e3 d5 exd6 Qf6"],
+["c2c4","c4",-500,null,"b2a1 e2e3 a1b2 b1c3 f8b4","Qxa1 e3 Qb2 Nc3 Bb4"],
+["f3g5","Ng5",-501,null,"b2a1 f2f4 d7d5 e2e3 c8f5","Qxa1 f4 d5 e3 Bf5"],
+["a2a4","a4",-515,null,"b2a1 e2e3 a1a4 b1c3 a4a5","Qxa1 e3 Qxa4 Nc3 Qa5"],
+["d1c1","Qc1",-517,null,"b2a1 a2a3 c6d4 f3g5 a1a2","Qxa1 a3 Nd4 Ng5 Qa2"],
+["h2h3","h3",-522,null,"b2a1 e2e3 a1a2 f1d3 f8b4","Qxa1 e3 Qxa2 Bd3 Bb4"],
+["g2g3","g3",-548,null,"b2a1 e2e3 a1a2 f1d3 f8b4","Qxa1 e3 Qxa2 Bd3 Bb4"],
+["h1g1","Rg1",-570,null,"b2a1 e2e4 a7a5 f1c4 c6e5","Qxa1 e4 a5 Bc4 Nxe5"],
+["g2g4","g4",-589,null,"b2a1 e2e3 d7d5 c2c4 c8e6","Qxa1 e3 d5 c4 Be6"],
+["d2f4","Bf4",-595,null,"b2a1 e2e4 f8b4 c2c3 b4c3","Qxa1 e4 Bb4+ c3 Bxc3+"],
+["f3g1","Ng1",-599,null,"b2a1 g1f3 a1a2 b1c3 a2a5","Qxa1 Nf3 Qxa2 Nc3 Qa5"],
+["d2a5","Ba5",-615,null,"b2a1 a5d2 d7d5 e2e4 d5e4","Qxa1 Bd2 d5 e4 dxe4"],
+["d2g5","Bg5",-622,null,"b2a1 e2e4 c6e5 f3d4 f8b4","Qxa1 e4 Nxe5 Nd4 Bb4+"],
+["d2c1","Bc1",-630,null,"b2a1 c1d2 d7d5 e2e3 c8g4","Qxa1 Bd2 d5 e3 Bg4"],
+["f3h4","Nh4",-636,null,"b2a1 h4f3 d7d5 e2e4 d5e4","Qxa1 Nf3 d5 e4 dxe4"],
+["d2e3","Be3",-642,null,"b2a1 e3d2 d7d5 e2e3 c8g4","Qxa1 Bd2 d5 e3 Bg4"],
+["f3d4","Nd4",-683,null,"b2d4 d2c3 d4d1 e1d1 h7h5","Qxd4 Bc3 Qxd1+ Kxd1 h5"],
+["d2h6","Bh6",-715,null,"g8h6 b1d2 f8b4 a1c1 b4d2","Nxh6 Nbd2 Bb4 Rc1 Bxd2+"],
+["d2b4","Bb4",-851,null,"c6b4 b1d2 b4c2 d1c2 b2c2","Nxb4 Nbd2 Nxc2+ Qxc2 Qxc2"]]},
+{"fen":"r1b1k1nr/pppp1ppp/2n5/4P3/1b6/2N2N2/PqPBPPPP/R2QKB1R w KQkq - 2 7","main":"Rb1","reply":{"u":"b2a3","s":"Qa3"},"mv":[["a1b1","Rb1",240,null,"b2a3 c3d5 b4d2 d1d2 e8d8","Qa3 Nd5 Bxd2+ Qxd2 Kd8"],
+["c3d5","Nd5",-7,null,"b4d2 e1d2 e8d8 d1c1 b2c1","Bxd2+ Kxd2 Kd8 Qc1 Qxc1+"],
+["c3e4","Ne4",-77,null,"b4d2 e4d2 c6e5 a1b1 e5f3","Bxd2+ Nexd2 Nxe5 Rb1 Nxf3+"],
+["c3a4","Na4",-150,null,"b4d2 e1d2 b2b4 a4c3 c6e5","Bxd2+ Kxd2 Qb4+ Nc3 Nxe5"],
+["e5e6","e6",-463,null,"b4c3 e6f7 e8f7 a1b1 c3d2","Bxc3 exf7+ Kxf7 Rb1 Bxd2+"],
+["c3b1","Nb1",-477,null,"b2a1 c2c3 b4f8 d1b3 c6a5","Qxa1 c3 Bf8 Qb3 Na5"],
+["d1c1","Qc1",-568,null,"b4c3 c1b2 c3b2 a1b1 b2e5","Bxc3 Qxb2 Bxb2 Rb1 Bxe5"],
+["d1b1","Qb1",-572,null,"b4c3 b1b2 c3b2 a1b1 b2e5","Bxc3 Qxb2 Bxb2 Rb1 Bxe5"],
+["g2g3","g3",-603,null,"b4c3 a1c1 g8e7 f1g2 c3d2","Bxc3 Rc1 Nge7 Bg2 Bxd2+"],
+["a1c1","Rc1",-612,null,"b4c3 h2h4 g8e7 h1h3 b2b4","Bxc3 h4 Nge7 Rh3 Qb4"],
+["e2e3","e3",-619,null,"b4c3 a1c1 g8e7 f1e2 c3d2","Bxc3 Rc1 Nge7 Be2 Bxd2+"],
+["e2e4","e4",-630,null,"b4c3 a1c1 c6e5 f3e5 c3d2","Bxc3 Rc1 Nxe5 Nxe5 Bxd2+"],
+["g2g4","g4",-630,null,"b4c3 a1c1 c3d2 d1d2 g8e7","Bxc3 Rc1 Bxd2+ Qxd2 Nge7"],
+["h2h4","h4",-634,null,"b4c3 a1c1 g8e7 h4h5 c3d2","Bxc3 Rc1 Nge7 h5 Bxd2+"],
+["a2a4","a4",-635,null,"b4c3 a1b1 c3d2 e1d2 b2a3","Bxc3 Rb1 Bxd2+ Kxd2 Qa3"],
+["c3b5","Nb5",-642,null,"b4d2 f3d2 b2b5 f2f4 d7d6","Bxd2+ Nxd2 Qxb5 f4 d6"],
+["a2a3","a3",-656,null,"b4c3 a1c1 c3d2 d1d2 b2a3","Bxc3 Rc1 Bxd2+ Qxd2 Qxa3"],
+["h2h3","h3",-668,null,"b4c3 a1b1 c3d2 e1d2 b2a2","Bxc3 Rb1 Bxd2+ Kxd2 Qxa2"],
+["h1g1","Rg1",-673,null,"b4c3 a1c1 c3d2 d1d2 g8e7","Bxc3 Rc1 Bxd2+ Qxd2 Nge7"],
+["f3g1","Ng1",-698,null,"b4c3 a1c1 c3d2 d1d2 b2e5","Bxc3 Rc1 Bxd2+ Qxd2 Qxe5"],
+["f3g5","Ng5",-708,null,"b4c3 a1c1 c3d2 d1d2 b2e5","Bxc3 Rc1 Bxd2+ Qxd2 Qxe5"],
+["f3h4","Nh4",-714,null,"b4c3 a1c1 c3d2 d1d2 b2e5","Bxc3 Rc1 Bxd2+ Qxd2 Qxe5"],
+["f3d4","Nd4",-764,null,"c6d4 a1b1 b2c3 b1b4 d4c2","Nxd4 Rb1 Qxc3 Rxb4 Nxc2+"],
+["d2f4","Bf4",-777,null,"b4c3 f4d2 b2a1 d1a1 c3a1","Bxc3+ Bd2 Qxa1 Qxa1 Bxa1"],
+["d2c1","Bc1",-788,null,"b2a1 c1d2 b4c3 d1a1 c3a1","Qxa1 Bd2 Bxc3 Qxa1 Bxa1"],
+["d2g5","Bg5",-788,null,"b4c3 g5d2 b2a1 d1a1 c3a1","Bxc3+ Bd2 Qxa1 Qxa1 Bxa1"],
+["d2e3","Be3",-805,null,"b4c3 e3d2 b2a1 d1a1 c3a1","Bxc3+ Bd2 Qxa1 Qxa1 Bxa1"],
+["d2h6","Bh6",-992,null,"g7h6 f3d2 b4c3 a1c1 c3d2","gxh6 Nd2 Bxc3 Rc1 Bxd2+"]]},
+{"fen":"r1b1k1nr/pppp1ppp/2n5/4P3/1b6/q1N2N2/P1PBPPPP/1R1QKB1R w Kkq - 4 8","main":"Nd5","reply":{"u":"b4d2","s":"Bxd2+"},"mv":[["c3d5","Nd5",229,null,"b4d2 d1d2 e8d8 e2e4 g8e7","Bxd2+ Qxd2 Kd8 e4 Nge7"],
+["b1b3","Rb3",213,null,"a3a5 e2e4 g8e7 h2h4 h7h6","Qa5 e4 Nge7 h4 h6"],
+["c3b5","Nb5",130,null,"b4d2 d1d2 a3a2 b1d1 e8d8","Bxd2+ Qxd2 Qxa2 Rd1 Kd8"],
+["b1b4","Rxb4",92,null,"c6b4 e2e4 g8e7 c3b5 a3a4","Nxb4 e4 Ne7 Nb5 Qa4"],
+["d1c1","Qc1",17,null,"a3c1 b1c1 e8d8 e2e3 f7f6","Qxc1+ Rxc1 Kd8 e3 f6"],
+["c3e4","Ne4",0,null,"b4d2 d1d2 a3a2 e4c3 a2a5","Bxd2+ Qxd2 Qxa2 Nc3 Qa5"],
+["e5e6","e6",-395,null,"b4c3 e6f7 e8f7 e2e4 c3d2","Bxc3 exf7+ Kxf7 e4 Bxd2+"],
+["f3d4","Nd4",-507,null,"b4c3 d4b5 c3d2 d1d2 a3a2","Bxc3 Nb5 Bxd2+ Qxd2 Qxa2"],
+["h2h4","h4",-519,null,"b4c3 e2e4 c3d2 d1d2 a3e7","Bxc3 e4 Bxd2+ Qxd2 Qe7"],
+["e2e4","e4",-519,null,"b4c3 h2h4 c3d2 d1d2 a3a2","Bxc3 h4 Bxd2+ Qxd2 Qxa2"],
+["g2g3","g3",-551,null,"b4c3 f1g2 g8e7 e1g1 c3d2","Bxc3 Bg2 Nge7 O-O Bxd2"],
+["e2e3","e3",-557,null,"b4c3 f1e2 c3d2 d1d2 a3e7","Bxc3 Be2 Bxd2+ Qxd2 Qe7"],
+["g2g4","g4",-567,null,"b4c3 b1b3 c3d2 f3d2 a3c5","Bxc3 Rb3 Bxd2+ Nxd2 Qc5"],
+["c3a4","Na4",-568,null,"b4d2 d1d2 a3a4 h2h4 a4a2","Bxd2+ Qxd2 Qxa4 h4 Qxa2"],
+["f3g5","Ng5",-569,null,"b4c3 f2f4 c3d2 d1d2 a3a2","Bxc3 f4 Bxd2+ Qxd2 Qxa2"],
+["h2h3","h3",-578,null,"b4c3 h3h4 c3d2 d1d2 d7d6","Bxc3 h4 Bxd2+ Qxd2 d6"],
+["f3h4","Nh4",-584,null,"b4c3 h4f5 a3a5 f5g7 e8f8","Bxc3 Nf5 Qa5 Nxg7+ Kf8"],
+["d2c1","Bc1",-584,null,"b4c3 f3d2 a3a2 b1b3 a2a5","Bxc3+ Nd2 Qxa2 Rb3 Qa5"],
+["h1g1","Rg1",-586,null,"b4c3 g2g4 c3d2 f3d2 a3e7","Bxc3 g4 Bxd2+ Nxd2 Qe7"],
+["b1b2","Rb2",-604,null,"b4c3 b2b3 c3d2 f3d2 a3c5","Bxc3 Rb3 Bxd2+ Nxd2 Qc5"],
+["d2e3","Be3",-616,null,"b4c3 e3d2 b7b6 g2g3 c3d2","Bxc3+ Bd2 b6 g3 Bxd2+"],
+["d2g5","Bg5",-622,null,"b4c3 g5d2 c3d2 d1d2 g8e7","Bxc3+ Bd2 Bxd2+ Qxd2 Nge7"],
+["b1a1","Ra1",-622,null,"b4c3 a1b1 g8e7 e2e4 e7g6","Bxc3 Rb1 Nge7 e4 Ng6"],
+["b1c1","Rc1",-622,null,"b4c3 c1b1 c3d2 d1d2 a3a2","Bxc3 Rb1 Bxd2+ Qxd2 Qxa2"],
+["f3g1","Ng1",-623,null,"b4c3 g1f3 a3a5 h2h4 h7h5","Bxc3 Nf3 Qa5 h4 h5"],
+["d2f4","Bf4",-625,null,"b4c3 f4d2 a3a5 h2h4 c3d2","Bxc3+ Bd2 Qa5 h4 Bxd2+"],
+["d2h6","Bh6",-881,null,"g8h6 b1b3 b4c3 f3d2 a3a5","Nxh6 Rb3 Bxc3+ Nd2 Qa5"]]}]},{"id":"stafford","intro":[{"u":"e2e4","s":"e4"},{"u":"e7e5","s":"e5"},{"u":"g1f3","s":"Nf3"},{"u":"g8f6","s":"Nf6"},{"u":"f3e5","s":"Nxe5"},{"u":"b8c6","s":"Nc6"},{"u":"e5c6","s":"Nxc6"},{"u":"d7c6","s":"dxc6"},{"u":"d2d3","s":"d3"},{"u":"f8c5","s":"Bc5"}],"steps":[{"fen":"r1bqk2r/ppp2ppp/2p2n2/2b5/4P3/3P4/PPP2PPP/RNBQKB1R w KQkq - 1 6","main":"Be2","reply":{"u":"h7h5","s":"h5"},"mv":[["f1e2","Be2",195,null,"f6g4 e2g4 d8h4 d1f3 h4g4","Ng4 Bxg4 Qh4 Qf3 Qxg4"],
+["h2h3","h3",171,null,"d8e7 f1e2 c8e6 b1d2 e8c8","Qe7 Be2 Be6 Nd2 O-O-O"],
+["d1f3","Qf3",125,null,"e8g8 c1g5 h7h6 g5f6 d8f6","O-O Bg5 h6 Bxf6 Qxf6"],
+["f2f3","f3",116,null,"f6h5 d1d2 h7h6 c2c3 f7f5","Nh5 Qd2 h6 c3 f5"],
+["c1e3","Be3",73,null,"c5e3 f2e3 d8d6 f1e2 d6b4","Bxe3 fxe3 Qd6 Be2 Qb4+"],
+["c2c3","c3",47,null,"f6e4 d1e2 c5f2 e1d1 f7f5","Nxe4 Qe2 Bxf2+ Kd1 f5"],
+["d1e2","Qe2",28,null,"f6g4 c1e3 d8f6 e3c5 f6b2","Ng4 Be3 Qf6 Bxc5 Qxb2"],
+["b1c3","Nc3",-129,null,"f6g4 c1e3 g4e3 f2e3 c5e3","Ng4 Be3 Nxe3 fxe3 Bxe3"],
+["g2g3","g3",-181,null,"f6g4 f2f4 g4f2 d1f3 c8g4","Ng4 f4 Nf2 Qf3 Bg4"],
+["f2f4","f4",-191,null,"f6g4 c2c3 g4f2 d1h5 c5b6","Ng4 c3 Nf2 Qh5 Bb6"],
+["d3d4","d4",-197,null,"c5d4 f1e2 f6e4 e1g1 d8f6","Bxd4 Be2 Nxe4 O-O Qf6"],
+["d1d2","Qd2",-200,null,"f6g4 b1c3 c5f2 e1e2 e8g8","Ng4 Nc3 Bxf2+ Ke2 O-O"],
+["b1d2","Nd2",-205,null,"f6g4 d1f3 g4f2 d2b3 c5b6","Ng4 Qf3 Nxf2 Nb3 Bb6"],
+["a2a4","a4",-268,null,"f6g4 c2c3 c5f2 e1e2 e8g8","Ng4 c3 Bxf2+ Ke2 O-O"],
+["e4e5","e5",-272,null,"f6g4 c1e3 g4e3 f2e3 c5e3","Ng4 Be3 Nxe3 fxe3 Bxe3"],
+["b1a3","Na3",-288,null,"f6g4 c2c3 c5f2 e1d2 f2c5","Ng4 c3 Bxf2+ Kd2 Bc5"],
+["b2b4","b4",-301,null,"c5f2 e1f2 d8d4 f2e1 d4a1","Bxf2+ Kxf2 Qd4+ Ke1 Qxa1"],
+["c2c4","c4",-305,null,"f6g4 c1e3 g4e3 f2e3 c5e3","Ng4 Be3 Nxe3 fxe3 Bxe3"],
+["c1f4","Bf4",-308,null,"f6g4 b1d2 c5f2 e1e2 f2b6","Ng4 Nd2 Bxf2+ Ke2 Bb6"],
+["a2a3","a3",-342,null,"f6g4 c2c3 g4f2 d1h5 c5b6","Ng4 c3 Nxf2 Qh5 Bb6"],
+["h2h4","h4",-345,null,"f6g4 d1f3 c5f2 e1d1 f2c5","Ng4 Qf3 Bxf2+ Kd1 Bc5"],
+["b2b3","b3",-368,null,"f6g4 c2c3 g4f2 d1h5 c5b6","Ng4 c3 Nxf2 Qh5 Bb6"],
+["c1d2","Bd2",-385,null,"f6g4 d1f3 g4f2 h1g1 f2d3","Ng4 Qf3 Nxf2 Rg1 Nxd3+"],
+["c1g5","Bg5",-474,null,"f6e4 d1e2 c5f2 e1d1 d8g5","Nxe4 Qe2 Bxf2+ Kd1 Qxg5"],
+["c1h6","Bh6",-485,null,"g7h6 c2c3 e8g8 b1d2 c5e7","gxh6 c3 O-O Nd2 Be7"],
+["h1g1","Rg1",-488,null,"f6g4 f1e2 c5f2 e1f1 f2g1","Ng4 Be2 Bxf2+ Kf1 Bxg1"],
+["e1e2","Ke2",-501,null,"f6g4 f2f3 g4f2 d1d2 f2h1","Ng4 f3 Nf2 Qd2 Nxh1"],
+["g2g4","g4",-504,null,"f6g4 d1f3 d8h4 c1f4 h4f2","Nxg4 Qf3 Qh4 Bf4 Qxf2+"],
+["d1h5","Qh5",-726,null,"f6h5 f1e2 e8g8 b1c3 h5f6","Nxh5 Be2 O-O Nc3 Nf6"],
+["d1g4","Qg4",-849,null,"f6g4 f1e2 c5f2 e1f1 f2b6","Nxg4 Be2 Bxf2+ Kf1 Bb6"],
+["e1d2","Kd2",-891,null,"f6e4 d2e2 e4f2 d1e1 e8g8","Nxe4+ Ke2 Nxf2 Qe1 O-O"]]},
+{"fen":"r1bqk2r/ppp2pp1/2p2n2/2b4p/4P3/3P4/PPP1BPPP/RNBQK2R w KQkq - 0 7","main":"c3","reply":{"u":"f6g4","s":"Ng4"},"mv":[["c2c3","c3",240,null,"c5b6 c1g5 d8d6 b1d2 f6h7","Bb6 Bg5 Qd6 Nd2 Nh7"],
+["h2h3","h3",190,null,"d8d4 h1f1 d4d6 f2f4 d6e7","Qd4 Rf1 Qd6 f4 Qe7"],
+["h1f1","Rf1",118,null,"d8d6 h2h3 c8e6 b1c3 d6h2","Qd6 h3 Be6 Nc3 Qh2"],
+["b1c3","Nc3",102,null,"f6g4 e2g4 h5g4 d1e2 c5d4","Ng4 Bxg4 hxg4 Qe2 Bd4"],
+["c1g5","Bg5",95,null,"d8d4 e1g1 f6g4 g5h4 g7g5","Qd4 O-O Ng4 Bh4 g5"],
+["c1f4","Bf4",87,null,"f6g4 e2g4 h5g4 d1d2 c8e6","Ng4 Bxg4 hxg4 Qd2 Be6"],
+["h2h4","h4",87,null,"f6g4 e2g4 h5g4 g2g3 c8e6","Ng4 Bxg4 hxg4 g3 Be6"],
+["d1d2","Qd2",62,null,"f6g4 e2g4 h5g4 b1c3 c8e6","Ng4 Bxg4 hxg4 Nc3 Be6"],
+["b1d2","Nd2",56,null,"f6g4 e2g4 h5g4 d2b3 c5d6","Ng4 Bxg4 hxg4 Nb3 Bd6"],
+["e1g1","O-O",53,null,"f6g4 e2g4 h5g4 c1f4 f7f6","Ng4 Bxg4 hxg4 Bf4 f6"],
+["f2f3","f3",52,null,"d8d4 h1f1 d4d6 d1d2 d6h2","Qd4 Rf1 Qd6 Qd2 Qxh2"],
+["c1e3","Be3",52,null,"c5e3 f2e3 f6g4 e2g4 h5g4","Bxe3 fxe3 Ng4 Bxg4 hxg4"],
+["a2a4","a4",44,null,"f6g4 e2g4 h5g4 d1e2 d8f6","Ng4 Bxg4 hxg4 Qe2 Qf6"],
+["a2a3","a3",40,null,"f6g4 e2g4 h5g4 d1e2 d8f6","Ng4 Bxg4 hxg4 Qe2 Qf6"],
+["e2f3","Bf3",33,null,"f6g4 f3g4 h5g4 d1d2 c5d4","Ng4 Bxg4 hxg4 Qd2 Bd4"],
+["d3d4","d4",19,null,"d8d4 d1d4 c5d4 b1d2 a7a5","Qxd4 Qxd4 Bxd4 Nd2 a5"],
+["b1a3","Na3",18,null,"f6g4 e2g4 h5g4 a3c4 d8f6","Ng4 Bxg4 hxg4 Nc4 Qf6"],
+["c1d2","Bd2",7,null,"d8d4 e1g1 f6g4 e2g4 h5g4","Qd4 O-O Ng4 Bxg4 hxg4"],
+["e1f1","Kf1",1,null,"f6g4 e2g4 h5g4 d1d2 c8e6","Ng4 Bxg4 hxg4 Qd2 Be6"],
+["f2f4","f4",0,null,"f6g4 e2g4 c8g4 d1d2 f7f5","Ng4 Bxg4 Bxg4 Qd2 f5"],
+["e4e5","e5",-4,null,"f6g4 e2g4 c8g4 d1d2 d8e7","Ng4 Bxg4 Bxg4 Qd2 Qe7"],
+["c2c4","c4",-6,null,"d8d4 h1f1 f6g4 e2g4 c5b4","Qd4 Rf1 Ng4 Bxg4 Bb4+"],
+["h1g1","Rg1",-40,null,"f6g4 e2g4 d8h4 c1e3 c5e3","Ng4 Bxg4 Qh4 Be3 Bxe3"],
+["g2g3","g3",-43,null,"f6g4 e2g4 c8g4 f2f3 d8f6","Ng4 Bxg4 Bxg4 f3 Qf6"],
+["b2b3","b3",-195,null,"f6e4 d3e4 d8f6 e1g1 f6a1","Nxe4 dxe4 Qf6 O-O Qxa1"],
+["b2b4","b4",-200,null,"c5f2 e1f2 d8d4 c1e3 d4a1","Bxf2+ Kxf2 Qd4+ Be3 Qxa1"],
+["g2g4","g4",-235,null,"f6g4 e2g4 c8g4 d1d2 f7f5","Nxg4 Bxg4 Bxg4 Qd2 f5"],
+["e2h5","Bxh5",-343,null,"f6h5 d1e2 c8e6 b1c3 d8h4","Nxh5 Qe2 Be6 Nc3 Qh4"],
+["c1h6","Bh6",-464,null,"h8h6 c2c3 h6g6 d3d4 c5e7","Rxh6 c3 Rg6 d4 Be7"],
+["e2f1","Bf1",-481,null,"f6g4 d1f3 g4f2 h1g1 c8g4","Ng4 Qf3 Nxf2 Rg1 Bg4"],
+["e2g4","Bg4",-710,null,"f6g4 d1f3 c5f2 e1e2 f2d4","Nxg4 Qf3 Bxf2+ Ke2 Bd4"],
+["e1d2","Kd2",-716,null,"f6e4 d2e1 e4f2 b1d2 f2d1","Nxe4+ Ke1 Nxf2 Nd2 Nxd1"]]},
+{"fen":"r1bqk2r/ppp2pp1/2p5/2b4p/4P1n1/2PP4/PP2BPPP/RNBQK2R w KQkq - 1 8","main":"d4","reply":{"u":"d8h4","s":"Qh4"},"mv":[["d3d4","d4",288,null,"d8h4 g2g3 h4f6 f2f4 f6e7","Qh4 g3 Qf6 f4 Qe7"],
+["e2g4","Bxg4",40,null,"h5g4 d1e2 c5d6 b1d2 c8e6","hxg4 Qe2 Bd6 Nd2 Be6"],
+["e1g1","O-O",7,null,"d8h4 e2g4 h5g4 c1f4 c5d6","Qh4 Bxg4 hxg4 Bf4 Bd6"],
+["h1f1","Rf1",-1,null,"g4h2 d3d4 c5d6 f1g1 d8h4","Nxh2 d4 Bd6 Rg1 Qh4"],
+["d1c2","Qc2",-228,null,"c5f2 e1f1 f2h4 e2g4 h5g4","Bxf2+ Kf1 Bh4 Bxg4 hxg4"],
+["d1d2","Qd2",-244,null,"c5f2 e1f1 f2e3 d2e1 e8g8","Bxf2+ Kf1 Be3 Qe1 O-O"],
+["c1e3","Be3",-255,null,"c5e3 f2e3 g4e3 d1d2 e3g2","Bxe3 fxe3 Nxe3 Qd2 Nxg2+"],
+["d1b3","Qb3",-331,null,"d8h4 e1d2 g4f2 h1f1 h4h2","Qh4 Kd2 Nxf2 Rf1 Qxh2"],
+["b2b4","b4",-396,null,"c5f2 e1f1 a7a5 g2g3 a5b4","Bxf2+ Kf1 a5 g3 axb4"],
+["d1a4","Qa4",-399,null,"g4f2 h1f1 f2d3 e2d3 d8d3","Nxf2 Rf1 Nxd3+ Bxd3 Qxd3"],
+["e1d2","Kd2",-413,null,"g4f2 d1e1 f2h1 e1h1 c8g4","Nxf2 Qe1 Nxh1 Qxh1 Bg4"],
+["f2f3","f3",-431,null,"g4f2 d1d2 f2h1 d2f4 c5f2","Nf2 Qd2 Nxh1 Qf4 Bf2+"],
+["b1d2","Nd2",-499,null,"g4f2 d1c2 f2h1 d2f3 c5f2","Nxf2 Qc2 Nxh1 Nf3 Bf2+"],
+["b1a3","Na3",-530,null,"g4f2 d1d2 f2h1 d2f4 c5d6","Nxf2 Qd2 Nxh1 Qf4 Bd6"],
+["h1g1","Rg1",-551,null,"c5f2 e1f1 f2e3 e2f3 d8h4","Bxf2+ Kf1 Be3 Bf3 Qh4"],
+["c1f4","Bf4",-557,null,"g4f2 d1d2 f2h1 b1a3 e8g8","Nxf2 Qd2 Nxh1 Na3 O-O"],
+["e2f3","Bf3",-563,null,"g4f2 d1e2 f2h1 c1f4 g7g5","Nxf2 Qe2 Nxh1 Bf4 g5"],
+["e1f1","Kf1",-580,null,"d8h4 d1e1 c5f2 e1d2 f2e3","Qh4 Qe1 Bxf2 Qd2 Be3"],
+["g2g3","g3",-587,null,"g4f2 d1d2 f2h1 d3d4 c5d6","Nxf2 Qd2 Nxh1 d4 Bd6"],
+["h2h4","h4",-589,null,"g4f2 c1g5 d8d6 e4e5 d6g6","Nxf2 Bg5 Qd6 e5 Qg6"],
+["e4e5","e5",-591,null,"g4f2 d1a4 f2h1 b1d2 c8g4","Nxf2 Qa4 Nxh1 Nd2 Bg4"],
+["a2a4","a4",-615,null,"g4f2 d1d2 f2h1 d2f4 c8g4","Nxf2 Qd2 Nxh1 Qf4 Bg4"],
+["a2a3","a3",-623,null,"g4f2 d1d2 f2h1 d2f4 c8g4","Nxf2 Qd2 Nxh1 Qf4 Bg4"],
+["b2b3","b3",-633,null,"g4f2 d1d2 f2h1 d2f4 c8g4","Nxf2 Qd2 Nxh1 Qf4 Bg4"],
+["f2f4","f4",-636,null,"g4f2 d1d2 f2h1 f4f5 d8h4","Nf2 Qd2 Nxh1 f5 Qh4+"],
+["e2f1","Bf1",-658,null,"g4f2 d1f3 f2h1 g2g3 d8f6","Nxf2 Qf3 Nxh1 g3 Qf6"],
+["h2h3","h3",-688,null,"g4f2 d3d4 f2h1 d4c5 d8h4","Nxf2 d4 Nxh1 dxc5 Qh4+"],
+["c3c4","c4",-688,null,"g4f2 d1d2 f2h1 d2g5 c5e7","Nxf2 Qd2 Nxh1 Qg5 Be7"],
+["c1d2","Bd2",-698,null,"g4f2 d3d4 f2d1 e1g1 c5d4","Nxf2 d4 Nxd1 O-O Bxd4+"],
+["c1h6","Bh6",-739,null,"c5f2 e1d2 h8h6 e2g4 c8g4","Bxf2+ Kd2 Rxh6 Bxg4 Bxg4"],
+["c1g5","Bg5",-769,null,"c5f2 e1f1 d8g5 b1d2 g4e3","Bxf2+ Kf1 Qxg5 Nd2 Ne3+"]]},
+{"fen":"r1b1k2r/ppp2pp1/2p5/2b4p/3PP1nq/2P5/PP2BPPP/RNBQK2R w KQkq - 1 9","main":"g3","reply":{"u":"h4f6","s":"Qf6"},"mv":[["g2g3","g3",356,null,"h4f6 e2f3 c8e6 h2h3 e8c8","Qf6 Bf3 Be6 h3 O-O-O"],
+["e2g4","Bxg4",153,null,"c8g4 d1d3 e8c8 b1d2 h4f6","Bxg4 Qd3 O-O-O Nd2 Qf6"],
+["h1f1","Rf1",111,null,"g4h2 d4c5 h2f1 e2f1 c8g4","Nxh2 dxc5 Nxf1 Bxf1 Bg4"],
+["d4c5","dxc5",-21,null,"h4f2 e1d2 c8f5 d1e1 e8c8","Qxf2+ Kd2 Bf5 Qe1 O-O-O+"],
+["b2b4","b4",-254,null,"h4f2 e1d2 c5d4 c3d4 f2d4","Qxf2+ Kd2 Bxd4 cxd4 Qxd4+"],
+["h1g1","Rg1",-259,null,"h4f2 e1d2 c5d6 h2h3 g4e3","Qxf2+ Kd2 Bd6 h3 Ne3"],
+["b2b3","b3",-296,null,"h4f2 e1d2 f2f4 d2c2 f4e4","Qxf2+ Kd2 Qf4+ Kc2 Qxe4+"],
+["c1g5","Bg5",-312,null,"h4f2 e1d2 c5e7 g5e7 f2e3","Qxf2+ Kd2 Be7 Bxe7 Qe3+"],
+["d1b3","Qb3",-316,null,"h4f2 e1d1 f2g2 h1f1 e8g8","Qxf2+ Kd1 Qxg2 Rf1 O-O"],
+["b1a3","Na3",-341,null,"h4f2 e1d2 c5a3 b2a3 f2g2","Qxf2+ Kd2 Bxa3 bxa3 Qxg2"],
+["a2a4","a4",-368,null,"h4f2 e1d2 f2e3 d2e1 e3e4","Qxf2+ Kd2 Qe3+ Ke1 Qxe4"],
+["d1d2","Qd2",-391,null,"h4f2 e1d1 f2g2 h1e1 c5d6","Qxf2+ Kd1 Qxg2 Re1 Bd6"],
+["a2a3","a3",-427,null,"h4f2 e1d2 f2e3 d2e1 e3e4","Qxf2+ Kd2 Qe3+ Ke1 Qxe4"],
+["e1d2","Kd2",-465,null,"g4f2 d1e1 c5e7 e2f3 f2h1","Nxf2 Qe1 Be7 Bf3 Nxh1"],
+["e4e5","e5",-550,null,"h4f2 e1d2 c5d4 c3d4 f2d4","Qxf2+ Kd2 Bxd4 cxd4 Qxd4+"],
+["d1d3","Qd3",-557,null,"g4f2 d3g3 h4g3 h2g3 f2h1","Nxf2 Qg3 Qxg3 hxg3 Nxh1"],
+["d1c2","Qc2",-564,null,"h4f2 e1d1 f2g2 h1f1 g4h2","Qxf2+ Kd1 Qxg2 Rf1 Nxh2"],
+["c1e3","Be3",-564,null,"g4e3 g2g3 h4e4 e2f3 e3d1","Nxe3 g3 Qxe4 Bf3 Nxd1+"],
+["d1a4","Qa4",-589,null,"h4f2 e1d1 f2g2 h1e1 g4f2","Qxf2+ Kd1 Qxg2 Re1 Nf2+"],
+["h2h3","h3",-605,null,"g4f2 e1g1 f2d1 e2d1 c5d4","Nxf2 O-O Nxd1 Bxd1 Bxd4+"],
+["c3c4","c4",-605,null,"h4f2 e1d2 f2d4 d2c2 d4e4","Qxf2+ Kd2 Qxd4+ Kc2 Qxe4+"],
+["c1h6","Bh6",-700,null,"h4f2 e1d2 h8h6 h1f1 f2e3","Qxf2+ Kd2 Rxh6 Rf1 Qe3+"],
+["c1f4","Bf4",-766,null,"h4f2 e1d2 f2f4 d2e1 c5f8","Qxf2+ Kd2 Qxf4+ Ke1 Bf8"],
+["d4d5","d5",-794,null,"g4f2 h1f1 f2d1 e1d1 h4d8","Nxf2 Rf1 Nxd1+ Kxd1 Qd8"],
+["e1g1","O-O",null,-1,"h4h2","Qxh2#"],
+["b1d2","Nd2",null,-1,"h4f2","Qxf2#"],
+["c1d2","Bd2",null,-1,"h4f2","Qxf2#"],
+["e2f1","Bf1",null,-1,"h4f2","Qxf2#"],
+["e2d3","Bd3",null,-1,"h4f2","Qxf2#"],
+["e2f3","Bf3",null,-1,"h4f2","Qxf2#"],
+["e2c4","Bc4",null,-1,"h4f2","Qxf2#"],
+["e2b5","Bb5",null,-1,"h4f2","Qxf2#"],
+["e2a6","Ba6",null,-1,"h4f2","Qxf2#"],
+["e1f1","Kf1",null,-1,"h4f2","Qxf2#"]]},
+{"fen":"r1b1k2r/ppp2pp1/2p2q2/2b4p/3PP1n1/2P3P1/PP2BP1P/RNBQK2R w KQkq - 1 10","main":"Bf3","reply":{"u":"c5b6","s":"Bb6"},"mv":[["e2f3","Bf3",351,null,"c8e6 h2h3 e8c8 h3g4 h5g4","Be6 h3 O-O-O hxg4 hxg4"],
+["f2f3","f3",313,null,"h5h4 c1f4 h4g3 f4g3 g4e3","h4 Bf4 hxg3 Bxg3 Ne3"],
+["h1f1","Rf1",293,null,"c5e7 f2f3 g4h6 c1e3 f6g6","Be7 f3 Nh6 Be3 Qg6"],
+["f2f4","f4",285,null,"c5e7 h2h3 g4h6 e2h5 c6c5","Be7 h3 Nh6 Bxh5 c5"],
+["e1g1","O-O",217,null,"c5e7 f2f3 g4h6 d1b3 c8h3","Be7 f3 Nh6 Qb3 Bh3"],
+["c1f4","Bf4",121,null,"g7g5 f4e3 c5e7 b1d2 c8e6","g5 Be3 Be7 Nd2 Be6"],
+["e2g4","Bxg4",33,null,"c8g4 d1d3 e8c8 b1d2 g4h3","Bxg4 Qd3 O-O-O Nd2 Bh3"],
+["c1e3","Be3",30,null,"g4e3 f2e3 c5e7 e2h5 f6g5","Nxe3 fxe3 Be7 Bxh5 Qg5"],
+["h2h3","h3",-161,null,"f6f2 e1d2 g4f6 d2c2 f6e4","Qxf2+ Kd2 Nf6 Kc2 Nxe4"],
+["d1d2","Qd2",-201,null,"f6f2 e1d1 c5e7 e2g4 c8g4","Qxf2+ Kd1 Be7 Bxg4 Bxg4+"],
+["d1d3","Qd3",-235,null,"f6f2 e1d1 h5h4 c1f4 c5d6","Qxf2+ Kd1 h4 Bf4 Bd6"],
+["a2a4","a4",-265,null,"f6f2 e1d2 f2e3 d2c2 e3e4","Qxf2+ Kd2 Qe3+ Kc2 Qxe4+"],
+["h1g1","Rg1",-265,null,"f6f2 e1d2 g4h2 d2d3 b7b6","Qxf2+ Kd2 Nxh2 Kd3 b6"],
+["d1b3","Qb3",-269,null,"f6f2 e1d1 e8g8 h1f1 f2h2","Qxf2+ Kd1 O-O Rf1 Qxh2"],
+["b2b4","b4",-283,null,"f6f2 e1d2 f2e3 d2c2 e3e4","Qxf2+ Kd2 Qe3+ Kc2 Qxe4+"],
+["c1g5","Bg5",-308,null,"f6f2 e1d2 c5e7 g5e7 f2e3","Qxf2+ Kd2 Be7 Bxe7 Qe3+"],
+["a2a3","a3",-311,null,"f6f2 e1d2 f2e3 d2c2 e3e4","Qxf2+ Kd2 Qe3+ Kc2 Qxe4+"],
+["b2b3","b3",-312,null,"f6f2 e1d2 f2e3 d2c2 e3e4","Qxf2+ Kd2 Qe3+ Kc2 Qxe4+"],
+["b1a3","Na3",-368,null,"f6f2 e1d2 c5a3 b2a3 g4h2","Qxf2+ Kd2 Bxa3 bxa3 Nxh2"],
+["h2h4","h4",-370,null,"f6f2 e1d2 f2e3 d2c2 e3e4","Qxf2+ Kd2 Qe3+ Kc2 Qxe4+"],
+["d1c2","Qc2",-374,null,"f6f2 e1d2 g4h2 d2d3 f2g2","Qxf2+ Kd2 Nxh2 Kd3 Qg2"],
+["d1a4","Qa4",-441,null,"f6f2 e1d1 f2g2 h1f1 g4h2","Qxf2+ Kd1 Qg2 Rf1 Nxh2"],
+["e1d2","Kd2",-448,null,"g4f2 e4e5 f6f5 h1f1 f2d1","Nxf2 e5 Qf5 Rf1 Nxd1"],
+["d4c5","dxc5",-476,null,"f6f2 e1d2 c8f5 d2c2 f5e4","Qxf2+ Kd2 Bf5 Kc2 Bxe4+"],
+["e4e5","e5",-494,null,"f6f2 e1d2 c5d4 h1f1 d4e3","Qxf2+ Kd2 Bxd4 Rf1 Be3+"],
+["d4d5","d5",-577,null,"f6f2 e1d2 f2e3 d2c2 e3e4","Qxf2+ Kd2 Qe3+ Kc2 Qxe4+"],
+["c3c4","c4",-601,null,"f6f2 e1d2 f2d4 d2c2 d4e4","Qxf2+ Kd2 Qxd4+ Kc2 Qxe4+"],
+["c1h6","Bh6",-613,null,"f6f2 e1d2 g4h6 h1f1 f2h2","Qxf2+ Kd2 Nxh6 Rf1 Qxh2"],
+["b1d2","Nd2",null,-1,"f6f2","Qxf2#"],
+["c1d2","Bd2",null,-1,"f6f2","Qxf2#"],
+["e2f1","Bf1",null,-1,"f6f2","Qxf2#"],
+["e2d3","Bd3",null,-1,"f6f2","Qxf2#"],
+["e2c4","Bc4",null,-1,"f6f2","Qxf2#"],
+["e2b5","Bb5",null,-1,"f6f2","Qxf2#"],
+["e2a6","Ba6",null,-1,"f6f2","Qxf2#"],
+["e1f1","Kf1",null,-1,"f6f2","Qxf2#"]]}]}];
+</script>
+<script>
+(function(){
+"use strict";
+var GLYPH={k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
+var TEXTSTYLE=String.fromCharCode(0xFE0E); /* forces the text (not emoji) form of the chess glyphs */
+var NAME={k:"Vua",q:"Hậu",r:"Xe",b:"Tượng",n:"Mã",p:"Tốt"};
+var START="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+var LABEL={best:"Chính xác",alt:"Cũng tốt",ok:"Chơi được, chưa tối ưu",miss:"Bỏ lỡ cơ hội",inacc:"Thiếu chính xác",blunder:"Sai lầm",mate:"Bị chiếu hết"};
+var KEY="phan-don-khai-cuoc-v1";
+
+function $(id){return document.getElementById(id);}
+/* Ink box of each piece glyph at 100px, in the font the browser actually uses: cx, cy are the offsets of the
+   ink centre from the text origin, so renderBoard can put that centre exactly on the middle of the square. */
+var MET={},FS=80;
+function measurePieces(){
+  var c=document.createElement("canvas").getContext("2d"),maxH=1;
+  c.font="100px "+getComputedStyle(document.documentElement).getPropertyValue("--f-piece");
+  c.textBaseline="alphabetic";c.textAlign="left";
+  Object.keys(GLYPH).forEach(function(k){
+    var m=c.measureText(GLYPH[k]+TEXTSTYLE),h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
+    MET[k]={cx:(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2,cy:(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2};
+    if(h>maxH)maxH=h;
+  });
+  FS=76/maxH*100; /* tallest piece fills 76% of a square */
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+function sqi(s){return (s.charCodeAt(1)-49)*8+(s.charCodeAt(0)-97);}
+function sqn(i){return String.fromCharCode(97+i%8)+String.fromCharCode(49+(i>>3));}
+function ends(u){return [u.slice(0,2),u.slice(2,4)];}
+
+function parseFen(fen){
+  var p=fen.split(" "),b=new Array(64).fill(null),r=7,f=0;
+  for(var i=0;i<p[0].length;i++){var ch=p[0][i];
+    if(ch==="/"){r--;f=0;}else if(ch>="1"&&ch<="8"){f+=+ch;}else{b[r*8+f]=ch;f++;}}
+  return {b:b,turn:p[1],full:+p[5]||1};
+}
+function applyUci(pos,u){
+  var b=pos.b.slice(),from=sqi(u.slice(0,2)),to=sqi(u.slice(2,4)),p=b[from],t=p.toLowerCase();
+  if(t==="p"&&(from%8)!==(to%8)&&!b[to])b[(from>>3)*8+(to%8)]=null;
+  if(t==="k"&&Math.abs((to%8)-(from%8))===2){
+    var rk=(from>>3)*8;
+    if(to%8===6){b[rk+5]=b[rk+7];b[rk+7]=null;}else{b[rk+3]=b[rk];b[rk]=null;}
+  }
+  b[to]=u.length>4?(p==="P"?u[4].toUpperCase():u[4].toLowerCase()):p;b[from]=null;
+  return {b:b,turn:pos.turn==="w"?"b":"w",full:pos.full+(pos.turn==="b"?1:0)};
+}
+/* "5...Nxd5 6.Nxf7 Kxf7" from a position and a list of SAN moves */
+function lineText(pos,sans){
+  var out=[],n=pos.full,t=pos.turn;
+  for(var i=0;i<sans.length;i++){
+    if(t==="w")out.push(n+"."+sans[i]);else out.push((i===0?n+"...":"")+sans[i]);
+    if(t==="b")n++;t=t==="w"?"b":"w";
+  }
+  return out.join(" ");
+}
+
+/* Join lesson texts with engine data */
+var L=LESSONS.map(function(meta){
+  var e=ENGINE.filter(function(x){return x.id===meta.id;})[0];
+  return {meta:meta,intro:e.intro,steps:e.steps.map(function(s){
+    return {fen:s.fen,main:s.main,reply:s.reply,mv:s.mv.map(function(m){
+      return {u:m[0],s:m[1],sc:m[2],mate:m[3],pvU:m[4]?m[4].split(" "):[],pvS:m[5]?m[5].split(" "):[]};})};})};
+});
+
+var S={li:0,si:0,pos:null,base:null,phase:"ask",hist:[],sel:null,last:null,hintLv:0,fb:null,miss:0,tok:0,played:null,replayAt:null,done:{}};
+try{S.done=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){S.done={};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S.done));}catch(e){}}
+
+function cur(){return L[S.li];}
+function step(){return cur().steps[S.si];}
+function smeta(){return cur().meta.steps[S.si];}
+function you(){return cur().meta.you;}
+function oppName(){return you()==="w"?"Đen":"Trắng";}
+function byName(st,san){return st.mv.filter(function(x){return x.s===san;})[0];}
+function realSteps(){return cur().meta.steps.filter(function(s){return !s.auto;}).length;}
+function realIndex(){var n=0;for(var i=0;i<S.si;i++)if(!cur().meta.steps[i].auto)n++;return n;}
+
+function grade(st,meta,m){
+  if(m.s===meta.good)return "best";
+  if(meta.accept&&meta.accept[m.s])return "alt";
+  var note=meta.notes&&meta.notes[m.s];
+  if(note&&note.cls)return note.cls;
+  if(m.mate!==null&&m.mate<0)return "mate";
+  var loss=byName(st,meta.good).sc-m.sc;
+  if(m.sc>=300||loss<=70)return "ok";
+  if(loss<=200)return "inacc";
+  return m.sc>=-50?"miss":"blunder";
+}
+function evalText(m){
+  if(m.mate!==null)return m.mate<0?"bị chiếu hết trong "+(-m.mate)+" nước":"chiếu hết trong "+m.mate+" nước";
+  var v=Math.round(m.sc/10)/10;return (v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1);
+}
+function lossWords(loss){
+  if(loss>=800)return "tương đương mất Hậu";
+  if(loss>=450)return "tương đương mất một Xe";
+  if(loss>=250)return "tương đương mất một quân nhẹ";
+  if(loss>=80)return "khoảng một tốt";
+  return "một phần lợi thế";
+}
+/* Explanation for a wrong move that has no hand-written note */
+function autoNote(st,meta,m,g){
+  if(g==="mate")return "Nước này để "+oppName()+" chiếu hết ngay. "+meta.need;
+  var loss=byName(st,meta.good).sc-m.sc;
+  if(g==="ok")return (m.sc>=300?"Bạn vẫn hơn rõ sau nước này, nhưng có nước mạnh hơn. ":"Nước này không mất gì nhiều, nhưng không tận dụng được thế cờ. ")+meta.need;
+  var reply=m.pvS[0]?oppName()+" đáp "+m.pvS[0]+". ":"";
+  return reply+"So với nước tốt nhất, bạn thiệt khoảng "+(loss/100).toFixed(1)+" điểm, "+lossWords(loss)+". "+meta.need;
+}
+
+/* ---------- flow ---------- */
+function openLesson(i){
+  S.tok++;S.li=i;S.miss=0;S.replayAt=null;
+  var c=cur();S.hist=c.intro.map(function(m){return m.s;});
+  S.last=ends(c.intro[c.intro.length-1].u);
+  startStep(0);
+}
+function startStep(i){
+  S.si=i;S.base=parseFen(step().fen);S.pos=S.base;S.phase="ask";S.sel=null;S.hintLv=0;S.fb=null;S.played=null;
+  render();
+}
+function legalFrom(sq){return step().mv.filter(function(m){return m.u.slice(0,2)===sq&&(m.u.length<5||m.u[4]==="q");});}
+function tryMove(m){
+  var st=step(),meta=smeta(),g=grade(st,meta,m);
+  S.pos=applyUci(S.base,m.u);S.last=ends(m.u);S.sel=null;S.played=m;
+  var note=meta.notes&&meta.notes[m.s],text;
+  if(g==="best")text=meta.why;
+  else if(g==="alt")text=meta.accept[m.s];
+  else if(note)text=typeof note==="string"?note:note.t;
+  else text=autoNote(st,meta,m,g);
+  S.fb={g:g,m:m,text:text,custom:!!note,shown:null};
+  if(g==="best"||g==="alt"){S.phase="right";}else{S.phase="wrong";S.miss++;}
+  render();
+}
+function lastMoveBefore(){
+  var c=cur();
+  for(var i=S.si-1;i>=0;i--){if(c.steps[i].reply)return ends(c.steps[i].reply.u);}
+  return ends(c.intro[c.intro.length-1].u);
+}
+function retry(){S.tok++;S.pos=S.base;S.phase="ask";S.fb=null;S.played=null;S.sel=null;S.last=lastMoveBefore();render();}
+async function showLine(){
+  var m=S.played;if(!m||!m.pvU.length)return;
+  var tok=++S.tok;S.pos=applyUci(S.base,m.u);S.last=ends(m.u);S.fb.shown=0;render();
+  for(var i=0;i<m.pvU.length;i++){
+    await sleep(850);if(tok!==S.tok)return;
+    S.pos=applyUci(S.pos,m.pvU[i]);S.last=ends(m.pvU[i]);S.fb.shown=i+1;render();
+  }
+}
+async function advance(){
+  var c=cur(),tok=++S.tok;S.phase="anim";
+  function put(mv){S.pos=applyUci(S.pos,mv.u);S.last=ends(mv.u);S.hist.push(mv.s);render();}
+  var st=step();
+  if(S.fb&&S.fb.g==="alt"){
+    S.pos=S.base;S.last=null;render();await sleep(450);if(tok!==S.tok)return;
+    put(byName(st,st.main));
+  }else{S.hist.push(st.main);render();}
+  var i=S.si;
+  while(true){
+    var s=c.steps[i];
+    if(s.reply){await sleep(650);if(tok!==S.tok)return;put(s.reply);}
+    i++;
+    if(i<c.steps.length&&c.meta.steps[i].auto){
+      await sleep(900);if(tok!==S.tok)return;
+      put(byName(c.steps[i],c.steps[i].main));continue;
+    }
+    break;
+  }
+  if(i>=c.steps.length){
+    S.phase="done";S.fb=null;
+    var prev=S.done[c.meta.id];
+    S.done[c.meta.id]={miss:prev?Math.min(prev.miss,S.miss):S.miss};save();render();
+  }else{await sleep(250);if(tok!==S.tok)return;startStep(i);}
+}
+async function replayOpening(){
+  var c=cur(),tok=++S.tok,keep={pos:S.pos,last:S.last,phase:S.phase};
+  var seq=c.intro.slice();
+  for(var i=0;i<S.si;i++){var s=c.steps[i];seq.push(byName(s,s.main));if(s.reply)seq.push(s.reply);}
+  S.phase="anim";S.pos=parseFen(START);S.last=null;S.replayAt=0;render();
+  for(var k=0;k<seq.length;k++){
+    await sleep(520);if(tok!==S.tok){S.replayAt=null;return;}
+    S.pos=applyUci(S.pos,seq[k].u);S.last=ends(seq[k].u);S.replayAt=k+1;render();
+  }
+  await sleep(400);if(tok!==S.tok){S.replayAt=null;return;}
+  S.replayAt=null;S.pos=keep.pos;S.last=keep.last;S.phase=keep.phase;render();
+}
+
+/* ---------- rendering ---------- */
+function renderStrip(){
+  var h="";
+  L.forEach(function(l,i){
+    var d=S.done[l.meta.id];
+    h+='<button type="button" data-li="'+i+'" aria-current="'+(i===S.li)+'"><span class="n"><span class="dot '+l.meta.you+'"></span>Bài '+(i+1)+(d?' <span class="done">✓</span>':'')+'</span><span class="t">'+esc(l.meta.title)+'</span></button>';
+  });
+  $("strip").innerHTML=h;
+}
+function renderBoard(){
+  var flip=you()==="b",h="",tg={},canMove=S.phase==="ask";
+  if(canMove&&S.sel)legalFrom(S.sel).forEach(function(m){tg[m.u.slice(2,4)]=1;});
+  var hintSq=(canMove&&S.hintLv>=2)?smeta().piece:null;
+  for(var row=0;row<8;row++)for(var col=0;col<8;col++){
+    var r=flip?row:7-row,f=flip?7-col:col,i=r*8+f,name=sqn(i),p=S.pos.b[i];
+    var cls="sq"+((r+f)%2===0?" d":"");
+    if(S.last&&(S.last[0]===name||S.last[1]===name))cls+=" last";
+    if(S.sel===name)cls+=" sel";
+    if(hintSq===name)cls+=" hint";
+    if(canMove&&p&&legalFrom(name).length)cls+=" own";
+    if(tg[name])cls+=" tgt"+(p?" cap":"");
+    var lab=name+(p?" "+NAME[p.toLowerCase()]+(p===p.toUpperCase()?" Trắng":" Đen"):"");
+    h+='<button type="button" class="'+cls+'" data-sq="'+name+'" aria-label="'+lab+'">';
+    if(col===0)h+='<span class="co r">'+(r+1)+'</span>';
+    if(row===7)h+='<span class="co f">'+String.fromCharCode(97+f)+'</span>';
+    if(p){var k=p.toLowerCase(),mt=MET[k];
+      h+='<svg class="pc" viewBox="0 0 100 100" aria-hidden="true"><text class="'+(p===p.toUpperCase()?"w":"b")+'" x="'+(50-mt.cx*FS/100).toFixed(2)+'" y="'+(50+mt.cy*FS/100).toFixed(2)+'" font-size="'+FS.toFixed(2)+'">'+GLYPH[k]+TEXTSTYLE+'</text></svg>';}
+    h+='</button>';
+  }
+  $("grid").innerHTML=h;
+  var a="";
+  if(canMove&&$("showThreats").checked){
+    (smeta().threats||[]).forEach(function(t){a+=arrow(t.slice(0,2),t.slice(2,4),flip);});
+  }
+  $("arrows").innerHTML='<defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffaa00"/></marker></defs>'+a;
+}
+function arrow(a,b,flip){
+  function xy(s){var i=sqi(s),f=i%8,r=i>>3;return flip?[(7-f)*100+50,r*100+50]:[f*100+50,(7-r)*100+50];}
+  var p=xy(a),q=xy(b),dx=q[0]-p[0],dy=q[1]-p[1],len=Math.sqrt(dx*dx+dy*dy)||1;
+  var x1=p[0]+dx/len*30,y1=p[1]+dy/len*30,x2=q[0]-dx/len*34,y2=q[1]-dy/len*34;
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#ffaa00" stroke-width="15" stroke-linecap="round" opacity=".8" marker-end="url(#ah)"/>';
+}
+function renderMoves(){
+  var n=1,h='<span class="lab">Diễn biến ván cờ</span>',cut=S.replayAt==null?S.hist.length:S.replayAt;
+  for(var i=0;i<S.hist.length;i++){
+    var t=(i%2===0?(n+"."):"")+S.hist[i];if(i%2===1)n++;
+    h+='<span class="'+(i===cut-1?"cur":i>=cut?"later":"")+'">'+esc(t)+'</span> ';
+  }
+  $("moves").innerHTML=h;
+}
+function stepsBar(){
+  var n=realSteps(),k=S.phase==="done"?n:realIndex(),h='<span class="steps" aria-hidden="true">';
+  for(var i=0;i<n;i++)h+='<i class="'+(i<k?"on":i===k?"now":"")+'"></i>';
+  return h+'</span>';
+}
+function renderPanel(){
+  var c=cur(),m=c.meta,h="";
+  var side=m.you==="w"?"Bạn cầm Trắng":"Bạn cầm Đen";
+  if(S.phase==="done"){
+    h+='<div class="card"><div class="eyebrow"><span>Bài '+(S.li+1)+' · hoàn thành</span>'+stepsBar()+'</div><h2>'+esc(m.title)+'</h2><p>'+esc(m.end)+'</p>';
+    h+='<p class="small">'+(S.miss===0?"Bạn đi đúng tất cả ngay lần đầu.":"Số lần đi chưa đúng trong bài: "+S.miss+".")+'</p></div>';
+    h+='<div class="card"><div class="eyebrow">Điều cần nhớ</div><ul class="take">'+m.take.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+'</ul>';
+    h+='<div class="btns">'+(S.li<L.length-1?'<button class="b pri" data-act="nextLesson">Bài tiếp theo</button>':'')+'<button class="b" data-act="restart">Làm lại bài này</button></div></div>';
+    $("panel").innerHTML=h;return;
+  }
+  var sm=smeta();
+  h+='<div class="card"><div class="eyebrow"><span>Bài '+(S.li+1)+' · '+esc(m.tag)+'</span><span><span class="dot '+m.you+'"></span> '+side+'</span>'+stepsBar()+'</div>';
+  h+='<h2>'+esc(m.title)+'</h2><p>'+esc(sm.prompt)+'</p><p class="ask">'+esc(sm.ask)+'</p>';
+  if(S.phase==="ask"){
+    h+='<div class="btns"><button class="b" data-act="hint"'+(S.hintLv>=2?" disabled":"")+'>'+(S.hintLv===0?"Gợi ý":S.hintLv===1?"Gợi ý thêm: quân nào đi?":"Đã hết gợi ý")+'</button><button class="b" data-act="replay">Xem lại từ đầu ván</button></div>';
+  }
+  h+='</div>';
+  if(S.phase==="ask"&&S.hintLv>=1){
+    h+='<div class="card fb hintbox"><span class="badge">Gợi ý</span><p class="gap">'+esc(sm.idea)+'</p>'+(S.hintLv>=2?'<p class="small">Quân cần đi đang được viền xanh trên bàn cờ.</p>':'')+'</div>';
+  }
+  if(S.fb){
+    var fb=S.fb,mv=fb.m;
+    h+='<div class="card fb '+fb.g+'"><span class="badge">'+LABEL[fb.g]+'</span><h3>'+esc(lineText(S.base,[mv.s]))+'</h3><p>'+esc(fb.text)+'</p>';
+    if(S.phase==="right"||S.phase==="anim"){
+      if(fb.g==="alt")h+='<p class="small">Bài học đi tiếp với nước chính '+esc(lineText(S.base,[step().main]))+'.</p>';
+      h+='<p class="small">Máy chấm sau nước này: '+evalText(mv)+' (số dương là bạn hơn).</p>';
+      h+='<div class="btns"><button class="b pri" data-act="next"'+(S.phase==="anim"?" disabled":"")+'>Tiếp tục</button></div>';
+    }else{
+      var best=byName(step(),sm.good);
+      if(mv.pvS.length){
+        var shown=fb.shown==null?mv.pvS.length:fb.shown,after=applyUci(S.base,mv.u);
+        h+='<p>'+(fb.g==="ok"?"Diễn biến có thể: ":oppName()+" trừng phạt: ")+'<span class="line">'+esc(lineText(after,mv.pvS.slice(0,Math.max(shown,1))))+(shown<mv.pvS.length?" …":"")+'</span></p>';
+      }
+      h+='<p class="small">Máy chấm sau nước này: '+evalText(mv)+'. Nước tốt nhất đạt '+evalText(best)+' (số dương là bạn hơn).</p>';
+      if(fb.custom&&fb.g!=="ok")h+='<p class="small">'+esc(sm.need)+'</p>';
+      h+='<div class="btns"><button class="b pri" data-act="retry">Đi lại nước khác</button>'+(mv.pvU.length?'<button class="b" data-act="line">Xem trên bàn cờ</button>':'')+'</div>';
+    }
+    h+='</div>';
+  }
+  $("panel").innerHTML=h;
+}
+function render(){renderStrip();renderBoard();renderMoves();renderPanel();}
+
+/* ---------- input: tap a piece then a square, or drag ---------- */
+var downSq=null;
+function sqOf(el){var b=el&&el.closest?el.closest("[data-sq]"):null;return b?b.getAttribute("data-sq"):null;}
+function pick(sq){
+  if(S.phase!=="ask"||!sq)return;
+  if(S.sel&&S.sel!==sq){
+    var mv=legalFrom(S.sel).filter(function(m){return m.u.slice(2,4)===sq;})[0];
+    if(mv){tryMove(mv);return;}
+  }
+  if(legalFrom(sq).length){S.sel=S.sel===sq?null:sq;}else{S.sel=null;}
+  renderBoard();
+}
+$("board").addEventListener("pointerdown",function(e){var sq=sqOf(e.target);downSq=sq;pick(sq);});
+$("board").addEventListener("pointerup",function(e){
+  var sq=sqOf(document.elementFromPoint(e.clientX,e.clientY));
+  if(sq&&downSq&&sq!==downSq&&S.sel===downSq)pick(sq);
+  downSq=null;
+});
+$("board").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var sq=sqOf(e.target);if(sq){e.preventDefault();pick(sq);}}});
+$("strip").addEventListener("click",function(e){var b=e.target.closest("[data-li]");if(b)openLesson(+b.getAttribute("data-li"));});
+$("showThreats").addEventListener("change",renderBoard);
+$("panel").addEventListener("click",function(e){
+  var b=e.target.closest("[data-act]");if(!b||b.disabled)return;
+  var a=b.getAttribute("data-act");
+  if(a==="hint"){S.hintLv=Math.min(2,S.hintLv+1);render();}
+  else if(a==="retry")retry();
+  else if(a==="line")showLine();
+  else if(a==="next")advance();
+  else if(a==="replay")replayOpening();
+  else if(a==="restart")openLesson(S.li);
+  else if(a==="nextLesson")openLesson(S.li+1);
+});
+
+window.__trainer={S:S,L:L,openLesson:openLesson,tryMove:tryMove,advance:advance,retry:retry,showLine:showLine,step:step,grade:grade,smeta:smeta};
+measurePieces();
+if(document.fonts&&document.fonts.load){
+  /* the piece font arrives after first paint: measure again once it is in */
+  document.fonts.load('100px "Noto Sans Symbols 2"',GLYPH.k).then(function(){return document.fonts.ready;}).then(function(){measurePieces();renderBoard();},function(){});
+}
+var first=0;for(var i=0;i<L.length;i++){if(!S.done[L[i].meta.id]){first=i;break;}}
+openLesson(first);
+})();
+</script>
+</body>
+</html>
