@@ -1,0 +1,1 @@
+{"fen": "r1b1k2r/1p3ppp/p6n/1q2P1N1/P2pN3/8/1P1b1PPP/R2QK2R w KQkq - 0 16", "depth": 18, "mv": [["d1d2", "Qxd2", -12, null, "b5e5 e1g1 e8g8 f1e1 e5d5", "Qxe5 O-O O-O Rfe1 Qd5"], ["e4d2", "Nxd2", -127, null, "b5e5 d1e2 e5e2 e1e2 e8g8", "Qxe5+ Qe2 Qxe2+ Kxe2 O-O"], ["e1d2", "Kxd2", -249, null, "b5e5 d1c2 e5f4 d2d1 c8g4", "Qxe5 Qc2 Qf4+ Kd1 Bg4+"]]}

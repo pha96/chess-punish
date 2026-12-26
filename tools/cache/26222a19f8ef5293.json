@@ -1,0 +1,1 @@
+{"fen": "3rr1k1/1pp2pp1/1p1p1n1p/8/3QP1q1/1BNR4/PPP2PK1/7R w - - 6 20", "depth": 18, "mv": [["d3g3", "Rg3", 428, null, "g4f4 d4e3 f4e3 g3e3 c7c6", "Qf4 Qe3 Qxe3 Rxe3 c6"], ["g2f1", "Kf1", 338, null, "f6e4 b3d5 c7c5 d4c4 b6b5", "Nxe4 Bd5 c5 Qc4 b5"], ["g2h2", "Kh2", 243, null, "c7c6 a2a4 e8e5 d3g3 g4f4", "c6 a4 Re5 Rg3 Qf4"]]}

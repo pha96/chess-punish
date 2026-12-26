@@ -1,0 +1,1209 @@
+[
+ {
+  "id": "kgd",
+  "title": "Gambit Vua: ăn tốt e5 quá vội",
+  "tag": "Gambit Vua từ chối · 3.fxe5?",
+  "you": "b",
+  "intro": "e4 e5 f4 Bc5 fxe5",
+  "steps": [
+   {
+    "good": "Qh4+",
+    "reply": "g3",
+    "prompt": "Trắng đẩy f4 rồi tiện tay ăn luôn tốt e5. Nhưng tốt f đã rời vị trí, và đường chéo e1–h4 dẫn thẳng tới Vua Trắng đang mở toang.",
+    "ask": "Nước nào khai thác ngay đường chéo đó?",
+    "threats": [],
+    "idea": "Hậu của bạn có một nước chiếu mà Trắng không có quân nhẹ nào che được.",
+    "why": "Hậu chiếu trên đường chéo vừa mở. Trắng chỉ có hai cách đỡ: Ke2 thì Qxe4# chiếu hết, còn g3 thì Qxe4+ bắt cả Vua lẫn Xe h1.",
+    "need": "Tốt f đã đi, đường chéo e1–h4 trống. Một nước chiếu ở đây thắng quân ngay; cơ hội chỉ tồn tại đúng một nước.",
+    "notes": {
+     "Bxg1": "Ăn Mã trước rồi mới Qh4+ cũng lấy lại được tốt, nhưng bạn đổi mất Tượng đẹp, và sau Rxg1 Xe không còn đứng ở h1 cho bạn bắt. Chiếu ngay thì được hẳn một Xe.",
+     "Nc6": "Ra quân bình thường và cho Trắng kịp Nf3, khóa luôn ô h4. Cơ hội thắng Xe biến mất.",
+     "d6": "Đòi lại tốt là ý lành mạnh, nhưng chậm: đang có sẵn nước chiếu thắng Xe."
+    }
+   },
+   {
+    "good": "Qxe4+",
+    "reply": "Qe2",
+    "prompt": "4.g3. Trắng che chiếu bằng tốt và đánh luôn Hậu của bạn. (Nếu 4.Ke2 thì Qxe4# chiếu hết.)",
+    "ask": "Hậu bị đánh. Chạy về đâu để vẫn thắng quân?",
+    "threats": [
+     "g3h4"
+    ],
+    "idea": "Tốt e4 không có ai giữ, và ăn nó là chiếu. Từ e4 nhìn tiếp theo đường chéo xuống góc bàn.",
+    "why": "Hậu ăn tốt kèm chiếu, đồng thời nhìn xuyên đường chéo tới Xe h1 (tốt g đã rời g2). Vua bị chiếu, Xe bị đánh: Trắng phải che Vua và mất Xe.",
+    "need": "Hậu đang bị tốt g3 đánh. Có một nước thoát kèm chiếu và bắt đôi Vua với Xe.",
+    "notes": {
+     "Qe7": "Hậu lùi về an toàn nhưng Trắng giữ nguyên tốt thừa và chiếm trung tâm bằng d4. Bạn bỏ qua đòn bắt đôi Qxe4+.",
+     "Qd8": "Hậu lùi về nhà, Trắng giữ nguyên tốt thừa và chiếm trung tâm bằng d4. Bạn bỏ qua đòn bắt đôi Qxe4+.",
+     "Bf2+": "Thí Tượng không cần thiết: Kxf2 rồi Hậu mới ăn e4 thì Nf3 che kịp Xe. Qxe4+ ngay thì không mất gì."
+    }
+   },
+   {
+    "good": "Qxh1",
+    "reply": "Nf3",
+    "prompt": "5.Qe2. Trắng che chiếu bằng Hậu và mời đổi Hậu.",
+    "ask": "Đổi Hậu, hay có gì ngon hơn?",
+    "threats": [
+     "e2e4"
+    ],
+    "idea": "Hậu e2 đang che Vua. Nó có giữ được quân nào ở góc bàn không?",
+    "why": "Xe h1 không ai bảo vệ. Bạn hơn hẳn một Xe sau năm nước. Hậu ở h1 trông xa nhà, nhưng Trắng không có cách nào bắt nó.",
+    "need": "Xe h1 đang treo. Đổi Hậu hay ăn tốt là tha cho Trắng.",
+    "notes": {
+     "Qxe2+": "Đổi Hậu là tha: bạn chỉ lấy lại tốt và thế cờ gần cân bằng. Xe h1 đang cho không.",
+     "Qxc2": "Ăn tốt biên trong khi cả một Xe đang treo ở h1."
+    }
+   },
+   {
+    "good": "Nc6",
+    "prompt": "6.Nf3. Trắng chắn đường về của Hậu h1 và sắp d4 đuổi Tượng. Bạn hơn một Xe; việc còn lại là đưa quân ra để Hậu không đứng một mình.",
+    "ask": "Nước ra quân nào tốt nhất?",
+    "threats": [],
+    "idea": "Ra quân và đánh luôn tốt e5.",
+    "why": "Mã ra quân và đánh tốt e5. Bạn hơn một Xe, quân ra nhanh, và Hậu h1 sắp có đồng đội tới giúp (d6, Bg4).",
+    "accept": {
+     "d6": "Cũng rất tốt: mở đường Tượng c8 (sắp Bg4) và đánh tốt e5."
+    },
+    "need": "Bạn đang hơn một Xe. Chỉ cần ra quân nhanh, đừng để Hậu h1 đứng một mình.",
+    "notes": {
+     "Bg1": "Tượng chui vào góc chỉ để ăn tốt h2, bỏ dở việc ra quân."
+    }
+   }
+  ],
+  "end": "Đen hơn một Xe sau sáu nước. Tất cả bắt đầu từ 3.fxe5: Trắng ăn một tốt và tự mở đường chéo vào Vua mình.",
+  "take": [
+   "Khi đối thủ đẩy tốt f sớm, luôn kiểm tra nước chiếu ở h4 (hoặc h5 nếu bạn cầm Trắng).",
+   "Nước chiếu kèm ăn quân (Qxe4+) thường là đòn bắt đôi: nhìn xem Hậu còn đánh thêm quân nào.",
+   "Hơn quân rồi thì ra quân, đừng ăn thêm tốt."
+  ]
+ },
+ {
+  "id": "danish",
+  "title": "Gambit Đan Mạch: trả lại quân đúng lúc",
+  "tag": "Gambit Đan Mạch · 5.Bxb2",
+  "you": "b",
+  "intro": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2",
+  "steps": [
+   {
+    "good": "d5",
+    "reply": "Bxd5",
+    "prompt": "Trắng thí hai tốt để có hai Tượng c4 và b2 chĩa thẳng vào cánh Vua của bạn (f7 và g7). Bạn hơn hai tốt nhưng chưa ra quân nào.",
+    "ask": "Giữ cả hai tốt, hay trả bớt để ra quân?",
+    "threats": [
+     "c4f7",
+     "b2g7"
+    ],
+    "idea": "Một nước tốt trung tâm vừa mở đường cho Hậu và Tượng c8, vừa chặn đường chéo của Tượng c4.",
+    "why": "Trả lại một tốt để mở đường ra quân và cắt đường chéo c4–f7. Trắng ăn bằng gì thì bạn cũng có nước ra quân kèm nhịp tiếp theo.",
+    "accept": {
+     "Nf6": "Cũng tốt, máy chấm ngang d5: ra quân và sẵn sàng d5 ở nước sau."
+    },
+    "need": "Hai Tượng Trắng nhắm f7 và g7, còn bạn chưa có quân nào ra. Cần nước mở đường cho quân, chấp nhận trả lại một tốt.",
+    "notes": {
+     "d6": "Chắc chắn nhưng bị động: Tượng c4 vẫn nhắm f7 và Tượng f8 bị nhốt. Trắng có đủ thế tấn công bù hai tốt.",
+     "b5": "Đuổi Tượng bằng tốt biên: Bxf7+! Kxf7 Qh5+ và Vua bạn bị lùa ra ngay."
+    }
+   },
+   {
+    "good": "Nf6",
+    "reply": "Bxf7+",
+    "prompt": "6.Bxd5. Tượng ăn tốt và vẫn nhắm f7; Tượng b2 vẫn nhắm g7.",
+    "ask": "Ra quân nào để đánh luôn Tượng d5?",
+    "threats": [
+     "d5f7",
+     "b2g7"
+    ],
+    "idea": "Mã cánh Vua ra ô tự nhiên, đánh Tượng d5 và che luôn đường chéo b2–g7.",
+    "why": "Mã ra quân, đánh Tượng d5 và chắn đường chéo dài. Trắng còn một đòn chiến thuật (Bxf7+), nhưng bạn đã có câu trả lời.",
+    "need": "Cần ra quân cánh Vua thật nhanh, tốt nhất kèm đe dọa lên Tượng d5.",
+    "notes": {
+     "Be7": "Che Vua nhưng bỏ g7: Bxg7 ăn tốt và bắt Xe h8.",
+     "Be6": "Mời đổi Tượng nhưng quên tốt b7: Bxb7 và Xe a8 mất.",
+     "Nc6": "Ra quân tốt và chơi được. Nf6 hơn ở chỗ đánh luôn Tượng d5 và che g7."
+    }
+   },
+   {
+    "good": "Kxf7",
+    "reply": "Qxd8",
+    "prompt": "7.Bxf7+. Trắng thí Tượng: nếu Vua ăn, Hậu d8 mất người bảo vệ và Qxd8 ăn Hậu.",
+    "ask": "Có nên ăn Tượng không?",
+    "threats": [
+     "d1d8"
+    ],
+    "idea": "Tính thêm một nước sau Qxd8: Tượng f8 có một nước chiếu, và khi nó rời đi thì Xe h8 nhìn thẳng vào d8.",
+    "why": "Cứ ăn. Sau 8.Qxd8 bạn có Bb4+: Tượng chiếu và mở đường cho Xe h8 đánh Hậu d8. Trắng buộc phải trả lại Hậu.",
+    "need": "Chỉ có hai nước Vua. Ke7 mất tốt, mất nhập thành, và Tượng f7 vẫn sống.",
+    "notes": {
+     "Ke7": "Từ chối: Vua ra giữa bàn, mất nhập thành, Trắng giữ nguyên hai Tượng và có Qb3 tiếp theo. Tính thêm một nước sẽ thấy ăn Tượng là an toàn."
+    }
+   },
+   {
+    "good": "Bb4+",
+    "reply": "Qd2",
+    "prompt": "8.Qxd8. Trắng ăn Hậu. Bạn đang kém Hậu đổi Tượng, nhưng đến lượt bạn.",
+    "ask": "Nước chiếu nào lấy lại Hậu?",
+    "threats": [],
+    "idea": "Tượng f8 chiếu, và khi nó rời đi thì Xe h8 đánh Hậu d8.",
+    "why": "Chiếu mở đường: Tượng chiếu Vua, Xe h8 đánh Hậu d8. Trắng phải đỡ chiếu, và cách duy nhất không mất trắng Hậu là Qd2.",
+    "need": "Bạn đang kém Hậu. Chỉ có đúng một nước lấy lại: chiếu bằng Tượng để Xe h8 đánh Hậu.",
+    "notes": {
+     "Nc6": "Đánh Hậu, nhưng Hậu thoát bằng Qxc7+ kèm chiếu."
+    }
+   },
+   {
+    "good": "Bxd2+",
+    "reply": "Nxd2",
+    "prompt": "9.Qd2. Trắng trả Hậu về che chiếu.",
+    "ask": "Ăn Hậu bằng gì?",
+    "threats": [],
+    "idea": "Quân đang chiếu cũng là quân đang đánh Hậu.",
+    "why": "Lấy lại Hậu. Sau 10.Nxd2 quân số bằng nhau, Hậu đã đổi, và hai Tượng tấn công của Trắng chỉ còn một. Gambit đã bị hóa giải.",
+    "need": "Hậu d2 đang che chiếu và bị Tượng b4 đánh. Ăn ngay.",
+    "notes": {
+     "Rd8": "Ghim thêm trông hấp dẫn, nhưng Hậu d2 ăn luôn Tượng b4 (Qxb4) và bạn mất trắng Hậu.",
+     "Re8": "Bỏ qua Hậu d2: Qxb4 và bạn mất trắng Hậu."
+    }
+   }
+  ],
+  "end": "Sau 10.Nxd2 thế cờ cân bằng: quân số ngang nhau, không còn Hậu, Vua bạn an toàn ở f7. Bạn đã trả lại đúng những gì đã nhận và dập tắt cuộc tấn công.",
+  "take": [
+   "Chống gambit: nhận quân, rồi sẵn sàng trả lại một phần (d5) để ra quân.",
+   "Khi đối thủ thí quân để ăn Hậu (Bxf7+), tính thêm một nước: thường có nước chiếu lấy lại (Bb4+).",
+   "Đổi Hậu là cách chắc nhất để chấm dứt một cuộc tấn công."
+  ]
+ },
+ {
+  "id": "halloween",
+  "title": "Gambit Halloween: lùi Mã đúng ô",
+  "tag": "Bốn Mã · 4.Nxe5?!",
+  "you": "b",
+  "intro": "e4 e5 Nf3 Nc6 Nc3 Nf6 Nxe5",
+  "steps": [
+   {
+    "good": "Nxe5",
+    "reply": "d4",
+    "prompt": "Gambit Halloween: Trắng thí hẳn Mã lấy tốt e5, tính dùng hai tốt d4–e5 đuổi hai Mã của bạn chạy quanh bàn.",
+    "ask": "Nhận quân hay không?",
+    "threats": [
+     "e5c6",
+     "e5f7"
+    ],
+    "idea": "Trắng mới có một Mã nữa ra trận. Một quân Mã đổi một tốt là món quà quá lớn để từ chối.",
+    "why": "Cứ nhận. Bạn hơn một Mã đổi một tốt. Hai Mã của bạn sắp bị tốt đuổi, nhưng chỉ cần lùi đúng ô là Trắng hết đà.",
+    "need": "Mã e5 vừa ăn tốt và đang đánh Mã c6. Ăn nó là hơn hẳn một quân.",
+    "notes": {
+     "Nxe4": "Ăn tốt trả đũa, nhưng Nxc6! và sau khi đổi qua lại (Nxc3 Nxd8 Nxd1) Trắng hơn tốt. Bạn bỏ lỡ cả một quân Mã.",
+     "Bc5": "Ra quân nhưng để Trắng yên ổn ăn Mã c6 và hơn một tốt."
+    }
+   },
+   {
+    "good": "Ng6",
+    "reply": "e5",
+    "prompt": "5.d4. Tốt đánh Mã e5. Đây là lúc gambit trông đáng sợ nhất: e5 sắp đuổi tiếp Mã f6.",
+    "ask": "Mã e5 lùi về đâu?",
+    "threats": [
+     "d4e5"
+    ],
+    "idea": "Chọn ô mà từ đó Mã không chắn đường quân nào và vẫn canh ô e5.",
+    "why": "Mã lùi sang cánh Vua, vẫn canh ô e5 và không cản đường Tượng hay tốt nào. Nếu Trắng đẩy e5, Mã f6 có ô g8 để về.",
+    "need": "Mã e5 bị tốt d4 đánh. Phải lùi tới ô an toàn mà không cản quân nhà.",
+    "notes": {
+     "Nc6": {
+      "cls": "ok",
+      "t": "Cũng là một nước lý thuyết và bạn vẫn hơn. Nhưng d5 sẽ đuổi Mã lần nữa và bạn phải nhớ thêm biến. Ng6 gọn hơn."
+     },
+     "Bd6": "Giữ Mã bằng Tượng, nhưng dxe5 Bxe5 và bạn trả lại quân; thế cờ về cân bằng.",
+     "d6": "Giữ Mã, nhưng dxe5 dxe5 Qxd8+ Kxd8: trả lại quân và mất luôn quyền nhập thành.",
+     "Nxe4": "Thí lại Mã: Nxe4 và quân số về bằng nhau, Trắng lại có trung tâm."
+    }
+   },
+   {
+    "good": "Ng8",
+    "reply": "Bc4",
+    "prompt": "6.e5. Tốt đuổi tiếp Mã f6. Các ô phía trước đều bị canh.",
+    "ask": "Mã f6 đi đâu?",
+    "threats": [
+     "e5f6"
+    ],
+    "idea": "Lùi về nhà không có gì xấu khi bạn đang hơn một quân.",
+    "why": "Mã về ô xuất phát, an toàn tuyệt đối. Trắng đã dùng hết các nước tốt đuổi Mã; từ giờ đến lượt bạn phản công vào hai tốt d4–e5.",
+    "need": "Mã f6 bị tốt e5 đánh, các ô d5, e4, g4 đều bị quân Trắng canh.",
+    "notes": {
+     "Qe7": {
+      "cls": "ok",
+      "t": "Ghim tốt e5 vào Vua là ý hay và chơi được, nhưng Hậu chắn Tượng f8 và sau Be2 Mã vẫn phải về g8. Ng8 ngay thì đơn giản hơn."
+     },
+     "Nd5": "Nxd5 và bạn trả lại quân."
+    }
+   },
+   {
+    "good": "d5",
+    "reply": "Bxd5",
+    "prompt": "7.Bc4. Trắng ra Tượng nhắm f7 và chuẩn bị Qf3. Cả hai Mã của bạn đã lùi; đến lúc đánh trả.",
+    "ask": "Nước nào phá trung tâm và giành lại nhịp?",
+    "threats": [
+     "c4f7"
+    ],
+    "idea": "Một nước tốt trung tâm đánh thẳng vào Tượng c4, chấp nhận trả một tốt.",
+    "why": "Đánh Tượng và mở đường cho Tượng c8. Nếu Bxd5 thì N8e7 ra quân kèm đuổi Tượng. Bạn trả một tốt, giữ nguyên quân Mã thừa.",
+    "accept": {
+     "c6": "Cũng tốt: chuẩn bị d5 mà không mất tốt.",
+     "Bb4": "Cũng tốt: ra quân, ghim Mã c3, rồi d5."
+    },
+    "need": "Trắng sắp Qf3 dồn vào f7. Cần cắt đường Tượng c4 và ra quân.",
+    "notes": {
+     "Be7": "Ra quân tự nhiên nhưng chậm: Qf3 đánh f7 và bạn phải co cụm che chắn, lợi thế gần như hết.",
+     "Qe7": "Hậu chắn Tượng f8, và Nd5! đuổi Hậu ngay."
+    }
+   },
+   {
+    "good": "N8e7",
+    "prompt": "8.Bxd5. Trắng ăn tốt. Tượng đứng giữa bàn, nhắm f7 và b7.",
+    "ask": "Ra quân nào kèm đe dọa?",
+    "threats": [
+     "d5f7",
+     "d5b7"
+    ],
+    "idea": "Mã g8 ra lại, lần này có một mục tiêu để đánh.",
+    "why": "Mã ra quân và đánh Tượng d5. Trắng phải lùi Tượng, bạn có thêm thời gian cho c6, Be6, Nf5. Hai tốt trung tâm của Trắng giờ là mục tiêu, và bạn vẫn hơn một Mã đổi hai tốt.",
+    "need": "Bạn hơn quân nhưng chậm ra quân. Mỗi nước ra quân nên kèm một đe dọa.",
+    "notes": {
+     "c6": {
+      "cls": "ok",
+      "t": "Đuổi Tượng và chơi được, nhưng sau Bb3 Mã g8 vẫn ở nhà. N8e7 vừa đuổi Tượng vừa ra quân."
+     },
+     "Be6": "Mời đổi Tượng nhưng bỏ tốt b7: Bxb7 Rb8 Bc6+ và Trắng gỡ dần.",
+     "Nh6": "Bxh6 làm hỏng cánh Vua của bạn."
+    }
+   }
+  ],
+  "end": "Đen hơn một Mã đổi hai tốt và đã ra quân trở lại. Đòn thí Mã chỉ nguy hiểm khi bạn hoảng: lùi đúng hai nước rồi phản công bằng d5 là đủ.",
+  "take": [
+   "Đối thủ thí hẳn một quân khi mới ra hai quân: nhận, rồi tìm cách lùi an toàn.",
+   "Bị tốt đuổi thì lùi về ô không cản quân nhà (Ng6, Ng8). Lùi đúng không phải là thua nhịp.",
+   "Hết bị đuổi thì phá trung tâm ngay bằng d5, kể cả phải trả một tốt."
+  ]
+ },
+ {
+  "id": "bsg",
+  "title": "Bẫy Blackburne: đừng ăn tốt e5",
+  "tag": "Italian · 3...Nd4?!",
+  "you": "w",
+  "intro": "e4 e5 Nf3 Nc6 Bc4 Nd4",
+  "steps": [
+   {
+    "good": "Nxd4",
+    "reply": "exd4",
+    "prompt": "Đen nhảy Mã lần hai sang d4, bỏ mặc tốt e5. Đây là một cái bẫy: Đen mong bạn ăn tốt.",
+    "ask": "Ăn tốt e5, hay xử lý quân Mã?",
+    "threats": [
+     "d4f3",
+     "d4c2"
+    ],
+    "idea": "Mã d4 là quân duy nhất Đen đã ra. Đổi nó đi thì Đen còn lại gì?",
+    "why": "Đổi quân Mã mà Đen đã tốn hai nước để đưa lên. Sau exd4, Đen không còn quân nào ra trận, còn bạn có Tượng c4 và sắp nhập thành.",
+    "accept": {
+     "O-O": "Cũng tốt: nhập thành trước, để Đen tự đổi Mã ở f3."
+    },
+    "need": "Tốt e5 là mồi. Hãy xử lý Mã d4 hoặc ra quân; đừng ăn tốt.",
+    "notes": {
+     "Nxe5": {
+      "cls": "blunder",
+      "t": "Đúng cái bẫy. Qg5! đánh cùng lúc Mã e5 và tốt g2. Nếu Nxf7 thì Qxg2, Rf1, Qxe4+, Be2, Nf3# chiếu hết."
+     },
+     "c3": "Đuổi Mã, chơi được, nhưng Nxf3+ Qxf3 và Đen đổi được Mã mà không mất nhịp nào. Nxd4 kéo tốt e5 rời trung tâm."
+    }
+   },
+   {
+    "good": "O-O",
+    "reply": "Bc5",
+    "prompt": "4...exd4. Đen đã mất ba nước (Nc6, Nd4, exd4) để rồi chỉ còn một tốt đứng ở d4. Bạn có Tượng c4 và trung tâm.",
+    "ask": "Dùng lợi thế thời gian thế nào?",
+    "threats": [],
+    "idea": "Đưa Vua vào chỗ an toàn và Xe ra gần trung tâm trước khi mở thế cờ.",
+    "why": "Nhập thành: Vua an toàn, Xe sẵn sàng sang e1. Bạn hơn ba nhịp ra quân; khi quân đã ra đủ, đòn chiến thuật sẽ tự đến.",
+    "need": "Bạn hơn nhiều nhịp ra quân. Hoàn tất ra quân trước.",
+    "notes": {
+     "Qh5": {
+      "cls": "ok",
+      "t": "Dọa Qxf7# và chơi được, nhưng Qe7 giữ gọn, rồi Hậu bạn sẽ bị g6, Nf6 đuổi. Nhập thành trước thì Qh5 về sau mạnh hơn."
+     }
+    }
+   },
+   {
+    "good": "Bxf7+",
+    "reply": "Kxf7",
+    "prompt": "5...Bc5. Đen ra Tượng để giữ tốt d4. Nhưng Tượng c5 không có quân nào bảo vệ, và Vua Đen còn ở e8.",
+    "ask": "Có đòn nào khai thác quân Tượng treo?",
+    "threats": [],
+    "idea": "Nếu Vua Đen bị kéo ra f7, Hậu bạn có một nước chiếu đánh luôn Tượng c5.",
+    "why": "Thí Tượng để kéo Vua ra f7. Sau Kxf7 có Qh5+ bắt đôi Vua và Tượng c5: bạn lấy lại quân, lời một tốt, và Vua Đen mất nhập thành.",
+    "need": "Tượng c5 treo và Vua Đen chưa nhập thành. Tìm nước chiếu ép buộc nối hai điều đó.",
+    "notes": {
+     "Qh5": {
+      "cls": "ok",
+      "t": "Cũng thắng tốt (dọa Qxf7# và Qxc5), nhưng sau Qe7 bạn vẫn phải tìm Bxf7+. Thí Tượng ngay thì gọn hơn."
+     },
+     "d3": "Ra quân bình thường và bỏ lỡ đòn chiến thuật. Đen kịp d6 giữ Tượng c5, cơ hội biến mất."
+    }
+   },
+   {
+    "good": "Qh5+",
+    "reply": "g6",
+    "prompt": "6...Kxf7. Vua Đen đã ra f7. Bạn đang kém một Tượng.",
+    "ask": "Nước chiếu nào bắt đôi?",
+    "threats": [],
+    "idea": "Hậu ra ô chiếu được Vua f7 và cùng lúc nhìn ngang tới c5.",
+    "why": "Hậu chiếu trên đường chéo h5–f7 và đánh Tượng c5 theo hàng ngang 5. Đen đỡ chiếu thì mất Tượng.",
+    "need": "Bạn vừa thí một Tượng. Chỉ có đúng một nước lấy lại quân: chiếu kèm đánh Tượng c5.",
+    "notes": {
+     "Qf3+": "Chiếu sai ô: từ f3 Hậu không nhìn tới c5. Vua Đen tránh đi và bạn mất trắng một Tượng."
+    }
+   },
+   {
+    "good": "Qxc5",
+    "prompt": "7...g6. Đen che chiếu bằng tốt và đánh Hậu.",
+    "ask": "Hậu bị đánh. Đi đâu?",
+    "threats": [
+     "g6h5"
+    ],
+    "idea": "Đây là lúc thu hoạch.",
+    "why": "Ăn Tượng. Bạn hơn một tốt, Vua Đen trống trải ở f7 và không còn nhập thành, tốt d4 sắp rụng nốt.",
+    "accept": {
+     "Qd5+": "Cũng thắng: chiếu trước, rồi Qxc5 ở nước sau."
+    },
+    "need": "Hậu bị tốt g6 đánh, Tượng c5 đang treo.",
+    "notes": {}
+   }
+  ],
+  "end": "Sau 8.Qxc5 Trắng hơn một tốt, sắp ăn thêm d4, và Vua Đen kẹt ở f7. Cái bẫy 3...Nd4 chỉ có tác dụng khi bạn ăn tốt e5.",
+  "take": [
+   "Tốt cho không ở nước thứ ba, thứ tư thường là mồi. Hỏi: sau khi ăn, Hậu đối phương ra đâu? (Qg5!)",
+   "Đối thủ đi một quân hai lần trong khai cuộc: đổi quân đó đi, bạn lời nhịp.",
+   "Quân treo cộng Vua chưa nhập thành là công thức của đòn Bxf7+ rồi Hậu chiếu bắt đôi."
+  ]
+ },
+ {
+  "id": "legal",
+  "title": "Chiếu hết Légal: phá ghim vội",
+  "tag": "Philidor · 3...Bg4?",
+  "you": "w",
+  "intro": "e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6",
+  "steps": [
+   {
+    "good": "Nxe5",
+    "reply": "Bxd1",
+    "prompt": "Đen ghim Mã f3 vào Hậu từ rất sớm, rồi đi g6 thay vì ra quân. Vua Đen còn ở e8 và chỉ có một Tượng ra trận. Mã f3 bị ghim, nhưng ghim vào Hậu chứ không phải vào Vua.",
+    "ask": "Mã bị ghim có thật sự không đi được?",
+    "threats": [
+     "g4f3"
+    ],
+    "idea": "Nếu Mã rời đi và Đen ăn Hậu, thì Tượng c4 và hai Mã của bạn làm được gì với Vua e8?",
+    "why": "Mã phá ghim, ăn tốt và mời Đen ăn Hậu. Nếu Bxd1 thì Bxf7+ Ke7 Nd5# chiếu hết. Nếu Đen tỉnh táo dxe5 thì Qxg4: bạn lời gọn một tốt.",
+    "need": "Mã f3 chỉ bị ghim vào Hậu. Khi Vua đối phương thiếu quân che, kiểu ghim đó có thể phá được.",
+    "notes": {
+     "h3": {
+      "cls": "ok",
+      "t": "Hỏi Tượng là nước an toàn và bạn vẫn hơn thế. Nhưng bạn bỏ lỡ đòn ăn tốt (hoặc chiếu hết) ngay lập tức."
+     },
+     "Bxf7+": "Thí Tượng sai thứ tự: Kxf7, Nxe5+ dxe5, Qxg4. Bạn lấy lại được Tượng g4 nhưng đã bỏ ra cả Tượng lẫn Mã, lỗ hẳn một quân."
+    }
+   },
+   {
+    "good": "Bxf7+",
+    "reply": "Ke7",
+    "prompt": "5...Bxd1. Đen ăn Hậu. Bạn kém hẳn một Hậu, nhưng Vua Đen gần như không có ô nào để thở.",
+    "ask": "Chiếu ở đâu?",
+    "threats": [],
+    "idea": "Điểm yếu muôn thuở: f7, chỉ có Vua giữ, và lần này có Mã e5 chống lưng.",
+    "why": "Tượng ăn f7 kèm chiếu. Mã e5 bảo vệ Tượng nên Vua không ăn lại được. Vua chỉ còn đúng một nước: Ke7.",
+    "need": "Bạn đang kém Hậu: chỉ có tiếp tục chiếu mới thắng. Có chiếu hết trong hai nước.",
+    "notes": {
+     "Kxd1": "Ăn lại theo phản xạ: dxe5 và bạn kém Hậu đổi một Tượng. Đang có chiếu hết trong hai nước.",
+     "Nxd1": "Ăn lại theo phản xạ: dxe5 và bạn kém Hậu đổi một Tượng. Đang có chiếu hết trong hai nước.",
+     "Nxf7": "Bắt đôi Hậu và Xe trông ngon, nhưng Đen đáp Qf6 và vẫn hơn Hậu. Bxf7+ là chiếu hết."
+    }
+   },
+   {
+    "good": "Nd5#",
+    "prompt": "6...Ke7. Vua bị kéo lên e7, quân nhà vây kín phía sau.",
+    "ask": "Chiếu hết trong một nước.",
+    "threats": [],
+    "idea": "Mã c3 chưa làm gì cả.",
+    "why": "Chiếu hết Légal. Mã d5 chiếu và canh f6; Mã e5 canh d7 và giữ Tượng; Tượng f7 canh e6, e8. Ba quân nhẹ chiếu hết trong khi Hậu Đen đứng nhìn.",
+    "need": "Có chiếu hết trong một nước bằng quân Mã chưa tham chiến.",
+    "notes": {}
+   }
+  ],
+  "end": "Chiếu hết ở nước 7 bằng ba quân nhẹ. Nếu ở nước 5 Đen đi dxe5 thay vì ăn Hậu, bạn Qxg4 và hơn một tốt với thế tốt hơn.",
+  "take": [
+   "Ghim vào Hậu không phải ghim tuyệt đối: quân bị ghim vẫn đi được nếu đòn đánh của nó lớn hơn Hậu.",
+   "Điều kiện của đòn này: Tượng nhắm f7, hai Mã sẵn sàng, Vua đối phương còn ở e8 và ít quân ra.",
+   "Trước khi ăn Hậu cho không, hãy hỏi vì sao đối thủ lại cho."
+  ]
+ },
+ {
+  "id": "damiano",
+  "title": "Phòng thủ Damiano: f6 giữ tốt",
+  "tag": "1.e4 e5 2.Nf3 f6?",
+  "you": "w",
+  "intro": "e4 e5 Nf3 f6",
+  "steps": [
+   {
+    "good": "Nxe5",
+    "reply": "fxe5",
+    "prompt": "Đen giữ tốt e5 bằng f6. Nước này lấy mất ô f6 của Mã và mở đường chéo e8–h5 vào Vua.",
+    "ask": "Trừng phạt ngay được không?",
+    "threats": [],
+    "idea": "Nếu tốt f6 phải rời đi để ăn quân, đường chéo h5–e8 mở toang cho Hậu.",
+    "why": "Thí Mã! Nếu fxe5 thì Qh5+ và Đen hoặc mất Xe h8 (g6 Qxe5+), hoặc Vua bị lùa ra giữa bàn (Ke7 Qxe5+). Nếu Đen không ăn mà Qe7 thì Nf3: bạn lời một tốt.",
+    "accept": {
+     "Bc4": "Cũng rất mạnh và lành hơn: Tượng chiếm đường chéo a2–g8 mà f6 vừa làm yếu, Đen khó nhập thành.",
+     "d4": "Cũng mạnh: mở trung tâm khi Đen chậm ra quân."
+    },
+    "need": "f6 làm yếu hai đường chéo e8–h5 và a2–g8. Có đòn thí quân thắng ngay; ít nhất hãy ra quân nhắm vào hai đường chéo đó.",
+    "notes": {}
+   },
+   {
+    "good": "Qh5+",
+    "reply": "g6",
+    "prompt": "3...fxe5. Đen nhận Mã. Đường chéo h5–e8 giờ trống.",
+    "ask": "Nước chiếu nào?",
+    "threats": [],
+    "idea": "Hậu chiếu, và ngay cạnh là tốt e5 không ai giữ.",
+    "why": "Hậu chiếu và nhắm luôn tốt e5. Đen có hai cách đỡ, cách nào cũng thua: g6 thì Qxe5+ bắt Vua và Xe h8; Ke7 thì Qxe5+ Kf7 Bc4+ và Vua bị săn.",
+    "need": "Bạn vừa thí một Mã. Phải chiếu ngay ở h5, không thì mất trắng quân.",
+    "notes": {}
+   },
+   {
+    "good": "Qxe5+",
+    "reply": "Qe7",
+    "prompt": "4...g6. Đen che chiếu bằng tốt và đánh Hậu.",
+    "ask": "Hậu đi đâu?",
+    "threats": [
+     "g6h5"
+    ],
+    "idea": "Ăn tốt kèm chiếu; rồi nhìn tiếp tới cuối đường chéo.",
+    "why": "Chiếu và bắt đôi: Hậu e5 đánh Vua e8 lẫn Xe h8 qua đường chéo dài. Tốt g6 vừa đi đã bỏ trống đường chéo đó.",
+    "need": "Hậu bị đánh. Có nước thoát kèm chiếu và bắt Xe.",
+    "notes": {}
+   },
+   {
+    "good": "Qxh8",
+    "reply": "Qxe4+",
+    "prompt": "5...Qe7. Đen che chiếu bằng Hậu, mời đổi Hậu để gỡ.",
+    "ask": "Đổi Hậu hay ăn Xe?",
+    "threats": [
+     "e7e5"
+    ],
+    "idea": "Hậu của bạn đang bị đánh, nhưng nó cũng đang đánh một quân không ai giữ.",
+    "why": "Ăn Xe. Bạn hơn Xe đổi Mã và thêm tốt. Đen còn Qxe4+, nhưng đó chỉ là một nước chiếu.",
+    "need": "Xe h8 đang treo. Đổi Hậu là trả lại gần hết lợi thế.",
+    "notes": {
+     "Qxe7+": "Đổi Hậu: Nxe7 và bạn chỉ còn hai tốt đổi một Mã. Xe h8 đang cho không."
+    }
+   },
+   {
+    "good": "Kd1",
+    "prompt": "6...Qxe4+. Đen chiếu và ăn lại một tốt. Chỉ có hai cách đỡ.",
+    "ask": "Che bằng Tượng hay dịch Vua?",
+    "threats": [
+     "e4e1"
+    ],
+    "idea": "Nếu Tượng f1 rời chỗ, tốt g2 và Xe h1 ra sao?",
+    "why": "Vua bước sang d1: mất quyền nhập thành nhưng giữ được mọi thứ. Nếu Be2 thì Qxg2 đánh Xe h1 và Đen gỡ lại nhiều. Vua d1 an toàn vì Đen chưa ra quân nào ngoài Hậu.",
+    "need": "Chỉ có Kd1 hoặc Be2. Một trong hai để hở tốt g2 và Xe h1.",
+    "notes": {
+     "Be2": {
+      "cls": "ok",
+      "t": "Vẫn hơn, nhưng Qxg2 đánh Xe h1 và Đen lấy thêm tốt, Vua bạn kẹt giữa. Kd1 không mất gì."
+     }
+    }
+   }
+  ],
+  "end": "Trắng hơn một Xe đổi một Mã, lại thêm một tốt, và Mã g8 đang bị Hậu h8 đánh. Đen thua vì một nước tốt ở nước thứ hai.",
+  "take": [
+   "Đi f6 để giữ e5 gần như luôn sai: nó lấy ô của Mã và mở hai đường chéo vào Vua.",
+   "Thí quân chỉ đúng khi mọi nước tiếp theo đều là chiếu hoặc ăn quân (Qh5+, Qxe5+, Qxh8).",
+   "Khi bị chiếu, so sánh từng cách đỡ: quân che chiếu rời vị trí thì bỏ lại cái gì?"
+  ]
+ },
+ {
+  "id": "latvian",
+  "title": "Gambit Latvia: ăn lại tốt e4",
+  "tag": "Gambit Latvia · 3...fxe4?",
+  "you": "w",
+  "intro": "e4 e5 Nf3 f5",
+  "steps": [
+   {
+    "good": "Nxe5",
+    "reply": "fxe4",
+    "prompt": "Gambit Latvia: Đen đẩy f5 ngay nước hai, phản công khi tốt e5 còn chưa được giữ và Vua còn ở giữa.",
+    "ask": "Ăn tốt nào?",
+    "threats": [
+     "f5e4"
+    ],
+    "idea": "Tốt e5 không ai giữ. Mã lên e5 còn mở đường cho Hậu ra h5.",
+    "why": "Ăn tốt trung tâm. Mã e5 cùng Hậu (sắp ra h5) nhắm vào đường chéo e8–h5 mà f5 vừa làm yếu. Nước chính của Đen là Qf6; ăn vội fxe4 thì thua ngay.",
+    "accept": {
+     "exf5": "Cũng tốt: nhận tốt gambit, Đen phải tốn nước lấy lại.",
+     "Nc3": "Cũng tốt: ra quân và giữ e4."
+    },
+    "need": "Tốt e5 đang treo và đường chéo e8–h5 đã yếu. Ăn tốt bằng nước chuẩn bị Qh5+.",
+    "notes": {}
+   },
+   {
+    "good": "Qh5+",
+    "reply": "g6",
+    "prompt": "3...fxe4. Đen ăn lại tốt và quên rằng tốt f đã rời f7. Đường chéo h5–e8 không còn gì che.",
+    "ask": "Trừng phạt thế nào?",
+    "threats": [],
+    "idea": "Hậu chiếu; nếu tốt g che, Mã e5 có gì để ăn?",
+    "why": "Chiếu. Nếu g6 thì Nxg6: tốt h7 không ăn lại được vì sau lưng nó là Xe h8 (hxg6 Qxh8). Nếu Ke7 thì Qf7+ Kd6 Nc4+ và Vua bị lùa ra giữa bàn.",
+    "need": "Đường chéo h5–e8 mở, Mã e5 đứng sẵn. Chiếu ngay.",
+    "notes": {}
+   },
+   {
+    "good": "Nxg6",
+    "reply": "Nf6",
+    "prompt": "4...g6. Tốt che chiếu và đánh Hậu.",
+    "ask": "Lùi Hậu, hay có nước mạnh hơn?",
+    "threats": [
+     "g6h5"
+    ],
+    "idea": "Tốt h7 đang đứng giữa Hậu h5 và Xe h8.",
+    "why": "Mã ăn chính con tốt đang đánh Hậu, và đánh luôn Xe h8. Đen không ăn lại được: hxg6 thì Qxh8, vì tốt h đã rời cột h.",
+    "need": "Hậu bị tốt g6 đánh. Thay vì lùi, hãy ăn con tốt đó bằng quân đánh luôn Xe.",
+    "notes": {
+     "Qe2": "Lùi Hậu là hết đòn: Đen kịp ra quân và thế cờ chỉ còn cân bằng."
+    }
+   },
+   {
+    "good": "Qe5+",
+    "reply": "Be7",
+    "prompt": "5...Nf6. Đen ra Mã đánh Hậu; Mã g6 của bạn cũng đang bị tốt h7 đánh.",
+    "ask": "Hậu đi đâu để vẫn bắt được Xe?",
+    "threats": [
+     "f6h5",
+     "h7g6"
+    ],
+    "idea": "Một nước chiếu thì không cho Đen thời gian ăn Mã g6.",
+    "why": "Hậu thoát bằng nước chiếu. Đen phải che, và bạn ăn Xe h8 ở nước sau.",
+    "accept": {
+     "Qh4": "Cũng thắng: Hậu ở lại cột h nên tốt h7 vẫn không ăn được Mã g6 (hxg6 Qxh8)."
+    },
+    "need": "Hậu và Mã g6 cùng bị đánh. Tìm nước Hậu thoát kèm chiếu, hoặc giữ Hậu trên cột h.",
+    "notes": {
+     "Qg5": "Hậu thoát nhưng không chiếu và rời cột h: hxg6, bạn mất Mã."
+    }
+   },
+   {
+    "good": "Nxh8",
+    "prompt": "6...Be7. Đen che chiếu.",
+    "ask": "Thu hoạch.",
+    "threats": [],
+    "idea": "Mã g6 đã chờ nước này từ ba nước trước.",
+    "why": "Ăn Xe. Mã h8 có thể không thoát ra được, nhưng kể cả mất nó bạn vẫn hơn Xe đổi Mã và hơn tốt, còn Vua Đen thì trống trải.",
+    "need": "Xe h8 đang treo trước Mã g6.",
+    "notes": {}
+   }
+  ],
+  "end": "Trắng hơn một Xe sau bảy nước. Đen thua vì ăn lại tốt e4 theo phản xạ trong khi tốt f đã rời vị trí che Vua.",
+  "take": [
+   "Đối thủ đẩy tốt f sớm khi chưa nhập thành: tìm ngay nước chiếu ở h5.",
+   "Quân bị ghim không bảo vệ được gì: tốt h7 không ăn nổi Mã g6 vì sau lưng là Xe h8.",
+   "Hai quân cùng bị đánh: thoát bằng nước chiếu để không mất quân nào (Qe5+)."
+  ]
+ },
+ {
+  "id": "elephant",
+  "title": "Gambit Voi: ghim con tốt tiến sớm",
+  "tag": "Gambit Voi · 2...d5?!",
+  "you": "w",
+  "intro": "e4 e5 Nf3 d5",
+  "steps": [
+   {
+    "good": "exd5",
+    "reply": "e4",
+    "prompt": "Gambit Voi: Đen phản công trung tâm ngay bằng d5 khi tốt e5 đang bị Mã f3 đánh.",
+    "ask": "Ăn tốt nào trước?",
+    "threats": [
+     "d5e4"
+    ],
+    "idea": "Ăn con tốt đang đánh tốt của bạn. Nếu Hậu Đen ăn lại, Mã b1 sẽ ra với nhịp.",
+    "why": "Ăn tốt d5. Đen không lấy lại ngay được: Qxd5 thì Nc3 ra quân đuổi Hậu, còn e4 thì có Qe2 ghim tốt.",
+    "accept": {
+     "Nxe5": "Cũng tốt: ăn tốt trung tâm và bạn hơn một tốt."
+    },
+    "need": "Hai tốt Đen cùng treo. Ăn một con, đừng để Đen yên ổn dxe4.",
+    "notes": {
+     "Nc3": "d4! đuổi Mã về và Đen có không gian."
+    }
+   },
+   {
+    "good": "Qe2",
+    "reply": "Nf6",
+    "prompt": "3...e4. Tốt đuổi Mã f3. Đen muốn bạn mất nhịp lùi Mã.",
+    "ask": "Lùi Mã, hay có nước kèm đe dọa?",
+    "threats": [
+     "e4f3"
+    ],
+    "idea": "Tốt e4 đứng cùng cột với Vua Đen.",
+    "why": "Hậu ghim tốt e4 vào Vua e8, nên tốt không ăn được Mã f3. Giờ chính tốt e4 mới là quân bị đánh.",
+    "need": "Mã f3 bị tốt đánh. Thay vì lùi, hãy ghim con tốt đó.",
+    "notes": {
+     "Ne5": "Mã tránh được, nhưng Qxd5 lấy lại tốt kèm đánh Mã: bạn mất hết lợi thế.",
+     "Nd4": "Mã tránh được, nhưng Qxd5 lấy lại tốt kèm đánh Mã: bạn mất hết lợi thế.",
+     "Ng1": "Lùi về nhà: Đen lấy lại tốt d5 và hơn hẳn về nhịp."
+    }
+   },
+   {
+    "good": "d3",
+    "reply": "Qxd5",
+    "prompt": "4...Nf6. Đen giữ tốt e4 bằng Mã.",
+    "ask": "Tăng sức ép lên e4 thế nào?",
+    "threats": [],
+    "idea": "Đánh con tốt bị ghim bằng một con tốt.",
+    "why": "Tốt d3 đánh tốt e4 đang bị ghim, và mở đường cho Tượng c1. Đen không giữ nổi tốt e4 lâu dài.",
+    "accept": {
+     "Nc3": "Cũng tốt, máy chấm nhỉnh hơn một chút: ra quân và đánh thêm vào e4."
+    },
+    "need": "Tốt e4 đang bị ghim. Dồn thêm quân đánh nó.",
+    "notes": {}
+   },
+   {
+    "good": "Nbd2",
+    "reply": "Bf5",
+    "prompt": "5...Qxd5. Đen lấy lại tốt d5. Tốt e4 đang bị đánh hai lần (tốt d3, Hậu e2) và được giữ hai lần (Mã f6, Hậu d5).",
+    "ask": "Thêm quân đánh thứ ba bằng nước nào?",
+    "threats": [],
+    "idea": "Một nước ra quân nhắm vào e4 mà không chắn đường Hậu e2.",
+    "why": "Mã ra quân và là quân thứ ba đánh e4. Mã đứng ở d2 nên không chắn cột e: Hậu vẫn giữ nguyên thế ghim.",
+    "accept": {
+     "Nc3": "Cũng tốt: ra quân kèm đuổi Hậu d5.",
+     "Nfd2": "Cũng tốt: Mã f3 lùi lại để đánh e4."
+    },
+    "need": "e4 đang hai đánh hai giữ. Thêm một quân đánh nữa bằng nước ra quân.",
+    "notes": {
+     "dxe4": {
+      "cls": "ok",
+      "t": "Ăn sớm: Qxe4 mời đổi Hậu và Đen dễ thở. Dồn thêm quân trước thì thắng tốt mà không phải đổi."
+     }
+    }
+   },
+   {
+    "good": "dxe4",
+    "prompt": "6...Bf5. Đen giữ e4 lần thứ ba. Nhưng tốt e4 vẫn bị ghim, và quân nào ăn lại ở e4 cũng sẽ đứng vào chỗ bị ghim đó.",
+    "ask": "Ăn được chưa?",
+    "threats": [],
+    "idea": "Tính sau dxe4 Bxe4: quân Tượng ở e4 bị ghim vào Vua. Có quân nào của bạn đánh thêm được vào nó không?",
+    "why": "Ăn tốt. Nếu Bxe4 thì Ng5! đánh thêm vào quân Tượng đang bị ghim, và Đen mất quân.",
+    "need": "Tốt e4 bị ghim; quân ăn lại ở e4 cũng sẽ bị ghim. Giờ là lúc ăn.",
+    "notes": {}
+   }
+  ],
+  "end": "Trắng hơn một tốt trung tâm và quân Đen trên cột e đang bị ghim. Gambit Voi thất bại vì tốt e4 tiến lên quá sớm, không đủ quân theo sau.",
+  "take": [
+   "Tốt đối phương tiến lên đuổi quân: kiểm tra xem có ghim được nó không trước khi lùi (Qe2).",
+   "Quân bị ghim là mục tiêu: dồn thêm quân đánh (d3, Nbd2) chứ đừng ăn vội.",
+   "Mỗi nước tăng sức ép nên là một nước ra quân."
+  ]
+ },
+ {
+  "id": "petrov",
+  "title": "Petrov: ăn lại tốt e4 quá sớm",
+  "tag": "Petrov · 3...Nxe4?",
+  "you": "w",
+  "intro": "e4 e5 Nf3 Nf6 Nxe5 Nxe4",
+  "steps": [
+   {
+    "good": "Qe2",
+    "reply": "Nf6",
+    "prompt": "Phòng thủ Petrov. Bạn ăn tốt e5, Đen ăn lại ngay tốt e4 thay vì đuổi Mã bằng d6 trước. Hai Mã đối xứng, nhưng đến lượt bạn.",
+    "ask": "Khai thác cột e thế nào?",
+    "threats": [],
+    "idea": "Mã e4 và Vua e8 đứng cùng một cột.",
+    "why": "Hậu đánh Mã e4 trên cột e. Mã không dám chạy vì phía sau nó là Vua. Đen chỉ còn Qe7, và sau Qxe4 d6 d4 bạn lời một tốt.",
+    "need": "Mã e4 đứng cùng cột với Vua Đen. Đưa một quân nặng vào cột đó.",
+    "notes": {}
+   },
+   {
+    "good": "Nc6+",
+    "reply": "Be7",
+    "prompt": "4...Nf6. Mã chạy, và cột e giờ thông từ Hậu e2 tới Vua e8, chỉ còn Mã e5 của bạn đứng giữa.",
+    "ask": "Mã e5 nhảy đi đâu?",
+    "threats": [],
+    "idea": "Khi Mã rời cột e, Hậu chiếu. Vậy Mã được tự do đánh bất cứ quân nào.",
+    "why": "Chiếu mở: Mã rời cột e, Hậu e2 chiếu Vua. Mã c6 đồng thời đánh Hậu d8. Đen phải đỡ chiếu và mất Hậu.",
+    "need": "Chiếu mở: quân rời đường chiếu được đi đâu tùy thích. Hãy chọn ô đánh quân to nhất.",
+    "notes": {
+     "Ng6+": {
+      "cls": "ok",
+      "t": "Cũng là chiếu mở và thắng Xe h8. Nhưng Nc6+ thắng hẳn Hậu."
+     }
+    }
+   },
+   {
+    "good": "Nxd8",
+    "prompt": "5...Be7. Đen che chiếu.",
+    "ask": "Ăn gì?",
+    "threats": [],
+    "idea": "Mã c6 đang đánh hai quân. Quân nào to hơn?",
+    "why": "Ăn Hậu. Bạn hơn Hậu đổi Mã.",
+    "need": "Mã c6 đang đánh Hậu d8.",
+    "notes": {
+     "Nxe7": "Ăn Tượng trong khi Hậu đang treo ngay bên cạnh."
+    }
+   }
+  ],
+  "end": "Trắng hơn một Hậu đổi một Mã sau sáu nước. Trong Petrov, Đen phải đi 3...d6 đuổi Mã trước rồi mới Nxe4.",
+  "take": [
+   "Quân đối phương đứng cùng cột với Vua họ: đưa Hậu hoặc Xe vào cột đó.",
+   "Chiếu mở là đòn mạnh nhất trong khai cuộc: quân rời đường chiếu đi đâu cũng được miễn phí.",
+   "Ăn lại theo kiểu đối xứng (bạn ăn, tôi cũng ăn) rất dễ thua nhịp."
+  ]
+ },
+ {
+  "id": "vienna",
+  "title": "Gambit Vienna: nhận tốt f4",
+  "tag": "Vienna · 3...exf4?",
+  "you": "w",
+  "intro": "e4 e5 Nc3 Nf6 f4 exf4",
+  "steps": [
+   {
+    "good": "e5",
+    "reply": "Ng8",
+    "prompt": "Gambit Vienna. Đen nhận tốt f4 như thể đây là Gambit Vua. Nhưng ở đây Mã f6 đã ra, và tốt e4 của bạn có thể tiến.",
+    "ask": "Nước nào cho thấy exf4 là ăn vội?",
+    "threats": [],
+    "idea": "Mã f6 có ô nào an toàn nếu bị tốt đánh?",
+    "why": "Tốt đuổi Mã, và Mã không có ô tốt: d5 và e4 bị Mã c3 ăn, g4 và h5 bị Hậu d1 ăn. Mã phải về g8. Bạn sẽ lấy lại tốt f4 sau, với thế vượt trội.",
+    "need": "Mã f6 không có ô lùi tốt. Hãy đuổi nó ngay; các nước khác cho Đen kịp d5.",
+    "notes": {
+     "Nf3": "Ra quân tự nhiên nhưng Đen kịp d5! giải phóng thế cờ và giữ tốt thừa.",
+     "d4": "Bb4 ghim Mã c3, và Đen giữ tốt thừa với thế chủ động."
+    }
+   },
+   {
+    "good": "Nf3",
+    "reply": "d6",
+    "prompt": "4...Ng8. Mã về nhà. Đen hơn một tốt (f4) nhưng chưa có quân nào ra, còn bạn có tốt e5 chiếm không gian.",
+    "ask": "Ra quân nào để ngăn Qh4+?",
+    "threats": [],
+    "idea": "Tốt f của bạn đã đi, nên ô h4 cần được canh.",
+    "why": "Mã ra quân, canh h4 (hết Qh4+) và giữ tốt e5. Tiếp theo là d4 và Bxf4 lấy lại tốt.",
+    "need": "Tốt f đã rời f2: đường chéo e1–h4 đang mở. Ra quân canh ô h4.",
+    "notes": {
+     "d4": "Vội: Qh4+ và Vua phải đi (Ke2), mất nhập thành."
+    }
+   },
+   {
+    "good": "d4",
+    "reply": "dxe5",
+    "prompt": "5...d6. Đen đánh tốt e5 để phá trung tâm.",
+    "ask": "Giữ trung tâm bằng nước nào?",
+    "threats": [
+     "d6e5"
+    ],
+    "idea": "Một nước tốt vừa giữ e5 vừa mở đường Tượng c1 nhắm f4.",
+    "why": "Tốt d4 giữ e5 và mở đường Tượng c1 đánh tốt f4. Nếu dxe5 thì Qe2! ghim tốt e5 và lấy lại ngay.",
+    "accept": {
+     "Qe2": "Cũng tốt: Hậu giữ e5 và nhìn theo cột e."
+    },
+    "need": "Tốt e5 bị đánh. Giữ nó bằng nước mở đường cho quân.",
+    "notes": {
+     "exd6": "Đổi tốt e5 là tự bỏ lợi thế không gian: Bxd6, Đen ra quân và còn giữ tốt f4."
+    }
+   },
+   {
+    "good": "Qe2",
+    "prompt": "6...dxe5. Đen ăn tốt, giờ hơn hai tốt. Ăn lại dxe5 thì đổi Hậu.",
+    "ask": "Lấy lại tốt thế nào cho khéo?",
+    "threats": [],
+    "idea": "Tốt e5 đứng cùng cột với Vua Đen.",
+    "why": "Hậu lên e2 ghim tốt e5 vào Vua, nên nó không ăn được d4. Bạn lấy lại tốt e5, rồi Bxf4, và mọi quân ra trận trong khi Đen chưa ra quân nào.",
+    "accept": {
+     "Bb5+": "Cũng tốt, máy chấm nhỉnh hơn một chút: chiếu trước để Đen phải c6, rồi mới lấy lại tốt."
+    },
+    "need": "Đừng đổi Hậu khi bạn đang hơn ra quân. Ghim tốt e5 rồi lấy lại.",
+    "notes": {
+     "dxe5": "Qxd1+ và bạn phải ăn lại bằng Vua hoặc Mã: đổi Hậu, lợi thế ra quân tan biến.",
+     "Nxe5": "Qh4+! và Vua phải chạy ra d2."
+    }
+   }
+  ],
+  "end": "Trắng sắp lấy lại cả hai tốt (Qxe5+, Bxf4) với lợi thế ra quân rõ rệt. Ở Vienna, câu trả lời đúng cho 3.f4 là 3...d5.",
+  "take": [
+   "Trước khi nhận tốt gambit, kiểm tra xem quân mình có bị tốt đuổi mất nhịp không (e5!).",
+   "Tốt f đã đi thì luôn canh ô h4 trước khi mở trung tâm (Nf3 rồi mới d4).",
+   "Ghim tốt trên cột e bằng Hậu (Qe2) là cách lấy lại tốt mà không phải đổi Hậu."
+  ]
+ },
+ {
+  "id": "center",
+  "title": "Hậu ra giữa bàn ở nước ba",
+  "tag": "Khai cuộc Trung tâm · 3.Qxd4",
+  "you": "b",
+  "intro": "e4 e5 d4 exd4 Qxd4",
+  "steps": [
+   {
+    "good": "Nc6",
+    "reply": "Qe3",
+    "prompt": "Khai cuộc Trung tâm: Trắng đổi tốt rồi đem Hậu ra giữa bàn ngay nước ba.",
+    "ask": "Ra quân nào kèm nhịp?",
+    "threats": [],
+    "idea": "Ra quân vào ô tự nhiên mà từ đó đánh luôn Hậu.",
+    "why": "Mã ra ô tự nhiên và đuổi Hậu. Bạn được một nước ra quân miễn phí.",
+    "accept": {
+     "Nf6": "Cũng tốt: ra quân trước, Nc6 đuổi Hậu ở nước sau."
+    },
+    "need": "Hậu Trắng đứng giữa bàn. Ra quân kèm đuổi Hậu là được nhịp.",
+    "notes": {}
+   },
+   {
+    "good": "Nf6",
+    "reply": "e5",
+    "prompt": "4.Qe3. Hậu lùi về e3, chắn luôn đường Tượng c1.",
+    "ask": "Ra tiếp quân nào?",
+    "threats": [],
+    "idea": "Mã cánh Vua ra ô nhắm vào tốt e4.",
+    "why": "Mã ra, nhắm tốt e4 và chuẩn bị nhập thành. Bạn đã có hai quân ra trận; Trắng chỉ có Hậu.",
+    "accept": {
+     "Bb4+": "Cũng tốt: ra Tượng kèm chiếu.",
+     "Be7": "Cũng tốt và chắc chắn.",
+     "g6": "Cũng tốt: Tượng sẽ ra g7."
+    },
+    "need": "Tiếp tục ra quân cánh Vua để nhập thành sớm.",
+    "notes": {}
+   },
+   {
+    "good": "Ng4",
+    "reply": "Qe4",
+    "prompt": "5.e5. Trắng đẩy tốt đuổi Mã, mong bạn lùi về.",
+    "ask": "Mã f6 đi đâu?",
+    "threats": [
+     "e5f6"
+    ],
+    "idea": "Tìm ô mà từ đó Mã đánh lại Hậu.",
+    "why": "Mã thoát bằng cách đánh Hậu e3. Trắng lại phải đi Hậu, và tốt e5 trở thành mục tiêu của hai Mã.",
+    "need": "Mã f6 bị tốt đánh. Thoát bằng nước có đe dọa, đừng lùi về nhà.",
+    "notes": {
+     "Nd5": "Mã vào trung tâm đánh Hậu, nhưng Qe4 đuổi lại và Mã phải lùi ra b6. Ng4 giữ được nhịp.",
+     "Ng8": "Lùi về nhà là đúng ý Trắng: bạn trả lại hết nhịp đã lời."
+    }
+   },
+   {
+    "good": "Ngxe5",
+    "reply": "f4",
+    "prompt": "6.Qe4. Hậu đi lần thứ tư, giữ tốt e5 và đánh Mã g4.",
+    "ask": "Mã g4 bị đánh. Làm gì?",
+    "threats": [
+     "e4g4"
+    ],
+    "idea": "Tốt e5 chỉ có Hậu giữ, và đang bị hai Mã đánh.",
+    "why": "Ăn tốt. Mã e5 được Mã c6 giữ. Nếu f4 đuổi thì d5! đánh Hậu trước, giành thêm nhịp.",
+    "accept": {
+     "Ncxe5": "Cũng tốt: ăn tốt bằng Mã kia, và Mã e5 giữ luôn Mã g4."
+    },
+    "need": "Mã g4 bị Hậu đánh, tốt e5 bị đánh hai giữ một. Ăn tốt là cứu Mã.",
+    "notes": {
+     "d5": {
+      "cls": "ok",
+      "t": "Một ý lý thuyết thú vị (exd6+ Be6), nhưng phức tạp và máy chấm kém hơn. Cứ ăn tốt."
+     }
+    }
+   },
+   {
+    "good": "d5",
+    "reply": "Qe2",
+    "prompt": "7.f4. Tốt đánh Mã e5, mà Mã đang bị ghim vào Vua (Hậu e4 nhìn theo cột e).",
+    "ask": "Mã bị ghim và bị tốt đánh. Cứu thế nào?",
+    "threats": [
+     "f4e5"
+    ],
+    "idea": "Đừng cứu Mã; hãy đuổi quân đang ghim nó.",
+    "why": "Tốt d5 đánh Hậu. Hậu phải rời e4, và bạn có thêm một nhịp để ra Tượng kèm chiếu. Trắng đã đi Hậu năm lần.",
+    "accept": {
+     "Bb4+": "Cũng tốt: chiếu trước, rồi d5."
+    },
+    "need": "Mã e5 bị ghim và bị tốt đánh. Nước đúng phải tạo đe dọa lớn hơn: đánh Hậu.",
+    "notes": {}
+   },
+   {
+    "good": "Bb4+",
+    "reply": "c3",
+    "prompt": "8.Qe2. Hậu lùi nhưng vẫn ghim Mã e5; tốt f4 vẫn đánh nó.",
+    "ask": "Ra quân nào kèm nhịp?",
+    "threats": [
+     "f4e5"
+    ],
+    "idea": "Chiếu để Trắng không kịp ăn Mã.",
+    "why": "Tượng ra kèm chiếu. Trắng phải đỡ, và cách đỡ nào cũng có giá: c3 thì Bg4 đánh Hậu; Kd1 thì Vua mất nhập thành ngay giữa trận.",
+    "accept": {
+     "Bg4": "Cũng tốt: đánh Hậu ngay."
+    },
+    "need": "Mã e5 vẫn bị đánh. Ra quân bằng nước ép buộc để Trắng không kịp ăn.",
+    "notes": {}
+   },
+   {
+    "good": "Bg4",
+    "prompt": "9.c3. Tốt che chiếu và đánh Tượng b4. Giờ bạn có hai quân bị đánh: Tượng b4 và Mã e5.",
+    "ask": "Nước nào làm Trắng không kịp ăn quân nào?",
+    "threats": [
+     "c3b4",
+     "f4e5"
+    ],
+    "idea": "Hậu e2 là quân giữ thế ghim. Đánh nó.",
+    "why": "Tượng đánh Hậu. Trắng không ăn nổi quân nào: cxb4 thì Bxe2; Qxg4 thì Nxg4. Sau Nf3 bạn nhập thành, và cột e mở trước Vua Trắng còn ở e1.",
+    "accept": {
+     "O-O": "Cũng thắng thế: Vua rời cột e nên Mã e5 hết bị ghim, và Xe sắp sang e8."
+    },
+    "need": "Hai quân của bạn bị tốt đánh. Tạo đe dọa lớn hơn: đánh Hậu, hoặc đưa Vua rời cột e.",
+    "notes": {}
+   }
+  ],
+  "end": "Trắng đã đi Hậu sáu lần, chưa ra quân nhẹ nào, Vua còn ở e1. Đen ra hết quân và máy chấm Đen hơn rõ.",
+  "take": [
+   "Hậu đối phương ra sớm: mỗi nước ra quân của bạn nên đuổi Hậu một lần.",
+   "Mã bị tốt đuổi thì tìm ô có đe dọa (Ng4 đánh Hậu) trước khi nghĩ tới lùi.",
+   "Quân bị ghim và bị đánh: đuổi quân đang ghim (d5) thay vì cố giữ."
+  ]
+ },
+ {
+  "id": "fishing",
+  "title": "Bẫy Cần Câu: đừng ăn Mã g4",
+  "tag": "Ruy Lopez · 4...Ng4 5.h3 h5",
+  "you": "w",
+  "intro": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Ng4 h3 h5",
+  "steps": [
+   {
+    "good": "c3",
+    "reply": "Bc5",
+    "prompt": "Bẫy Cần Câu. Bạn vừa đi h3 đuổi Mã g4, Đen không lùi mà đẩy h5 chống lưng. Mã g4 đang cho không.",
+    "ask": "Ăn Mã không?",
+    "threats": [],
+    "idea": "Nếu hxg4 hxg4, cột h mở ra trước Xe h8 và Hậu Đen tới h4 chỉ trong một nước.",
+    "why": "Kệ quân Mã. c3 chuẩn bị d4 chiếm trung tâm. Chừng nào bạn không mở cột h, Mã g4 chỉ đứng làm cảnh và sớm muộn phải lùi.",
+    "accept": {
+     "d4": "Cũng tốt: đánh trung tâm ngay.",
+     "Ba4": "Cũng tốt: giữ Tượng và chờ."
+    },
+    "need": "Mã g4 là mồi: ăn nó là mở cột h cho Xe h8. Hãy chơi ở trung tâm.",
+    "notes": {
+     "hxg4": {
+      "cls": "blunder",
+      "t": "Cắn câu. hxg4 mở cột h, Mã f3 bị tốt đánh, và Qh4 tới ngay sau đó dọa chiếu hết ở h2 hoặc h1. Ví dụ Ne1 Qh4 f3 g3 và hết đỡ."
+     }
+    }
+   },
+   {
+    "good": "d4",
+    "reply": "exd4",
+    "prompt": "6...Bc5. Tượng và Mã g4 cùng nhắm f2. Mồi vẫn nằm đó.",
+    "ask": "Tiếp tục kế hoạch thế nào?",
+    "threats": [
+     "c5f2",
+     "g4f2"
+    ],
+    "idea": "Nước bạn vừa chuẩn bị: chặn đường chéo c5–f2 bằng tốt.",
+    "why": "Tốt d4 chặn đường chéo c5–f2 và đánh Tượng. Đen phải lo Tượng; cuộc tấn công vào f2 dừng lại.",
+    "need": "f2 bị Tượng c5 và Mã g4 đánh. Chặn đường Tượng bằng tốt kèm nhịp.",
+    "notes": {
+     "hxg4": {
+      "cls": "blunder",
+      "t": "Vẫn là cái bẫy: hxg4 mở cột h, rồi gxf3 và Hậu Đen sang h4. Vua bạn không có quân che."
+     }
+    }
+   },
+   {
+    "good": "cxd4",
+    "reply": "Bb6",
+    "prompt": "7...exd4. Đen đổi tốt.",
+    "ask": "Ăn lại bằng gì?",
+    "threats": [],
+    "idea": "Ăn lại bằng quân đánh tiếp Tượng c5.",
+    "why": "Tốt ăn lại và đánh Tượng c5 lần nữa. Bạn có trung tâm d4–e4 lý tưởng; Đen đã đi Tượng và Mã nhiều lần mà chưa đạt gì.",
+    "need": "Ăn lại bằng tốt để giữ trung tâm và đuổi tiếp Tượng.",
+    "notes": {
+     "Nxd4": {
+      "cls": "ok",
+      "t": "Mã rời f3 nên Hậu Đen ra được h4. Bạn vẫn hơn, nhưng cxd4 lấy nhịp và không cho Đen chút hy vọng nào."
+     },
+     "hxg4": "Giờ ăn Mã không thua ngay, nhưng hxg4 mở cột h và bạn trả lại gần hết lợi thế."
+    }
+   },
+   {
+    "good": "Nc3",
+    "prompt": "8...Bb6. Tượng lùi. Mã g4 vẫn treo, cột h vẫn đóng.",
+    "ask": "Hoàn tất ra quân.",
+    "threats": [],
+    "idea": "Ra quân giữ trung tâm; đừng đụng vào cột h.",
+    "why": "Ra quân và giữ trung tâm. Bạn có trung tâm, Vua an toàn, quân ra đủ. Mã g4 sẽ phải tự lùi về, mất thêm nhịp.",
+    "need": "Bạn hơn hẳn về trung tâm. Ra nốt quân, đừng mở cột h.",
+    "notes": {
+     "hxg4": {
+      "cls": "ok",
+      "t": "Lúc này ăn Mã không còn thua, nhưng hxg4 mở cột h và Đen có phản công. Lợi thế lớn của bạn tụt còn dưới một tốt."
+     }
+    }
+   }
+  ],
+  "end": "Trắng có trung tâm d4–e4, quân ra đủ, Vua an toàn; máy chấm khoảng +5. Cái cần câu chỉ bắt được cá khi cá cắn mồi.",
+  "take": [
+   "Quân cho không có tốt biên chống lưng (h5) thường là mồi mở cột vào Vua bạn.",
+   "Trả lời đòn tấn công ở cánh bằng đòn ở trung tâm (c3, d4).",
+   "Một quân treo mà không gây hại gì thì cứ để đó: nó vẫn treo ở nước sau."
+  ]
+ },
+ {
+  "id": "tennison",
+  "title": "Gambit Tennison: chiếm trung tâm",
+  "tag": "Gambit Tennison · 3.Ng5",
+  "you": "b",
+  "intro": "Nf3 d5 e4 dxe4 Ng5",
+  "steps": [
+   {
+    "good": "e5",
+    "reply": "Nxe4",
+    "prompt": "Gambit Tennison. Trắng thí tốt e4 rồi nhảy Mã lên g5, tính lấy lại tốt và giăng vài cái bẫy quanh f7.",
+    "ask": "Giữ tốt e4, hay dùng thời gian làm việc khác?",
+    "threats": [
+     "g5e4",
+     "g5f7"
+    ],
+    "idea": "Tốt e4 không giữ được lâu. Dùng nhịp này chiếm trung tâm; nước đó còn mở đường cho Hậu d8 nhìn sang g5.",
+    "why": "Chiếm trung tâm, mở Tượng f8, và Hậu d8 giờ đánh Mã g5. Trắng phải tốn nước lấy lại tốt (Nxe4), rồi Mã ấy lại bị f5 đuổi.",
+    "accept": {
+     "Bf5": "Cũng tốt: giữ tốt e4 bằng một nước ra quân."
+    },
+    "need": "Mã g5 đã đi hai lần. Dùng thời gian đó chiếm trung tâm thay vì bám lấy tốt e4.",
+    "notes": {
+     "Nf6": {
+      "cls": "ok",
+      "t": "Tự nhiên và chơi được, nhưng cẩn thận bẫy: sau d3 exd3 Bxd3, nước h6?? thua ngay vì Nxf7! Kxf7 Bg6+ và mất Hậu. e5 tránh hẳn chuyện đó."
+     },
+     "h6": "Đuổi Mã, nhưng Nxe4: Trắng lấy lại tốt và Mã đứng đẹp giữa bàn. Bạn tốn một nước tốt biên."
+    }
+   },
+   {
+    "good": "f5",
+    "reply": "Ng3",
+    "prompt": "4.Nxe4. Trắng lấy lại tốt. Mã đã đi ba lần và đang đứng giữa bàn.",
+    "ask": "Đuổi Mã bằng nước chiếm thêm trung tâm?",
+    "threats": [],
+    "idea": "Một con tốt nữa tiến lên cạnh tốt e5 và đánh Mã.",
+    "why": "Tốt f5 đuổi Mã lần nữa và lập cặp tốt e5–f5. Trắng mất bốn nước Mã mà không đổi được gì.",
+    "accept": {
+     "Nc6": "Cũng tốt, máy chấm ngang f5: ra quân trước, để dành f5."
+    },
+    "need": "Mã e4 đứng giữa bàn không có tốt nào chống lưng. Đuổi nó hoặc ra quân.",
+    "notes": {}
+   },
+   {
+    "good": "Nf6",
+    "reply": "Bc4",
+    "prompt": "5.Ng3. Mã lùi lần thứ tư.",
+    "ask": "Ra quân nào?",
+    "threats": [],
+    "idea": "Tốt f của bạn đã đi, nên ô h5 cần được canh.",
+    "why": "Ra quân và canh h5 (hết Qh5+). Bạn có hai tốt trung tâm và hơn nhịp.",
+    "accept": {
+     "Nc6": "Cũng tốt, máy thích nước này hơn một chút."
+    },
+    "need": "Tốt f đã rời f7: canh ô h5 và ra quân cánh Vua.",
+    "notes": {}
+   },
+   {
+    "good": "Nc6",
+    "prompt": "6.Bc4. Tượng chiếm đường chéo a2–g8, ngăn bạn nhập thành ngắn.",
+    "ask": "Ra quân nào?",
+    "threats": [],
+    "idea": "Ra quân giữ tốt e5.",
+    "why": "Ra quân và giữ e5. Kế hoạch tiếp: Qe7, Be6 đổi Tượng c4, rồi nhập thành dài. Bạn có trung tâm và hơn nhịp.",
+    "accept": {
+     "f4": "Cũng tốt: đuổi Mã lần thứ năm.",
+     "Qe7": "Cũng tốt: chuẩn bị Be6."
+    },
+    "need": "Giữ tốt e5 và ra nốt quân.",
+    "notes": {}
+   }
+  ],
+  "end": "Đen có cặp tốt e5–f5, quân ra đủ; Trắng đã đi Mã bốn lần. Máy chấm Đen hơn khoảng một tốt rưỡi dù quân số bằng nhau.",
+  "take": [
+   "Đối thủ đi một quân nhiều lần: dùng từng nhịp đó chiếm trung tâm bằng tốt.",
+   "Không cần giữ tốt gambit bằng mọi giá; trả lại tốt để lấy thế (e5) thường tốt hơn.",
+   "Sau khi đẩy tốt f, luôn canh ô h5 (Nf6)."
+  ]
+ },
+ {
+  "id": "elephtrap",
+  "title": "Bẫy Voi: ăn tốt d5 vội",
+  "tag": "Gambit Hậu · 6.Nxd5??",
+  "you": "b",
+  "intro": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5",
+  "steps": [
+   {
+    "good": "Nxd5",
+    "reply": "Bxd8",
+    "prompt": "Gambit Hậu từ chối. Mã f6 của bạn bị Tượng g5 ghim vào Hậu, và Trắng tin vào cái ghim đó nên ăn luôn tốt d5.",
+    "ask": "Mã f6 bị ghim. Có ăn lại được không?",
+    "threats": [
+     "g5d8"
+    ],
+    "idea": "Nếu Trắng ăn Hậu của bạn: Vua Trắng còn ở e1 và đường chéo a5–e1 đang trống.",
+    "why": "Ăn Mã, bỏ mặc Hậu. Nếu Bxd8 thì Bb4+: Trắng chỉ che được bằng Hậu, và bạn lấy lại Hậu, hơn hẳn một quân.",
+    "need": "Ghim vào Hậu không tuyệt đối. Tính xem sau Bxd8 bạn có nước chiếu nào.",
+    "notes": {
+     "Be7": "Gỡ ghim nhưng chấp nhận mất tốt: Nxe7 Qxe7 và Trắng hơn một tốt, lại có đôi Tượng.",
+     "c6": "Đuổi Mã, nhưng Nc3 lùi về và Trắng hơn gọn một tốt.",
+     "h6": "Hỏi Tượng, nhưng Bxf6 Nxf6 Nc3 và Trắng hơn gọn một tốt."
+    }
+   },
+   {
+    "good": "Bb4+",
+    "reply": "Qd2",
+    "prompt": "7.Bxd8. Trắng ăn Hậu. Bạn kém Hậu đổi Mã.",
+    "ask": "Nước chiếu nào?",
+    "threats": [],
+    "idea": "Đường chéo a5–e1: Trắng không có Mã hay Tượng nào che được.",
+    "why": "Tượng chiếu trên đường chéo a5–e1. Trắng không có quân nhẹ nào che được: chỉ còn Qd2.",
+    "need": "Bạn đang kém Hậu. Có một nước chiếu buộc Trắng trả lại Hậu.",
+    "notes": {
+     "Kxd8": "Ăn lại Tượng theo phản xạ: bạn kém Hậu đổi hai quân nhẹ. Nước chiếu Bb4+ lấy lại cả Hậu."
+    }
+   },
+   {
+    "good": "Bxd2+",
+    "reply": "Kxd2",
+    "prompt": "8.Qd2. Cách che duy nhất.",
+    "ask": "Thu hoạch.",
+    "threats": [],
+    "idea": "Ăn Hậu kèm chiếu.",
+    "why": "Ăn Hậu kèm chiếu, rồi Kxd8 ăn nốt Tượng.",
+    "accept": {
+     "Kxd8": "Cũng được: Hậu d2 bị ghim nên không chạy đi đâu; ăn Tượng trước rồi ăn Hậu sau."
+    },
+    "need": "Hậu d2 đang bị ghim và bị đánh.",
+    "notes": {}
+   },
+   {
+    "good": "Kxd8",
+    "prompt": "9.Kxd2. Vua ăn lại.",
+    "ask": "Còn quân nào đang treo?",
+    "threats": [],
+    "idea": "Tượng d8 vẫn đứng đó.",
+    "why": "Ăn Tượng d8. Đếm quân: bạn hơn một Mã đổi một tốt. Hậu đã đổi hết, nên Vua d8 không gặp nguy hiểm gì.",
+    "need": "Tượng d8 đang treo.",
+    "notes": {
+     "f6": "Nhốt Tượng là thừa: Trắng kịp e4 đuổi Mã d5 và gỡ lại. Cứ ăn."
+    }
+   }
+  ],
+  "end": "Đen hơn một Mã đổi một tốt trong tàn cuộc không Hậu. Trắng thua vì tin rằng quân bị ghim vào Hậu thì không đi được.",
+  "take": [
+   "Ghim vào Hậu chỉ là ghim tương đối: luôn tính xem quân bị ghim đi rồi thì sao.",
+   "Vua chưa nhập thành và đường chéo a5–e1 (hoặc a4–e8) trống là điều kiện cho nước chiếu lấy lại Hậu.",
+   "Tốt cho không ở trung tâm trong khai cuộc lý thuyết thường có lý do."
+  ]
+ }
+]

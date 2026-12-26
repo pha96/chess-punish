@@ -1,0 +1,1308 @@
+[
+ {
+  "id": "f-barczay1",
+  "title": "Để đối thủ ăn trước",
+  "tag": "Fischer – Barczay, Sousse 1967",
+  "you": "w",
+  "near": 15,
+  "intro": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nh4 exd4",
+  "steps": [
+   {
+    "good": "cxd4",
+    "reply": "Nb6",
+    "prompt": "Ván Ruy Lopez của Fischer. Đen vừa đổi tốt ở d4. Bạn ăn lại được bằng tốt c3 hoặc bằng Hậu.",
+    "ask": "Ăn lại bằng quân nào để trung tâm mạnh lên?",
+    "idea": "Sau khi tốt c rời c3, ô c3 trống cho Mã b1 và hai tốt d4, e4 đứng cạnh nhau.",
+    "why": "cxd4 cho bạn hai tốt giữa bàn đứng cạnh nhau và trả ô c3 cho Mã b1. Nước đổi tốt của Đen đã làm hộ bạn việc đó.",
+    "need": "Hãy ăn lại sao cho tốt tiến về trung tâm.",
+    "notes": {
+     "Qxd4": "Hậu ra giữa bàn sớm sẽ bị Mã và tốt đen đuổi, còn tốt c3 vẫn chiếm chỗ của Mã b1.",
+     "Nf5": "Thí tốt lấy thế công (dxc3 Nxc3). Chơi được, nhưng cxd4 đơn giản và mạnh hơn."
+    }
+   },
+   {
+    "good": "Nf3",
+    "reply": "d5",
+    "threats": [
+     "e7h4",
+     "f6e4"
+    ],
+    "prompt": "Mã đen lùi về b6. Mã h4 của bạn giờ chỉ được Mã f6 che: nếu Mã f6 ăn e4 thì Tượng e7 đánh thẳng vào Mã h4.",
+    "ask": "Quân nào của bạn đang đứng lỏng? Sửa nó trước.",
+    "idea": "Fischer kiểm tra phần sân của mình trước khi nghĩ tới tấn công. Mã h4 không ai giữ.",
+    "why": "Nf3 đưa Mã về chỗ an toàn và giữ thêm tốt d4. Không còn đòn Nxe4 nữa.",
+    "need": "Hãy tìm quân không được bảo vệ và đưa nó về chỗ chắc.",
+    "notes": {
+     "Nd2": "Nxe4! Nxe4 d5 và Đen lấy lại quân, đồng thời phá trung tâm của bạn."
+    }
+   },
+   {
+    "good": "e5",
+    "reply": "Ne4",
+    "prompt": "Đen đẩy d5, mời bạn đổi tốt ở giữa bàn.",
+    "ask": "Ăn d5, hay có nước nào giữ nguyên tốt mà vẫn có nhịp?",
+    "idea": "“Ăn là sai”: nước ăn exd5 mở đường cho Tượng c8 và Mã b6 của Đen. Tốt e4 còn một lựa chọn khác.",
+    "why": "e5 không đổi tốt mà tiến lên, đuổi Mã f6 và chiếm không gian. Tượng e7 của Đen bị tốt e5 chắn đường.",
+    "need": "Hãy tìm nước tốt tiến có nhịp thay vì đổi tốt.",
+    "notes": {
+     "exd5": "Ăn là sai: exd5 mở cột e và đường chéo cho quân Đen (Bb7 rồi Nbxd5). Bạn vẫn ổn nhưng mất phần lớn lợi thế."
+    }
+   },
+   {
+    "good": "Nbd2",
+    "reply": "Nxd2",
+    "accept": {
+     "Bc2": "Cũng hỏi thăm Mã e4, bằng Tượng. Máy chấm hai nước ngang nhau; Fischer chọn Nbd2 để ra thêm quân."
+    },
+    "threats": [],
+    "prompt": "Mã đen nhảy vào e4, ô nằm ở nửa bàn của bạn. Từ đó nó nhìn f2, d2, g5.",
+    "ask": "Quy tắc của Fischer: quân địch sang nửa bàn mình thì phải hỏi thăm ngay. Bằng quân nào?",
+    "idea": "Một nước ra quân có thể đồng thời đề nghị đổi con Mã e4.",
+    "why": "Nbd2 ra quân và đề nghị đổi Mã e4. Nếu Đen đổi, quân bạn ăn lại sẽ tiến thêm một bước.",
+    "need": "Hãy tìm nước ra quân đánh vào Mã e4."
+   },
+   {
+    "good": "Bxd2",
+    "reply": "Bf5",
+    "prompt": "Đen đổi Mã ở d2. Bạn có ba cách ăn lại.",
+    "ask": "Ăn lại bằng quân nào để được thêm một nước ra quân?",
+    "idea": "Tượng c1 chưa đi nước nào. Ăn lại bằng nó là ra quân không tốn nhịp.",
+    "why": "Bxd2: Tượng c1 vào trận mà không tốn nhịp, hai Xe sắp nối nhau. Nước ăn của Đen đã ra quân hộ bạn.",
+    "need": "Hãy ăn lại bằng quân chưa ra.",
+    "notes": {
+     "Qxd2": "Chơi được, nhưng Tượng c1 vẫn nằm nhà. Ăn lại bằng quân chưa ra thì lợi hơn.",
+     "Nxd2": "Mã f3 đang đứng tốt, giữ d4 và e5. Đừng kéo nó lùi về."
+    }
+   },
+   {
+    "good": "Bc2",
+    "reply": "Bxc2",
+    "prompt": "Tượng đen ra f5, chiếm đường chéo b1–h7. Tượng b3 của bạn thì đang đâm vào tốt d5.",
+    "ask": "Đổi quân nào của bạn lấy quân tốt nhất của Đen?",
+    "idea": "Tượng f5 là quân hoạt động nhất của Đen. Tượng b3 của bạn là quân kém nhất.",
+    "why": "Bc2 đề nghị đổi Tượng kém nhất của bạn lấy Tượng tốt nhất của Đen. Đen ăn thì Hậu bạn ra c2, nhìn cả cột c lẫn h7.",
+    "need": "Hãy đưa Tượng b3 sang đối mặt với Tượng f5."
+   },
+   {
+    "good": "Qxc2",
+    "auto": true
+   }
+  ],
+  "end": "Ba lần đổi quân, ba lần quân Trắng ăn lại tiến lên: tốt c3 ra d4, Tượng c1 ra d2, Hậu d1 ra c2. Fischer không chủ động ăn lần nào. Máy chấm Trắng hơn khoảng 1,6 điểm dù quân số bằng nhau.",
+  "take": [
+   "Trước khi ăn, hỏi: quân nào của đối thủ sẽ ăn lại, và nó có đứng tốt hơn không?",
+   "Quân địch sang nửa bàn mình thì hỏi thăm ngay bằng một nước ra quân.",
+   "Đổi quân kém nhất của mình lấy quân tốt nhất của đối thủ."
+  ]
+ },
+ {
+  "id": "f-barczay2",
+  "title": "Phản công thay vì giữ tốt",
+  "tag": "Fischer – Barczay, Sousse 1967",
+  "you": "w",
+  "near": 15,
+  "intro": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nh4 exd4 cxd4 Nb6 Nf3 d5 e5 Ne4 Nbd2 Nxd2 Bxd2 Bf5 Bc2 Bxc2 Qxc2 Rc8 b3 Nd7",
+  "steps": [
+   {
+    "good": "e6",
+    "reply": "fxe6",
+    "accept": {
+     "Qf5": "Máy thích nước này hơn một chút: Hậu vào f5 ép Mã d7 rồi mới e6. Fischer đẩy e6 ngay."
+    },
+    "prompt": "Cùng ván đấu, vài nước sau. Đen chuẩn bị c5 để đánh vào tốt d4 của bạn. Mã d7 đang chặn tốt e5.",
+    "ask": "Tốt e5 làm được gì trước khi bị khóa hẳn?",
+    "idea": "Thí một tốt để mở cột e cho Xe e1.",
+    "why": "e6! thí tốt mở cột e. Sau fxe6 Rxe6 Xe bạn vào hàng 6, đánh a6 và ghì Tượng e7.",
+    "need": "Hãy tìm nước mở cột e cho Xe."
+   },
+   {
+    "good": "Rxe6",
+    "reply": "c5",
+    "prompt": "Đen ăn tốt. Cột e đã mở.",
+    "ask": "Lấy lại tốt bằng quân nào?",
+    "idea": "Xe e1 đang nhìn thẳng e6.",
+    "why": "Rxe6: Xe vào hàng 6 ngay giữa trận địa Đen, đánh tốt a6 và đứng trước Tượng e7.",
+    "need": "Hãy ăn lại tốt bằng Xe."
+   },
+   {
+    "good": "Ba5",
+    "reply": "Qxa5",
+    "accept": {
+     "Rae1": "Đây là nước máy chấm cao nhất: thêm Xe vào cột e và giữ nguyên sức ép. Fischer chọn Ba5 sắc hơn; bài đi theo ván đấu.",
+     "Rxa6": "Ăn tốt a6 cũng được máy chấm cao. Fischer chọn Ba5 để đánh thẳng vào Vua; bài đi theo ván đấu."
+    },
+    "prompt": "Đen phản công c5, dọa c4 hoặc cxd4. Để ý: Tượng e7 của Đen chỉ có Hậu d8 giữ.",
+    "ask": "Fischer không giữ tốt d4. Ông đuổi quân đang giữ e7. Bằng nước nào?",
+    "idea": "Một Tượng đặt vào a5 sẽ đánh Hậu d8. Nếu Hậu ăn nó, e7 hết người giữ.",
+    "why": "Ba5! thí Tượng để kéo Hậu khỏi d8: Qxa5 Rxe7 và Xe chiếm hàng 7. Máy cho rằng Rae1 chắc hơn, nhưng ý chung là một: đáp lại bằng đe dọa lớn hơn chứ không lùi về giữ.",
+    "need": "Hãy tìm nước tạo đe dọa lớn hơn đe dọa của Đen.",
+    "notes": {
+     "dxc5": "Ăn là sai: Nxc5 và Mã đen ra quân với nhịp đuổi Xe e6. Lợi thế của bạn gần như hết."
+    }
+   },
+   {
+    "good": "Rxe7",
+    "reply": "Qd8",
+    "auto": true
+   },
+   {
+    "good": "Ng5",
+    "reply": "Nf6",
+    "threats": [
+     "d8e7"
+    ],
+    "prompt": "Xe bạn đã vào hàng 7. Hậu đen quay về d8 đánh Xe.",
+    "ask": "Lùi Xe, hay có nước nào khiến Đen không dám ăn?",
+    "idea": "Hậu c2 đang nhìn h7. Thêm một quân nữa nhìn h7 thì sao?",
+    "why": "Ng5! không lùi. Mã và Hậu cùng nhắm h7: nếu Qxe7 thì Qxh7 chiếu hết. Ván đấu thật dừng ở đây, Barczay xin thua.",
+    "need": "Hãy tìm nước tạo đe dọa chiếu hết để Xe e7 không bị ăn.",
+    "notes": {
+     "Rae1": "Vẫn thắng thế, nhưng Ng5 quyết định ngay vì dọa chiếu hết ở h7."
+    }
+   },
+   {
+    "good": "Rxg7+",
+    "reply": "Kxg7",
+    "prompt": "Giả sử Đen chặn bằng Nf6 để giữ h7.",
+    "ask": "Tìm nước ép buộc thắng Hậu.",
+    "idea": "Nếu Vua đen bị kéo ra g7, Mã g5 có một nước chiếu trúng hai quân.",
+    "why": "Rxg7+! Vua phải ăn, rồi Ne6+ chĩa Vua và Hậu.",
+    "need": "Hãy xem các nước chiếu trước."
+   },
+   {
+    "good": "Ne6+",
+    "prompt": "Vua đen đã ra g7.",
+    "ask": "Nước chĩa đôi nào?",
+    "idea": "Mã g5 nhảy tới ô vừa chiếu Vua g7 vừa đánh Hậu d8.",
+    "why": "Ne6+ chĩa Vua và Hậu. Sau khi ăn Hậu, bạn hơn Hậu đổi Xe.",
+    "need": "Hãy tìm nước Mã chiếu đồng thời đánh Hậu."
+   }
+  ],
+  "end": "Fischer không tốn nước nào để giữ tốt d4. Mỗi lần Đen dọa, ông đáp bằng một đe dọa lớn hơn: mở cột e, chiếm hàng 7, rồi dọa chiếu hết.",
+  "take": [
+   "Bị dọa một tốt, hãy xem mình có đe dọa nào lớn hơn không.",
+   "Xe vào hàng 7 thường đáng giá hơn một tốt.",
+   "Quân địch chỉ có một người giữ: kéo người giữ đi chỗ khác."
+  ]
+ },
+ {
+  "id": "f-pomar1",
+  "title": "Giữ Mã địch ngoài cửa",
+  "tag": "Pomar – Fischer, Havana 1966",
+  "you": "b",
+  "near": 15,
+  "intro": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 g6 e4 d6 Be2 Bg7 f4 O-O Nf3 Re8 Nd2 c4 Bf3 Nbd7 O-O",
+  "steps": [
+   {
+    "good": "b5",
+    "reply": "Kh1",
+    "threats": [
+     "d2c4"
+    ],
+    "prompt": "Benoni. Tốt c4 của bạn bị Mã d2 đánh. Nếu mất nó, Mã trắng vào c4 rồi nhảy tiếp tới d6.",
+    "ask": "Giữ tốt c4 bằng nước nào? Kiểm tra xem Trắng có ăn được không.",
+    "idea": "Tốt b có thể giữ c4. Nếu Mã c3 ăn tốt b, Hậu bạn có một nước chiếu đôi ở b6.",
+    "why": "b5! giữ c4. Mã c3 không ăn được: Nxb5 Qb6+ rồi Hậu ăn Mã.",
+    "need": "Hãy giữ tốt c4 bằng một tốt khác.",
+    "notes": {
+     "Nc5": "e5! và trung tâm Trắng lăn tới: dxe5 fxe5 đuổi Mã f6.",
+     "a6": "Chậm một nhịp: Nxc4 và Mã trắng đã vào được ô nó muốn."
+    }
+   },
+   {
+    "good": "a6",
+    "reply": "a4",
+    "accept": {
+     "Rb8": "Cũng giữ b5 chắc chắn; máy chấm ngang với a6."
+    },
+    "threats": [
+     "c3b5"
+    ],
+    "prompt": "Vua trắng tránh sang h1, nên không còn nước chiếu Qb6+. Giờ Mã c3 dọa ăn b5 thật.",
+    "ask": "Giữ tốt b5 thế nào mà không mở đường cho Mã c3?",
+    "idea": "Đẩy b4 đuổi Mã thì chính ô b5 bỏ trống cho nó nhảy vào.",
+    "why": "a6 giữ b5 và giữ Mã trắng ở ngoài. Fischer muốn mọi quân Trắng ở yên bên kia bàn.",
+    "need": "Hãy giữ tốt b5 tại chỗ.",
+    "notes": {
+     "b4": "Đẩy tốt đuổi Mã thì chính bạn mở cửa: Nb5! và Mã trắng vào nửa bàn bạn, nhắm d6."
+    }
+   },
+   {
+    "good": "Rb8",
+    "reply": "axb5",
+    "threats": [
+     "a4b5"
+    ],
+    "prompt": "Trắng đánh a4 vào chuỗi tốt. Để ý cột a: nếu axb5 axb5 thì Xe a1 ăn Xe a8.",
+    "ask": "Giữ b5 thêm một lần và thoát thế ghim trên cột a.",
+    "idea": "Xe a8 rời cột a thì tốt a6 ăn lại được ở b5.",
+    "why": "Rb8 giữ b5 lần nữa và rời cột a. Giờ axb5 axb5 không mất gì.",
+    "need": "Hãy đưa Xe ra khỏi cột a mà vẫn giữ b5.",
+    "notes": {
+     "Bb7": "axb5 và tốt a6 bị ghim trên cột a: bạn không ăn lại được."
+    }
+   },
+   {
+    "good": "axb5",
+    "reply": "e5",
+    "auto": true
+   },
+   {
+    "good": "dxe5",
+    "reply": "Nde4",
+    "threats": [
+     "e5f6",
+     "e5d6"
+    ],
+    "prompt": "Trắng đẩy e5, đánh Mã f6 và tốt d6.",
+    "ask": "Ăn bằng tốt hay bằng Mã, hay tránh đi?",
+    "idea": "Ăn bằng tốt thì bạn hơn một tốt và Mã f6 hết bị đánh.",
+    "why": "dxe5: lần này ăn là đúng, vì bạn được một tốt và gỡ luôn đe dọa. Trắng phải thí tốt mới đưa được Mã vào e4.",
+    "need": "Hãy ăn tốt e5 bằng quân rẻ nhất.",
+    "notes": {
+     "Nxe5": "fxe5 Rxe5: bạn đổi Mã lấy hai tốt, không đủ."
+    }
+   },
+   {
+    "good": "Nxe4",
+    "reply": "Nxe4",
+    "accept": {
+     "b4": "Đuổi Mã c3 trước cũng tốt; máy chấm ngang nhau."
+    },
+    "threats": [
+     "e4f6",
+     "e4d6"
+    ],
+    "prompt": "Mã trắng tới e4, nhắm f6 và d6. Sau nó còn Mã c3 chờ thế chỗ.",
+    "ask": "Làm gì với quân vừa tiến lên?",
+    "idea": "Đổi ngay khi nó chưa kịp nhảy tiếp vào d6.",
+    "why": "Nxe4 đổi con Mã vừa tiến lên. Fischer không để quân Trắng nào đứng yên ở ô đẹp.",
+    "need": "Hãy đổi con Mã e4."
+   },
+   {
+    "good": "Nf6",
+    "prompt": "Mã thứ hai của Trắng thế chỗ ở e4.",
+    "ask": "Lại hỏi thăm nó, bằng quân nào?",
+    "idea": "Mã d7 chưa có việc. Từ f6 nó đánh Mã e4 và che Vua.",
+    "why": "Nf6 hỏi thăm tiếp con Mã thứ hai. Mỗi quân Trắng tiến lên đều bị đổi hoặc đuổi, còn bạn vẫn hơn tốt.",
+    "need": "Hãy đưa Mã d7 ra đánh Mã e4.",
+    "notes": {
+     "exf4": "Ăn thêm tốt cũng được, nhưng để Mã e4 sống thì nó sẽ vào d6."
+    }
+   }
+  ],
+  "end": "Quy tắc của Fischer: nguy hiểm đến từ quân địch đứng ở nửa bàn của mình. Ông giữ Mã c3 ở ngoài (a6 chứ không b4), rồi đổi lần lượt từng con Mã tới e4.",
+  "take": [
+   "Đừng đẩy tốt đuổi quân nếu nước đó bỏ trống một ô cho chính quân ấy nhảy vào.",
+   "Quân địch vừa tới ô đẹp: đổi nó ngay.",
+   "Ăn là đúng khi bạn được quân và gỡ được đe dọa."
+  ]
+ },
+ {
+  "id": "f-pomar2",
+  "title": "Vua hở thì đổi Hậu",
+  "tag": "Pomar – Fischer, Havana 1966",
+  "you": "b",
+  "near": 15,
+  "intro": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 g6 e4 d6 Be2 Bg7 f4 O-O Nf3 Re8 Nd2 c4 Bf3 Nbd7 O-O b5 Kh1 a6 a4 Rb8 axb5 axb5 e5 dxe5 Nde4 Nxe4 Nxe4 Nf6 d6 Be6 Nc5",
+  "steps": [
+   {
+    "good": "e4",
+    "reply": "Nxe4",
+    "threats": [
+     "c5e6"
+    ],
+    "prompt": "Cùng ván đấu. Mã trắng c5 đánh Tượng e6, tốt d6 đã cắm vào hàng 6: hai quân Trắng ở nửa bàn của bạn.",
+    "ask": "Lùi Tượng thì bị động. Có nước nào đánh trả không?",
+    "idea": "Tốt e5 tiến lên sẽ đánh Tượng f3 và mở đường chéo dài cho Tượng g7.",
+    "why": "e4! trả lại tốt để giành nhịp: tốt đánh Tượng f3, Tượng g7 mở đường chéo. Nếu Nxe6 thì Rxe6 và tốt d6 rụng; Mã c5 đành quay lại ăn e4.",
+    "need": "Hãy tìm nước tốt tiến có đe dọa.",
+    "notes": {
+     "Bf5": "Bc6! và thêm một Tượng trắng vào nửa bàn bạn, đánh Xe e8."
+    }
+   },
+   {
+    "good": "Nxe4",
+    "reply": "Bxe4",
+    "accept": {
+     "Bf5": "Ghim Mã e4 cũng mạnh; máy chấm ngang hoặc hơn một chút.",
+     "Qb6": "Đưa Hậu ra trước cũng tốt; máy chấm ngang nhau."
+    },
+    "prompt": "Mã trắng lại đứng ở e4.",
+    "ask": "Fischer làm gì với nó, lần thứ ba?",
+    "idea": "Đổi nó đi.",
+    "why": "Nxe4 đổi con Mã lần thứ ba. Sau Bxe4 chỉ còn tốt d6 là quân Trắng ở nửa bàn bạn.",
+    "need": "Hãy đổi con Mã e4."
+   },
+   {
+    "good": "Qb6",
+    "reply": "f5",
+    "auto": true
+   },
+   {
+    "good": "gxf5",
+    "reply": "Bc2",
+    "threats": [
+     "f5e6"
+    ],
+    "prompt": "Trắng thí thêm tốt f5 để mở Vua bạn. Tốt f5 đang đánh Tượng e6.",
+    "ask": "Ăn bằng tốt hay bằng Tượng?",
+    "idea": "Tượng e6 đang chặn tốt d6. Đừng để nó bị đổi.",
+    "why": "gxf5 ăn tốt và đuổi luôn Tượng e4. Tượng e6 ở lại chặn tốt d6.",
+    "need": "Hãy ăn tốt f5 mà vẫn giữ Tượng e6.",
+    "notes": {
+     "Bxf5": "Trắng đổi Bxf5 gxf5 và quân chặn tốt d6 biến mất; Vua bạn cũng hở như thường."
+    }
+   },
+   {
+    "good": "Qd4",
+    "reply": "Qh5",
+    "prompt": "Bạn hơn một tốt, nhưng Vua g8 đã mất tốt g. Trắng còn Hậu và hai Tượng.",
+    "ask": "Quân tấn công nguy hiểm nhất của Trắng là quân nào? Làm sao loại nó?",
+    "idea": "Không có Hậu thì Trắng không chiếu hết được. Đề nghị đổi Hậu.",
+    "why": "Qd4 đề nghị đổi Hậu. Vua hở mà hơn quân thì đổi Hậu là cách phòng ngự chắc nhất.",
+    "need": "Hãy đưa Hậu ra đối mặt Hậu trắng."
+   },
+   {
+    "good": "Qg4",
+    "reply": "Qxg4",
+    "threats": [
+     "h5h7",
+     "c2f5"
+    ],
+    "prompt": "Trắng tránh đổi, đưa Hậu sang h5, nhìn h7 và f5.",
+    "ask": "Mời đổi Hậu lần nữa. Ở ô nào thì Trắng không tránh được?",
+    "idea": "Hậu bạn tới một ô đánh Hậu h5 mà được tốt f5 giữ.",
+    "why": "Qg4! Hậu trắng bị đánh và không còn ô nào giữ được thế công. Sau khi đổi Hậu bạn hơn tốt, Vua an toàn. Fischer thắng tàn cuộc.",
+    "need": "Hãy đặt Hậu vào ô đánh Hậu h5 và được tốt giữ."
+   },
+   {
+    "good": "fxg4",
+    "auto": true
+   }
+  ],
+  "end": "Khi Vua mình hở, Fischer không tìm nước che. Ông loại quân tấn công: đổi Mã e4, rồi hai lần mời đổi Hậu cho tới khi Trắng không tránh được.",
+  "take": [
+   "Hơn quân và Vua hở: đổi Hậu.",
+   "Đối thủ tránh đổi thì mời lần nữa, ở ô họ không tránh được.",
+   "Giữ quân đang chặn tốt thông của đối thủ."
+  ]
+ },
+ {
+  "id": "f-byrne58",
+  "title": "Đuổi Mã bằng tốt",
+  "tag": "Byrne – Fischer, giải Mỹ 1958",
+  "you": "b",
+  "near": 15,
+  "steps": [
+   {
+    "good": "c6",
+    "reply": "Nf4",
+    "prompt": "Mã trắng d5 đứng ở nửa bàn của bạn, nhìn c7, e7 và f6.",
+    "ask": "Đuổi nó bằng quân rẻ nhất.",
+    "idea": "Một tốt đuổi được Mã thì không cần dùng tới quân.",
+    "why": "c6 đuổi Mã bằng tốt. Mã phải sang f4, nơi bạn đổi được nó.",
+    "need": "Hãy dùng tốt để đuổi Mã d5.",
+    "notes": {
+     "Bxd5": "Trắng ăn lại Bxd5+ kèm chiếu rồi Bxb7: bạn mất tốt và mất Tượng tốt. Có tốt đuổi được thì đừng đổi."
+    }
+   },
+   {
+    "good": "Nxf4",
+    "threats": [
+     "f4e6",
+     "f4h5"
+    ],
+    "prompt": "Mã lùi về f4, nhưng từ đó nó đánh Tượng e6 và Mã h5.",
+    "ask": "Xử lý con Mã này thế nào cho gọn?",
+    "idea": "Mã h5 của bạn đang đứng ở biên. Đổi nó lấy con Mã hoạt động của Trắng.",
+    "why": "Nxf4 đổi Mã biên của bạn lấy Mã tốt nhất của Trắng. Trắng không còn quân nào ở nửa bàn bạn.",
+    "need": "Hãy đổi con Mã f4.",
+    "notes": {
+     "Bf5": "Nxh5 gxh5 và tốt cánh Vua của bạn bị xé đôi.",
+     "Bf7": "Nxh5 gxh5 và tốt cánh Vua của bạn bị xé đôi."
+    }
+   }
+  ],
+  "end": "Hai nước đơn giản: đuổi, rồi đổi. Thế cờ cân bằng và Trắng không còn điểm tựa nào bên phần sân của bạn.",
+  "take": [
+   "Tốt đuổi được quân thì dùng tốt.",
+   "Đổi quân đứng kém của mình lấy quân đứng tốt của đối thủ."
+  ],
+  "fen": "r2q1rk1/1pp3bp/3pb1p1/p2Np2n/2PN4/3PB1PP/PP3PB1/1R1Q1RK1 b - - 0 14",
+  "intro": "exd4 Bd2"
+ },
+ {
+  "id": "f-spassky72",
+  "title": "Hỏi thăm quân đứng tốt nhất",
+  "tag": "Spassky – Fischer, Reykjavik 1972 (ván 3)",
+  "you": "b",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Ne5",
+    "reply": "Ne3",
+    "threats": [
+     "c4d6"
+    ],
+    "prompt": "Ván thắng đầu tiên của Fischer trước Spassky. Mã trắng c4 nhắm tốt d6: đây là quân đứng tốt nhất của Trắng.",
+    "ask": "Hỏi thăm Mã c4 bằng quân nào?",
+    "idea": "Mã d7 nhảy ra giữa bàn sẽ che d6 và đề nghị đổi Mã.",
+    "why": "Ne5 che tốt d6 và đề nghị đổi con Mã mạnh nhất của Trắng. Trắng tránh đổi thì Mã bạn ở lại giữa bàn.",
+    "need": "Hãy đưa một quân ra đối mặt với Mã c4.",
+    "notes": {
+     "Nb6": "Cũng hỏi thăm Mã c4, nhưng Ne3 và Mã b6 của bạn đứng ở biên, không che được d6."
+    }
+   },
+   {
+    "good": "Qh4",
+    "reply": "Bd2",
+    "auto": true
+   },
+   {
+    "good": "Ng4",
+    "reply": "Nxg4",
+    "threats": [
+     "h4h2"
+    ],
+    "prompt": "Hậu bạn đã ra h4. Mã e3 của Trắng đang giữ g4 và f5.",
+    "ask": "Nước nào buộc Trắng phải đổi con Mã e3?",
+    "idea": "Hậu h4 nhìn h2. Thêm một quân nữa nhìn h2 là có dọa chiếu hết.",
+    "why": "Ng4 dọa Qxh2 chiếu hết, nên Trắng phải đổi Nxg4. Tốt h5 ăn lại và hai tốt chồng của bạn được nắn thẳng.",
+    "need": "Hãy tạo đe dọa chiếu hết ở h2."
+   },
+   {
+    "good": "hxg4",
+    "prompt": "Trắng đổi Mã ở g4.",
+    "ask": "Ăn lại bằng tốt, Tượng hay Hậu?",
+    "idea": "Tốt h5 đang là tốt chồng ở biên. Ăn lại bằng nó thì cấu trúc tốt đẹp lên.",
+    "why": "hxg4: tốt chồng cột h thành tốt g4 chiếm không gian sát Vua trắng. Máy chấm bạn nhỉnh hơn.",
+    "need": "Hãy ăn lại sao cho cấu trúc tốt tốt lên.",
+    "notes": {
+     "Bxg4": "Chơi được, nhưng tốt h5 vẫn là tốt chồng ở biên.",
+     "Qxg4": "Chơi được, nhưng tốt h5 vẫn yếu và Hậu rời vị trí tấn công."
+    }
+   }
+  ],
+  "end": "Fischer đổi cả hai con Mã đứng tốt của Trắng, và mỗi lần đổi cấu trúc tốt của ông lại đẹp lên.",
+  "take": [
+   "Tìm quân đứng tốt nhất của đối thủ và đề nghị đổi nó.",
+   "Dùng một đe dọa để ép đối thủ phải đổi.",
+   "Ăn lại bằng tốt nếu nó sửa được tốt chồng."
+  ],
+  "fen": "r1bqr1k1/pp1n1pbp/3p2p1/2pP3B/4P3/2N5/PPQN1PPP/R1B2RK1 b - - 0 12",
+  "intro": "gxh5 Nc4"
+ },
+ {
+  "id": "f-barcza62",
+  "title": "Cứu quân có nhịp",
+  "tag": "Fischer – Barcza, Stockholm 1962",
+  "you": "w",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Ng3",
+    "reply": "Re8",
+    "threats": [
+     "c8f5"
+    ],
+    "prompt": "Xe đen vừa vào e4, giữa phần sân của bạn. Mã f5 đang bị Tượng c8 đánh.",
+    "ask": "Cứu Mã thế nào để được thêm một nhịp?",
+    "idea": "Lùi Mã về một ô mà từ đó nó đánh Xe e4.",
+    "why": "Ng3 cứu Mã và đuổi luôn Xe e4. Một nước làm hai việc, và Xe đen phải quay về.",
+    "need": "Hãy lùi Mã về ô đánh được Xe e4.",
+    "notes": {
+     "g4": "Rxg4+: tốt g4 không đủ người giữ, bạn mất tốt kèm chiếu.",
+     "Nxg7": "Kxg7: Mã đổi lấy một tốt mà không có đòn tiếp theo."
+    }
+   },
+   {
+    "good": "d5",
+    "reply": "cxd5",
+    "prompt": "Xe đen đã bị đuổi về. Bạn có cặp Tượng, nhưng Tượng b3 đang bị tốt c6 chặn tầm nhìn.",
+    "ask": "Mở đường chéo cho Tượng b3 bằng nước nào?",
+    "idea": "Tốt d4 đổi lấy tốt c6 thì đường chéo a2–g8 thông.",
+    "why": "d5 đổi tốt để mở thế cờ cho cặp Tượng. Sau cxd5 Bxd5 Tượng nhìn cả b7 lẫn f7.",
+    "need": "Hãy tìm nước tốt mở đường cho Tượng b3."
+   },
+   {
+    "good": "Bxd5",
+    "auto": true
+   }
+  ],
+  "end": "Quân địch vào phần sân mình thì đuổi bằng một nước có ích. Sau đó Fischer mở thế cờ cho cặp Tượng và thắng tàn cuộc.",
+  "take": [
+   "Cứu quân bị đánh bằng nước tạo đe dọa mới.",
+   "Có cặp Tượng thì mở thế cờ."
+  ],
+  "fen": "r1b1rnk1/ppb2ppp/2p2p2/5N2/3Pq3/1B1QB3/PPP2PPP/R4RK1 w - - 15 14",
+  "intro": "Qxe4 Rxe4"
+ },
+ {
+  "id": "f-donner66",
+  "title": "Hậu địch sát Vua: đuổi ngay",
+  "tag": "Fischer – Donner, Santa Monica 1966",
+  "you": "w",
+  "near": 15,
+  "steps": [
+   {
+    "good": "g3",
+    "reply": "Qh3",
+    "threats": [
+     "h4h2",
+     "d6h2"
+    ],
+    "prompt": "Đòn tấn công Marshall. Đen thí một tốt, đổi lại Hậu h4 và Tượng d6 cùng nhắm h2.",
+    "ask": "Chặn đe dọa chiếu hết ở h2 bằng nước nào?",
+    "idea": "Một nước tốt vừa chắn đường Tượng d6 vừa đuổi Hậu h4.",
+    "why": "g3 chắn đường chéo của Tượng d6 và đuổi Hậu. Đây là nước duy nhất giữ được thế cờ.",
+    "need": "Hãy tìm nước tốt chặn h2 và đuổi Hậu.",
+    "notes": {
+     "h3": "Bxh3! gxh3 Qxh3 và Vua trắng không còn tốt che.",
+     "Re5": "Bxe5 dxe5: bạn trả Xe lấy Tượng, lỗ chất."
+    }
+   },
+   {
+    "good": "Be3",
+    "reply": "Bg4",
+    "prompt": "Hậu đen lùi về h3, vẫn đứng cạnh Vua bạn. Tượng c8 của Đen sắp ra g4.",
+    "ask": "Ra quân nào để cánh Vua có thêm người giữ?",
+    "idea": "Tượng c1 và Mã b1 chưa ra. Bạn hơn một tốt, chỉ cần ra hết quân.",
+    "why": "Be3 ra quân, giữ d4 và chuẩn bị Nd2. Bên phòng ngự cần thêm quân về gần Vua.",
+    "need": "Hãy ra một quân cánh Hậu."
+   },
+   {
+    "good": "Qd3",
+    "threats": [
+     "g4d1"
+    ],
+    "prompt": "Tượng g4 đánh Hậu d1.",
+    "ask": "Hậu đi đâu để còn giúp được Vua?",
+    "idea": "Từ d3, Hậu có đường về f1 để đuổi Hậu h3.",
+    "why": "Qd3 tránh Tượng và sẵn sàng về f1 đuổi Hậu đen. Máy chấm thế cờ cân bằng: Đen có thế công bù tốt nhưng không còn đe dọa trực tiếp.",
+    "need": "Hãy đưa Hậu tới ô có thể quay về giữ Vua.",
+    "notes": {
+     "Bxd5": "Bxd1: bạn mất Hậu.",
+     "Qxg4": "Qxg4: bạn mất Hậu lấy Tượng.",
+     "Nd2": "Bxd1: bạn mất Hậu."
+    }
+   }
+  ],
+  "end": "Trước đòn Marshall, Fischer luôn làm ba việc: đuổi Hậu bằng g3, ra nốt quân, rồi đưa Hậu về f1 mời đổi.",
+  "take": [
+   "Hậu địch đứng cạnh Vua mình: đuổi nó trước mọi việc khác.",
+   "Hơn tốt mà bị tấn công thì ra hết quân rồi mời đổi Hậu."
+  ],
+  "fen": "r1bq1rk1/5ppp/p1pb4/1p1nR3/3P4/1BP5/PP3PPP/RNBQ2K1 w - - 1 13",
+  "intro": "Re1 Qh4"
+ },
+ {
+  "id": "f-matulovic70",
+  "title": "Bị chiếu: chặn có nhịp",
+  "tag": "Fischer – Matulović, Herceg Novi 1970 (cờ chớp)",
+  "you": "w",
+  "near": 15,
+  "steps": [
+   {
+    "good": "g3",
+    "reply": "Qh3",
+    "threats": [
+     "h4e1",
+     "b7c6"
+    ],
+    "prompt": "Hậu đen chiếu từ h4. Mã c6 của bạn đang bị tốt b7 đánh.",
+    "ask": "Chặn chiếu hay chạy Vua?",
+    "idea": "Chặn bằng tốt thì đuổi luôn Hậu, và Vua giữ quyền nhập thành.",
+    "why": "g3 chặn chiếu và đuổi Hậu. Nếu Vua chạy, Đen có a6: Tượng b5 và Mã c6 cùng bị đánh, bạn mất một quân.",
+    "need": "Hãy chặn nước chiếu bằng một nước đuổi được Hậu.",
+    "notes": {
+     "Kd1": "a6! Tượng b5 và Mã c6 cùng bị đánh: mất một quân.",
+     "Kf1": "a6! Tượng b5 và Mã c6 cùng bị đánh: mất một quân."
+    }
+   },
+   {
+    "good": "Bg5",
+    "reply": "a6",
+    "prompt": "Hậu đen ở h3 ngăn bạn nhập thành ngắn.",
+    "ask": "Ra quân nào để nhập thành dài được?",
+    "idea": "Tượng c1 ra g5 sẽ ghì Mã f6, quân đang giữ tốt e4.",
+    "why": "Bg5 ra nốt Tượng, ghì Mã f6 và mở đường nhập thành dài. Vua sẽ an toàn ở cánh kia.",
+    "need": "Hãy ra Tượng c1 với một đe dọa."
+   },
+   {
+    "good": "Ba4",
+    "threats": [
+     "a6b5"
+    ],
+    "prompt": "Đen đẩy a6 đuổi Tượng b5.",
+    "ask": "Tượng lùi về đâu để Mã c6 vẫn không bị ăn?",
+    "idea": "Tượng đứng sau Mã c6 trên đường chéo tới e8. Nếu bxc6 thì Tượng ăn lại kèm chiếu.",
+    "why": "Ba4 giữ thế đó: bxc6 thì Bxc6+ rồi ăn Xe a8. Quân bạn tưởng treo mà Đen không ăn được.",
+    "need": "Hãy giữ Tượng trên đường chéo a4–e8.",
+    "notes": {
+     "Bxf6": "axb5: bạn đổi Tượng lấy Mã nhưng mất luôn Tượng b5."
+    }
+   }
+  ],
+  "end": "Ba nước phòng ngự, nước nào cũng kèm đe dọa: đuổi Hậu, ghì Mã, giữ thế chiếu mở.",
+  "take": [
+   "Chặn chiếu bằng nước đuổi được quân chiếu.",
+   "Quân treo vẫn an toàn nếu ăn nó thì mất nhiều hơn."
+  ],
+  "fen": "r1b1kb1r/ppp3pp/2N2n2/1B6/4pq2/8/PPPPQ1PP/R1B1K2R w KQkq - 0 10",
+  "intro": "d4 Qh4+"
+ },
+ {
+  "id": "f-geller62",
+  "title": "Mã địch áp sát Vua",
+  "tag": "Fischer – Geller, Curaçao 1962",
+  "you": "w",
+  "near": 15,
+  "steps": [
+   {
+    "good": "h3",
+    "reply": "Qh4",
+    "threats": [
+     "g4h2",
+     "g4f2"
+    ],
+    "prompt": "Mã đen vào g4, sát Vua bạn, và Hậu đen sắp ra h4 nhắm h2. Thế cờ của bạn đang khó.",
+    "ask": "Làm gì với Mã g4 trước khi Hậu đen tới?",
+    "idea": "Hỏi thăm Mã ngay bằng tốt. Vua cũng cần ô h2.",
+    "why": "h3 hỏi thăm Mã và lấy ô h2 cho Vua. Đen phải dùng Hậu giữ Mã (tốt h3 bị ghim sau Qh4), nhưng đòn chiếu hết ở h2 không còn.",
+    "need": "Hãy đuổi Mã g4 bằng tốt."
+   },
+   {
+    "good": "Rdf1",
+    "reply": "Bxd4",
+    "threats": [
+     "g4f2"
+    ],
+    "prompt": "Hậu đen ra h4. Tốt h3 bị ghim nên chưa ăn được Mã. Mã g4 dọa nhảy f2 chiếu, chĩa Vua và Xe d1.",
+    "ask": "Đưa quân nào về giữ f2 và thoát đòn chĩa?",
+    "idea": "Xe d1 là quân sẽ bị chĩa. Đưa nó sang cột f.",
+    "why": "Rdf1 đưa Xe ra khỏi đòn chĩa và dồn hai Xe giữ cột f. Thêm một người giữ ở đúng điểm bị đánh.",
+    "need": "Hãy đưa Xe d1 về giữ cột f."
+   },
+   {
+    "good": "Qxd4",
+    "prompt": "Đen đổi Tượng ở d4.",
+    "ask": "Ăn lại bằng quân nào?",
+    "idea": "Hậu a4 đang đứng xa trận địa. Đây là dịp đưa nó về giữa bàn.",
+    "why": "Qxd4 đưa Hậu về giữa bàn, giữ f2 và nhìn g7. Máy chấm thế cờ gần cân bằng: bạn đã qua cơn nguy hiểm.",
+    "need": "Hãy ăn lại bằng quân đang đứng xa nhất.",
+    "notes": {
+     "Nxd5": "Nf2+ Kh2 Bc5 và bạn mất chất.",
+     "Bxd5": "Bxd5 Nxd5 Nf2+ và bạn mất chất."
+    }
+   }
+  ],
+  "end": "Fischer đang kém, nhưng ba nước chính xác đã chặn đứng đòn tấn công: đuổi Mã, thêm người giữ f2, kéo Hậu về.",
+  "take": [
+   "Đếm số quân đánh và số quân giữ ở ô bị nhắm; thiếu thì thêm người giữ.",
+   "Khi bị tấn công, kéo quân đứng xa về gần Vua."
+  ],
+  "fen": "r2qr1k1/pb3ppp/1p3n2/2bp4/Q2B1P2/1BN2R2/PPP3PP/R6K w - - 2 17",
+  "intro": "Rd1 Ng4"
+ },
+ {
+  "id": "f-bednarski66",
+  "title": "Đuổi Hậu để hết chiếu mở",
+  "tag": "Fischer – Bednarski, Havana 1966",
+  "you": "w",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Nf3",
+    "reply": "Qh5",
+    "threats": [
+     "g3h1",
+     "h4e1"
+    ],
+    "prompt": "Hậu h4 và Mã g3 của Đen đã áp sát Vua bạn. Mã đang đánh Xe h1, và mỗi nước Mã rời g3 là một nước chiếu mở.",
+    "ask": "Tìm nước đuổi Hậu đen khỏi đường chéo h4–e1.",
+    "idea": "Mã d4 lùi về một ô đánh được Hậu.",
+    "why": "Nf3! đánh Hậu. Hậu rời đường chéo thì Mã g3 hết chiếu mở, và nó vẫn kẹt ở g3.",
+    "need": "Hãy tìm nước ra quân đánh vào Hậu h4.",
+    "notes": {
+     "exf7+": "Chiếu vội: Kd8 rồi sau Nf3 Hậu đen có Qe7+ đổi Hậu thoát thân.",
+     "Bg5": "Qxg5: Tượng mất không."
+    }
+   },
+   {
+    "good": "exf7+",
+    "reply": "Kd8",
+    "prompt": "Hậu đen lùi về h5. Tốt e6 của bạn đang đứng cạnh Vua đen.",
+    "ask": "Giờ mới là lúc chiếu. Bằng nước nào?",
+    "idea": "Tốt e6 ăn f7 kèm chiếu, Vua đen mất quyền nhập thành.",
+    "why": "exf7+ kéo Vua đen ra d8, kẹt giữa bàn. Tốt f7 cắm sâu vào trận địa Đen.",
+    "need": "Hãy chiếu bằng tốt."
+   },
+   {
+    "good": "Rg1",
+    "threats": [
+     "g3h1"
+    ],
+    "prompt": "Mã g3 vẫn đánh Xe h1. Tốt h2 ăn Mã thì Hậu đen ăn Xe h1 kèm chiếu.",
+    "ask": "Cứu Xe thế nào để Mã g3 phải chạy?",
+    "idea": "Xe sang g1 thì chính nó đánh Mã g3.",
+    "why": "Rg1 cứu Xe và đánh Mã. Con Mã xâm nhập phải rút, còn Vua đen thì kẹt giữa bàn. Máy chấm bạn thắng thế.",
+    "need": "Hãy đưa Xe tới ô vừa an toàn vừa đánh Mã.",
+    "notes": {
+     "hxg3": "Qxh1+: Hậu đen ăn Xe kèm chiếu."
+    }
+   }
+  ],
+  "end": "Bị hai quân áp sát, Fischer không hoảng: đuổi Hậu trước, chiếu sau, rồi mới tới lượt con Mã.",
+  "take": [
+   "Chiếu mở cần hai quân: đuổi được một quân là hết chiếu.",
+   "Đừng chiếu vội; xem nước chiếu có giúp Vua địch chạy thoát không."
+  ],
+  "fen": "r1b1kb1r/1p3ppp/p2pP3/2n5/3Nn2q/1BN5/PPP3PP/R1BQK2R w KQkq - 1 11",
+  "intro": "g3 Nxg3"
+ },
+ {
+  "id": "f-bilek62",
+  "title": "Ăn tốt độc rồi phải giữ",
+  "tag": "Bilek – Fischer, Stockholm 1962",
+  "you": "b",
+  "near": 15,
+  "steps": [
+   {
+    "good": "h6",
+    "reply": "Qh4",
+    "threats": [
+     "f1f7",
+     "e6f7"
+    ],
+    "prompt": "Biến “tốt độc” của Sicilian. Bạn hơn quân, nhưng Tượng trắng vừa thí vào e6 và Hậu g5 đứng trước Vua bạn. Trắng dọa Rxf7.",
+    "ask": "Quân tấn công nào của Trắng đuổi được ngay?",
+    "idea": "Hậu g5 đang đứng trước một tốt của bạn.",
+    "why": "h6! đuổi Hậu ngay. Hậu rời g5 thì đòn tấn công mất quân chủ lực, và bạn có thêm thời gian.",
+    "need": "Hãy đuổi Hậu g5 bằng tốt.",
+    "notes": {
+     "Nc6": "Rxf7! Rxf7 Bxf7+ và Vua bạn bị lột hết tốt che.",
+     "Kh8": "Rxf7! và hàng 7 của bạn sụp."
+    }
+   },
+   {
+    "good": "Qxc3",
+    "reply": "Rxf7",
+    "prompt": "Hậu trắng lùi sang h4. Hậu bạn ở a3 đang nhìn Mã c3.",
+    "ask": "Phòng ngự bằng cách nào khi đang hơn quân?",
+    "idea": "Ăn thêm quân. Trắng càng ít quân thì càng khó chiếu hết.",
+    "why": "Qxc3 ăn thêm một Mã. Trắng buộc phải thí tiếp mới giữ được thế công.",
+    "need": "Hãy ăn quân đang treo.",
+    "notes": {
+     "fxe6": "Nxe6 và Mã trắng vào e6 chĩa Xe f8, mở toang Vua bạn."
+    }
+   },
+   {
+    "good": "Rxf7",
+    "threats": [
+     "f7g7"
+    ],
+    "prompt": "Trắng thí Xe vào f7.",
+    "ask": "Ăn Xe bằng quân nào, hay tránh?",
+    "idea": "Xe f8 ăn lại; sau các nước chiếu Vua bạn vẫn có ô chạy.",
+    "why": "Rxf7: sau Qd8+ Nf8 Bxf7+ Kxf7 bạn hơn hai quân nhẹ. Vua còn phải chạy thêm vài nước nên máy chỉ chấm bạn nhỉnh hơn, nhưng đòn tấn công đã hết đà. Fischer thắng ván này.",
+    "need": "Hãy ăn Xe f7 bằng Xe.",
+    "notes": {
+     "Kh8": "Rbf1 và mọi quân Trắng dồn vào cột f."
+    }
+   }
+  ],
+  "end": "Ăn tốt b2 thì phải biết giữ. Fischer đuổi Hậu, ăn thêm quân, rồi trả lại vừa đủ để Vua thoát.",
+  "take": [
+   "Hơn quân và bị tấn công: ăn thêm hoặc trả bớt, miễn Vua thoát.",
+   "Đuổi quân tấn công chủ lực trước."
+  ],
+  "fen": "rnb2rk1/1p1nbppp/p3B3/4P1B1/3N4/q1N5/P1PQ2PP/1R3RK1 b - - 2 14",
+  "intro": "Bxg5 Qxg5"
+ },
+ {
+  "id": "f-addison66",
+  "title": "Tốt địch tràn sang cánh",
+  "tag": "Fischer – Addison, giải Mỹ 1966",
+  "you": "w",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Ba2",
+    "reply": "bxa3",
+    "threats": [
+     "a4b3",
+     "b4a3"
+    ],
+    "prompt": "Hai tốt đen a4 và b4 tràn sang cánh Hậu của bạn. Tốt a4 đánh Tượng b3.",
+    "ask": "Tượng nên lùi về đâu để còn nhìn tốt d5?",
+    "idea": "Giữ Tượng trên đường chéo a2–g8.",
+    "why": "Ba2 giữ Tượng trên đường chéo dài, nhìn d5. Đây là nước duy nhất không mất quân.",
+    "need": "Hãy lùi Tượng mà vẫn giữ đường chéo.",
+    "notes": {
+     "axb4": "axb3: bạn mất Tượng lấy một tốt.",
+     "Bxa4": "Rxa4: Tượng đổi lấy tốt."
+    }
+   },
+   {
+    "good": "bxa3",
+    "reply": "Bxa3",
+    "prompt": "Đen ăn tốt a3.",
+    "ask": "Ăn lại, hay làm việc khác?",
+    "idea": "Ăn lại bằng tốt b thì cột b mở cho Xe của bạn.",
+    "why": "bxa3 ăn lại và mở cột b. Đen có thể ăn tiếp a3 bằng Tượng, nhưng khi đó cột b thuộc về bạn.",
+    "need": "Hãy ăn lại bằng tốt b.",
+    "notes": {
+     "Rfb1": "axb2: tốt đen tới b2, đánh Xe a1."
+    }
+   },
+   {
+    "good": "Rfb1",
+    "threats": [],
+    "prompt": "Đen ăn tốt a3 bằng Tượng. Bạn kém một tốt.",
+    "ask": "Dùng cột b vừa mở thế nào?",
+    "idea": "Tượng b7 của Đen đứng ngay trên cột b, không ai giữ ngoài Hậu.",
+    "why": "Rfb1 chiếm cột mở với nhịp đánh Tượng b7. Bạn kém một tốt nhưng mọi quân đều hoạt động; máy chấm gần cân bằng.",
+    "need": "Hãy đưa Xe vào cột b."
+   }
+  ],
+  "end": "Fischer nhường một tốt biên để đổi lấy cột mở và quân hoạt động. Phòng ngự không có nghĩa là giữ mọi thứ.",
+  "take": [
+   "Khi phải mất một tốt, hãy lấy lại bằng cột mở hoặc nhịp ra quân.",
+   "Lùi quân về ô mà nó vẫn làm việc."
+  ],
+  "fen": "r2q1rk1/1b2bppp/2p5/p2pP3/1p3P2/PBQ1B3/1PP3PP/R4RK1 w - - 0 16",
+  "intro": "Qd2 a4"
+ },
+ {
+  "id": "f-uhlmann70",
+  "title": "Hai quân bị đánh cùng lúc",
+  "tag": "Uhlmann – Fischer, Palma de Mallorca 1970",
+  "you": "b",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Bxf3",
+    "reply": "Qxf3",
+    "threats": [
+     "h3g4",
+     "d3e4"
+    ],
+    "prompt": "Tốt h3 đánh Tượng g4, Tượng d3 đánh Xe e4: hai quân của bạn bị đánh cùng lúc.",
+    "ask": "Nước nào cứu một quân kèm nhịp, để nước sau cứu quân kia?",
+    "idea": "Tượng g4 ăn được một quân. Trắng phải ăn lại, và bạn có thêm một nước.",
+    "why": "Bxf3 ăn Mã, Trắng phải ăn lại, rồi bạn rút Xe. Ăn có nhịp là cách cứu hai quân.",
+    "need": "Hãy tìm nước ăn buộc Trắng phải ăn lại.",
+    "notes": {
+     "Bd7": "Bxe4: bạn mất chất.",
+     "Rb4": "hxg4: bạn mất Tượng."
+    }
+   },
+   {
+    "good": "Rb4",
+    "reply": "Rae1",
+    "accept": {
+     "Re5": "Máy chấm ngang với Rb4: Xe ở e5 chắn cột e. Fischer chọn Rb4 để đánh tốt b2."
+    },
+    "threats": [
+     "d3e4",
+     "f3e4"
+    ],
+    "prompt": "Giờ Xe e4 bị cả Hậu lẫn Tượng đánh.",
+    "ask": "Xe rút về đâu để còn tạo được đe dọa?",
+    "idea": "Tốt b2 của Trắng không ai giữ.",
+    "why": "Rb4: Xe không lùi về nhà mà sang đánh tốt b2. Phòng ngự bằng nước có đe dọa.",
+    "need": "Hãy rút Xe tới ô đánh được tốt."
+   },
+   {
+    "good": "Be5",
+    "threats": [
+     "e1e8"
+    ],
+    "prompt": "Xe trắng vào e1, đánh Hậu e8.",
+    "ask": "Hậu chạy, hay chặn cột e?",
+    "idea": "Tượng g7 có thể đứng vào e5, giữa bàn.",
+    "why": "Be5 chặn cột e bằng Tượng. Hậu không phải chạy, Tượng đứng giữa bàn che luôn cánh Vua. Mọi nước khác thua nặng.",
+    "need": "Hãy chặn cột e bằng một quân nhẹ.",
+    "notes": {
+     "Qf8": "Be7! và Hậu bạn hết chỗ đứng: mất chất."
+    }
+   }
+  ],
+  "end": "Bị đánh hai quân, Fischer ăn có nhịp, rút Xe có đe dọa, rồi chặn cột e bằng quân nhẹ. Thế cờ cân bằng và ông thắng sau đó.",
+  "take": [
+   "Hai quân bị đánh: tìm nước ăn hoặc chiếu để có thêm một nhịp.",
+   "Chặn bằng quân nhẹ tốt hơn bắt quân nặng phải chạy."
+  ],
+  "fen": "rn1q2k1/1p3pbp/p2p2p1/2pP2B1/P3r1b1/5N1P/1P2BPP1/R2Q1RK1 b - - 1 14",
+  "intro": "Qe8 Bd3"
+ },
+ {
+  "id": "f-evans62",
+  "title": "Bị ghim thì đánh lại quân ghim",
+  "tag": "Evans – Fischer, giải Mỹ 1962",
+  "you": "b",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Nfe5",
+    "reply": "Bxd7",
+    "threats": [
+     "e2f3",
+     "h3d7"
+    ],
+    "prompt": "Hai Mã của bạn cùng bị đánh: Mã f3 bị Vua trắng, Mã d7 bị Tượng h3, sau lưng còn Xe d1.",
+    "ask": "Nước nào cứu được cả hai?",
+    "idea": "Mã f3 rút về một ô mà từ đó nó giữ Mã d7.",
+    "why": "Nfe5 rút Mã khỏi tầm Vua và giữ luôn Mã d7. Một nước cứu hai quân.",
+    "need": "Hãy rút Mã f3 về ô giữ được Mã d7.",
+    "notes": {
+     "Qh4": "Bxd7 và bạn mất một Mã."
+    }
+   },
+   {
+    "good": "Nxd7",
+    "reply": "Qb5",
+    "auto": true
+   },
+   {
+    "good": "c6",
+    "reply": "Qxb7",
+    "threats": [
+     "b5d7",
+     "d1d7",
+     "b5b7"
+    ],
+    "prompt": "Hậu trắng ra b5: đánh Mã d7 (đang bị Xe d1 ghim trước Hậu) và tốt b7.",
+    "ask": "Mã d7 bị đánh hai, giữ một. Làm sao gỡ?",
+    "idea": "Chặn đường chéo b5–d7 bằng một tốt, tốt đó đuổi luôn Hậu.",
+    "why": "c6! chặn đường chéo và đuổi Hậu. Trắng ăn được b7, nhưng bạn đã chuẩn bị sẵn đòn đáp.",
+    "need": "Hãy chặn đường Hậu trắng bằng tốt.",
+    "notes": {
+     "Bxc3": "Rxd7! Mã d7 bị đánh hai lần mà chỉ có Hậu giữ: mất Mã."
+    }
+   },
+   {
+    "good": "Rb8",
+    "threats": [
+     "b7d7"
+    ],
+    "prompt": "Hậu trắng ăn b7, vẫn đánh Mã d7.",
+    "ask": "Phản công vào đâu?",
+    "idea": "Hậu b7 đứng trên cột b. Sau lưng nó là tốt b2 và Vua e2.",
+    "why": "Rb8! đuổi Hậu. Nếu Qxd7 thì Rxb2+ chen vào trước, rồi mới đổi Hậu: bạn lấy lại đủ quân. Máy chấm hòa.",
+    "need": "Hãy đánh Hậu b7 bằng Xe.",
+    "notes": {
+     "Qh4": "Qxd7 và bạn mất Mã không bù."
+    }
+   }
+  ],
+  "end": "Fischer không giữ tốt b7. Ông để Hậu trắng ăn nó rồi dùng chính cột b vừa mở để phản công vào b2.",
+  "take": [
+   "Quân bị ghim: chặn đường quân ghim hoặc đuổi nó.",
+   "Nước chen giữa (ăn kèm chiếu) có thể đảo ngược một loạt đổi quân."
+  ],
+  "fen": "r2q1rk1/pppn1pbp/6p1/4n3/4P3/1QN1BP1B/PP3P1P/3RK2R b K - 1 13",
+  "intro": "Nxf3+ Ke2"
+ },
+ {
+  "id": "f-larsen71",
+  "title": "Hậu bị đánh: ăn có nhịp",
+  "tag": "Larsen – Fischer, Denver 1971",
+  "you": "b",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Nxe4",
+    "reply": "Nxe4",
+    "threats": [
+     "f4e5"
+    ],
+    "prompt": "Tượng f4 vừa đánh Hậu e5 của bạn. Tốt f5 còn dọa fxg6+ mở Vua.",
+    "ask": "Hậu có buộc phải chạy không?",
+    "idea": "Tốt e4 của Trắng bị Mã f6 và Tượng c6 đánh. Ăn nó trước.",
+    "why": "Nxe4! Nếu Bxe5 thì Nxd2 và bạn không mất gì. Trắng phải ăn lại Mã, rồi Hậu bạn thoát bằng cách ăn tiếp.",
+    "need": "Hãy tìm nước ăn buộc Trắng phải đáp.",
+    "notes": {
+     "Qxe4": "Nxe4: bạn mất Hậu lấy Mã."
+    }
+   },
+   {
+    "good": "Qxe4",
+    "reply": "Bd3",
+    "prompt": "Trắng ăn lại Mã. Hậu bạn vẫn bị Tượng f4 đánh.",
+    "ask": "Hậu thoát về đâu mà được thêm quân?",
+    "idea": "Mã e4 đang bị Hậu và Tượng c6 đánh.",
+    "why": "Qxe4 ăn Mã và thoát khỏi Tượng f4. Bạn hơn một tốt.",
+    "need": "Hãy ăn Mã e4 bằng Hậu.",
+    "notes": {
+     "Bxe4": "Bxe5: bạn mất Hậu."
+    }
+   },
+   {
+    "good": "Qd4+",
+    "threats": [
+     "d3e4"
+    ],
+    "prompt": "Tượng d3 đánh Hậu, và fxg6+ vẫn treo đó.",
+    "ask": "Hậu thoát bằng nước nào để Trắng không kịp fxg6+?",
+    "idea": "Một nước chiếu.",
+    "why": "Qd4+ thoát bằng nước chiếu, nên Trắng mất nhịp. Bạn vẫn hơn một tốt và đã qua chỗ nguy hiểm.",
+    "need": "Hãy rút Hậu kèm chiếu.",
+    "notes": {
+     "Qxg2+": "Qxg2 Bxg2 Kxg2: bạn đổi Hậu lấy Hậu nhưng mất thêm Tượng."
+    }
+   }
+  ],
+  "end": "Ba nước liền Hậu bị đánh, ba nước liền Fischer thoát bằng ăn quân hoặc chiếu. Ông thắng trận này 6–0.",
+  "take": [
+   "Quân bị đánh chưa chắc phải chạy: tìm nước ăn hoặc chiếu trước.",
+   "Rút quân kèm chiếu thì đối thủ không kịp ra đòn."
+  ],
+  "fen": "2r2r2/1p1bppbk/p2p1npp/4qP2/1PP1P3/P1N1B3/3QB1PP/4RRK1 b - - 2 18",
+  "intro": "Bc6 Bf4"
+ },
+ {
+  "id": "f-botvinnik62",
+  "title": "Thí Hậu giả để thoát",
+  "tag": "Botvinnik – Fischer, Varna 1962",
+  "you": "b",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Ned7",
+    "reply": "e5",
+    "threats": [
+     "f4e5"
+    ],
+    "prompt": "Gặp nhà vô địch thế giới Botvinnik. Tốt f4 đuổi Mã e5; Hậu c5 và Mã b5 của Trắng đang ép tốt c7.",
+    "ask": "Mã lùi về đâu để đánh trả được?",
+    "idea": "Lùi về ô đánh Hậu c5.",
+    "why": "Ned7 thoát và đánh Hậu c5. Trắng không có thời gian ăn c7.",
+    "need": "Hãy lùi Mã với nhịp đánh Hậu.",
+    "notes": {
+     "Qh4": "fxe5 và bạn mất Mã.",
+     "c6": "fxe5 và bạn mất Mã."
+    }
+   },
+   {
+    "good": "Qxf4",
+    "reply": "Bxf4",
+    "threats": [
+     "e5f6",
+     "d7c5"
+    ],
+    "prompt": "Trắng đẩy e5 đánh Hậu f6. Hai Hậu cùng bị đánh: Hậu bạn bởi tốt e5, Hậu trắng bởi Mã d7.",
+    "ask": "Có nước nào tốt hơn đổi Hậu ngay?",
+    "idea": "Trước khi Mã ăn Hậu c5, Hậu bạn có thể ăn một tốt.",
+    "why": "Qxf4! Hậu ăn tốt rồi mới chịu bị ăn: Bxf4 Nxc5. Hậu đổi Hậu, và bạn lời một tốt.",
+    "need": "Hãy để Hậu ăn một tốt trước khi đổi.",
+    "notes": {
+     "Nxc5": "exf6 Bxf6 Bxc5: Hậu đổi Hậu nhưng bạn mất thêm Mã."
+    }
+   },
+   {
+    "good": "Nxc5",
+    "prompt": "Tượng ăn Hậu của bạn.",
+    "ask": "Lấy lại Hậu.",
+    "idea": "Mã d7 đang đánh Hậu c5.",
+    "why": "Nxc5. Bạn hơn một tốt và mọi sức ép đã tan. Máy chấm cân bằng; Botvinnik phải chật vật mới giữ hòa ván này.",
+    "need": "Hãy ăn Hậu c5."
+   }
+  ],
+  "end": "Khi cả hai Hậu cùng bị đánh, bên nào ăn thêm được một quân trước khi đổi là bên có lời.",
+  "take": [
+   "Hai quân cùng treo: xem quân mình có ăn thêm được gì trước khi bị ăn.",
+   "Lùi quân về ô tạo đe dọa."
+  ],
+  "fen": "r2r2k1/ppp1ppbp/1n1q2p1/1NQPn3/4P3/4BP1P/PP2BP2/3RK2R b K - 2 15",
+  "intro": "Qf6 f4"
+ },
+ {
+  "id": "f-averbakh58",
+  "title": "Đánh vào quân đang đánh mình",
+  "tag": "Averbakh – Fischer, Portorož 1958",
+  "you": "b",
+  "near": 15,
+  "steps": [
+   {
+    "good": "b4",
+    "reply": "gxf6",
+    "threats": [
+     "g5f6",
+     "c3e4",
+     "d2e4"
+    ],
+    "prompt": "Tốt g5 đánh Mã f6, và Tượng e4 của bạn bị hai Mã trắng đánh. Hai quân treo cùng lúc.",
+    "ask": "Thay vì cứu quân, hãy tìm quân Trắng nào đang giữ mọi thứ.",
+    "idea": "Mã c3 vừa đánh Tượng e4 vừa giữ d5. Một tốt của bạn đánh được nó.",
+    "why": "b4! đánh Mã c3. Trắng ăn f6 thì bạn ăn c3: quân đổi quân, và thế trận Trắng vỡ.",
+    "need": "Hãy đánh vào Mã c3.",
+    "notes": {
+     "h5": "gxf6: bạn mất Mã mà không lấy lại được gì."
+    }
+   },
+   {
+    "good": "bxc3",
+    "reply": "Nxe4",
+    "prompt": "Trắng ăn Mã f6.",
+    "ask": "Lấy lại quân ở đâu?",
+    "idea": "Tốt b4 đang đánh Mã c3.",
+    "why": "bxc3 lấy lại Mã. Tốt c3 còn đánh tiếp b2 và d2.",
+    "need": "Hãy ăn Mã c3.",
+    "notes": {
+     "Nxf6": "Ncxe4 và Trắng hơn hẳn một quân."
+    }
+   },
+   {
+    "good": "Rxe4",
+    "prompt": "Mã d2 ăn Tượng e4.",
+    "ask": "Ăn lại Mã, hay ăn b2 trước?",
+    "idea": "Lấy lại quân trước. Tốt c3 không chạy đi đâu.",
+    "why": "Rxe4 lấy lại quân. Nếu fxg7 thì Qxh4 và Vua trắng còn ở giữa bàn. Máy chấm bạn hơn hai điểm.",
+    "need": "Hãy ăn lại Mã e4.",
+    "notes": {
+     "cxb2": "Rb1 rồi Trắng giữ được quân hơn."
+    }
+   }
+  ],
+  "end": "Hai quân treo, Fischer không cứu quân nào. Ông đánh vào quân đang làm việc nhiều nhất của Trắng.",
+  "take": [
+   "Phản công tốt nhất là đánh vào quân đang đánh mình.",
+   "Trong loạt đổi quân, lấy lại quân trước rồi mới ăn tốt."
+  ],
+  "fen": "r2qr1k1/1p1n1pb1/p2p1npp/2pP4/2P1b1PP/2N1B3/PP1NBP2/R2QK1R1 b Q - 0 15",
+  "intro": "b5 g5"
+ },
+ {
+  "id": "f-benko59",
+  "title": "Từ chối đổi Hậu khi đang công",
+  "tag": "Fischer – Benko, Giải Ứng viên 1959",
+  "you": "w",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Nce4",
+    "reply": "Qd4",
+    "threats": [
+     "b4c3",
+     "a5b3"
+    ],
+    "prompt": "Tốt b4 đánh Mã c3, Mã a5 đánh Tượng b3. Nhưng Vua đen hở: cột g mở, tốt f chồng.",
+    "ask": "Mã c3 đi đâu để có nhịp?",
+    "idea": "Nhảy vào giữa bàn, đánh Hậu c5.",
+    "why": "Nce4 đưa Mã về phía Vua đen với nhịp đánh Hậu. Quân bị đuổi thì tiến lên chứ không lùi.",
+    "need": "Hãy đưa Mã c3 tới ô đánh Hậu.",
+    "notes": {
+     "Nh5": "Chậm: Kh8 và Mã c3 vẫn treo."
+    }
+   },
+   {
+    "good": "Qh5",
+    "reply": "Nxb3",
+    "accept": {
+     "Qg4+": "Máy chấm nước này nhỉnh hơn: chiếu trước rồi Hậu sang h4. Cùng một ý: giữ Hậu để tấn công."
+    },
+    "threats": [
+     "d4d1"
+    ],
+    "prompt": "Benko đưa Hậu ra d4, mời đổi Hậu.",
+    "ask": "Đổi hay tránh?",
+    "idea": "Bạn đang tấn công Vua. Hậu là quân tấn công chính.",
+    "why": "Qh5! từ chối đổi và đưa Hậu tới sát Vua đen. Bên tấn công giữ Hậu; bên phòng ngự mới muốn đổi.",
+    "need": "Hãy tránh đổi Hậu và đưa Hậu sang cánh Vua.",
+    "notes": {
+     "Qxd4": "exd4 và cả Mã e4 lẫn Tượng b3 cùng bị đánh: bạn mất quân, hết luôn thế công."
+    }
+   },
+   {
+    "good": "Qh6",
+    "reply": "exf4",
+    "prompt": "Đen ăn Tượng b3.",
+    "ask": "Ăn lại Mã, hay tiếp tục tấn công?",
+    "idea": "Hậu vào h6 thì Mã g3 nhảy h5 là dọa chiếu hết ở g7.",
+    "why": "Qh6! Mỗi nhịp đều quý. Ăn lại b3 cho Đen kịp tổ chức phòng thủ; Hậu vào h6 thì không.",
+    "need": "Hãy đưa Hậu tới sát Vua đen.",
+    "notes": {
+     "axb3": "Ăn lại thì Đen kịp exf4 rồi đưa Hậu về e5 giữ Vua. Lợi thế của bạn biến mất."
+    }
+   },
+   {
+    "good": "Nh5",
+    "reply": "f5",
+    "prompt": "Đen ăn tốt f4.",
+    "ask": "Đưa thêm quân nào vào để dọa chiếu hết?",
+    "idea": "Ô g7: Hậu h6 đã nhìn. Cần thêm một quân nữa.",
+    "why": "Nh5 dọa Qg7 chiếu hết. Đen chỉ còn f5 để Hậu d4 nhìn về g7.",
+    "need": "Hãy tạo đe dọa chiếu hết ở g7."
+   },
+   {
+    "good": "Rad1",
+    "threats": [
+     "d4g7"
+    ],
+    "prompt": "Hậu d4 giờ giữ g7 dọc đường chéo dài.",
+    "ask": "Quân giữ g7 là Hậu d4. Đuổi nó bằng gì?",
+    "idea": "Xe a1 chưa tham chiến. Nó vào trận với nhịp đánh Hậu.",
+    "why": "Rad1! đuổi Hậu khỏi d4. Sau Qe5, Nef6+ Bxf6 Nxf6+ Qxf6 Qxf6 bạn thắng Hậu. Đúng như ván đấu.",
+    "need": "Hãy đưa Xe vào trận với nhịp đánh Hậu."
+   }
+  ],
+  "end": "Mặt kia của quy tắc đổi quân: Benko mời đổi Hậu để phòng ngự, Fischer từ chối vì đang tấn công. Xe cuối cùng vào trận là nước quyết định.",
+  "take": [
+   "Đang tấn công Vua thì đừng đổi Hậu.",
+   "Đừng vội ăn lại nếu có nước tấn công mạnh hơn.",
+   "Tìm quân đang giữ ô then chốt và đuổi nó."
+  ],
+  "fen": "r1b2rk1/p3bppp/4pn2/n1q1p1B1/1p3P2/1BN3N1/PPP3PP/R2Q1R1K w - - 0 15",
+  "intro": "Bxf6 gxf6"
+ },
+ {
+  "id": "f-byrne63",
+  "title": "Mã bị đuổi: tiến chứ không lùi",
+  "tag": "R. Byrne – Fischer, giải Mỹ 1963",
+  "you": "b",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Nd3",
+    "reply": "Qc2",
+    "prompt": "Một ván nổi tiếng. Trắng có lỗ hổng ở d3: không tốt nào giữ ô đó.",
+    "ask": "Đưa quân nào vào d3?",
+    "idea": "Mã e5 nhảy vào, có Tượng a6 đỡ sau lưng.",
+    "why": "Nd3: Mã vào sâu trong phần sân Trắng, được Tượng a6 giữ. Giờ chính bạn là bên có quân ở nửa bàn đối thủ.",
+    "need": "Hãy đưa Mã vào ô yếu d3."
+   },
+   {
+    "good": "Nxf2",
+    "reply": "Kxf2",
+    "threats": [
+     "c2d3"
+    ],
+    "prompt": "Hậu trắng ra c2 đuổi Mã.",
+    "ask": "Lùi Mã, hay có gì mạnh hơn?",
+    "idea": "Tốt f2 chỉ có Vua giữ. Sau Kxf2 Mã f6 có nước chiếu ở g4.",
+    "why": "Nxf2! Mã không lùi mà ăn tốt cạnh Vua. Kxf2 Ng4+ rồi Nxe3: Mã thứ hai chĩa Hậu c2 và Xe d1.",
+    "need": "Hãy tìm nước thí Mã phá tốt che Vua.",
+    "notes": {
+     "Ne5": "Lùi về thì mất hết: Trắng củng cố và lỗ hổng d3 được che."
+    }
+   },
+   {
+    "good": "Ng4+",
+    "prompt": "Vua trắng ăn Mã.",
+    "ask": "Tiếp tục bằng nước chiếu nào?",
+    "idea": "Mã f6 chiếu, rồi ăn tốt e3.",
+    "why": "Ng4+ rồi Nxe3 chĩa Hậu và Xe. Robert Byrne xin thua ở nước 21.",
+    "need": "Hãy chiếu bằng Mã."
+   }
+  ],
+  "end": "Bài cuối là mặt đối xứng của cả phần này: khi quân bạn vào được nửa bàn đối thủ và họ không đuổi kịp, đòn tấn công tự đến.",
+  "take": [
+   "Ô không tốt nào giữ được là chỗ cho Mã.",
+   "Quân bị đuổi có thể tiến lên bằng một nước thí."
+  ],
+  "fen": "r2qr1k1/p4pbp/bpn2np1/3pP3/8/BPN1P1P1/P2QNPBP/R4RK1 b - - 0 13",
+  "intro": "Nxe5 Rfd1"
+ }
+]

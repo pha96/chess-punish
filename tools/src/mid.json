@@ -1,0 +1,1003 @@
+[
+ {
+  "id": "m-vao-tran",
+  "title": "Đưa Hậu và Xe vào trận",
+  "tag": "Ván mẫu: khai cuộc Ý",
+  "you": "w",
+  "near": 15,
+  "intro": "e4 e5 Nf3 Nc6 Bc4 Bc5 Nc3 Nf6 d3 d6 O-O O-O h3 h6 Be3 Bb6",
+  "steps": [
+   {
+    "good": "Qd2",
+    "reply": "Be6",
+    "prompt": "Khai cuộc Ý, hai bên đã ra hết quân nhẹ và nhập thành. Hậu và hai Xe của bạn vẫn ở hàng cuối.",
+    "ask": "Quân nào ra tiếp, và ra tới đâu?",
+    "idea": "Hậu chỉ cần lên một ô: rời hàng cuối để hai Xe nhìn thấy nhau.",
+    "why": "Qd2 nối hai Xe và cùng Tượng e3 nhìn về h6. Hậu rời hàng cuối mà không ra xa tới mức bị đuổi.",
+    "need": "Hãy đưa Hậu rời hàng cuối một cách kín đáo."
+   },
+   {
+    "good": "Bb3",
+    "reply": "Qd7",
+    "prompt": "Tượng đen ra e6, đối mặt Tượng c4 của bạn.",
+    "ask": "Đổi Tượng, hay giữ thế căng?",
+    "idea": "“Ăn là sai”: nếu bạn ăn e6, tốt f7 ăn lại và cột f mở cho Xe đen.",
+    "why": "Bb3 giữ thế căng. Nếu Đen ăn Bxb3 thì axb3 mở cột a cho Xe của bạn. Để đối thủ ăn trước.",
+    "need": "Hãy lùi Tượng về ô được tốt giữ.",
+    "notes": {
+     "Bxe6": "Ăn là sai: fxe6 mở cột f cho Xe đen, và tốt e6 lấy mất ô d5, f5 của quân bạn. Máy chấm Đen nhỉnh hơn một chút."
+    }
+   },
+   {
+    "good": "Rad1",
+    "reply": "Rad8",
+    "prompt": "Đen cũng đưa Hậu lên d7. Giờ tới lượt Xe.",
+    "ask": "Xe nào ra, ra cột nào?",
+    "idea": "Bạn sẽ đẩy d4 để mở trung tâm. Xe nên đứng sẵn sau tốt d.",
+    "why": "Rad1 đặt Xe sau tốt d3. Khi d4 mở trung tâm, Xe đã ở đúng cột.",
+    "need": "Hãy đưa một Xe vào cột trung tâm."
+   },
+   {
+    "good": "Bxb6",
+    "reply": "axb6",
+    "auto": true
+   },
+   {
+    "good": "d4",
+    "prompt": "Trắng vừa đổi Tượng ở b6. Lúc này Xe đen đã rời a8, nên cột a mở chẳng giúp gì Đen: đổi quân đúng lúc. Mọi quân của bạn đã vào vị trí.",
+    "ask": "Mở thế cờ bằng nước nào?",
+    "idea": "Đổi tốt trung tâm thì cột d mở cho Hậu và Xe d1.",
+    "why": "d4 mở trung tâm khi Hậu và Xe đã đứng sẵn trên cột d. Chuẩn bị xong rồi mới mở.",
+    "need": "Hãy đẩy tốt trung tâm để mở cột."
+   }
+  ],
+  "end": "Thứ tự của một kế hoạch trung cuộc đơn giản: Hậu lên một ô, Xe ra cột trung tâm, giữ thế căng, rồi mới đẩy tốt mở thế cờ.",
+  "take": [
+   "Ra hết quân nhẹ rồi thì tới Hậu và Xe.",
+   "Giữ thế căng: để đối thủ ăn trước.",
+   "Đặt Xe sau con tốt mình sắp đẩy."
+  ]
+ },
+ {
+  "id": "m-them-nguoi-giu",
+  "title": "Bị thí quân: thêm người giữ",
+  "tag": "Ván mẫu: khai cuộc Ý",
+  "you": "w",
+  "intro": "e4 e5 Nf3 Nc6 Bc4 Bc5 Nc3 Nf6 d3 d6 O-O O-O h3 h6 Be3 Bb6 Qd2 Be6 Bb3 Qd7 Rad1 Rad8 Bxb6 axb6 d4 exd4 Nxd4 Nxd4 Qxd4 Bxh3",
+  "steps": [
+   {
+    "good": "gxh3",
+    "reply": "Qxh3",
+    "prompt": "Cùng ván. Đen vừa thí Tượng ăn tốt h3 để mở Vua bạn.",
+    "ask": "Nhận quân hay từ chối?",
+    "idea": "Đếm quân tấn công của Đen: chỉ có Hậu và Mã. Bạn có đủ quân để kéo về.",
+    "why": "gxh3: nhận quân. Đòn thí chỉ đúng khi bên tấn công đông hơn bên giữ; ở đây Đen chỉ có hai quân.",
+    "need": "Hãy đếm số quân tấn công rồi quyết định.",
+    "notes": {
+     "f3": "Từ chối thì Đen rút Tượng về và hơn một tốt không mất gì."
+    }
+   },
+   {
+    "good": "Rd3",
+    "reply": "Qh4",
+    "threats": [
+     "f6g4"
+    ],
+    "prompt": "Hậu đen vào h3. Đen dọa Ng4 rồi Qh2 chiếu hết.",
+    "ask": "Thêm một quân giữ cho Vua. Quân nào tới được hàng 3?",
+    "idea": "Xe d1 lên d3 thì nhìn ngang sang tận h3.",
+    "why": "Rd3 đánh Hậu h3 dọc hàng 3, và Xe sẽ sang g3 che Vua. Bên giữ vừa có thêm một người.",
+    "need": "Hãy đưa Xe lên hàng 3.",
+    "notes": {
+     "Qd2": "Qg4+ rồi Hậu đen chiếu qua lại g4, h5: hòa bằng chiếu mãi, bạn mất hết lợi thế hơn quân.",
+     "f3": "Qg3+ Kh1 Qh3+: hòa bằng chiếu mãi.",
+     "e5": "Ng4! và Mã đen vào trận kèm đe dọa chiếu hết ở h2."
+    }
+   },
+   {
+    "good": "Kg2",
+    "reply": "Rfe8",
+    "prompt": "Hậu đen lùi về h4. Xe f1 của bạn đang bị Vua che mất đường.",
+    "ask": "Quân nào của bạn kém hoạt động nhất, và làm sao đưa nó vào?",
+    "idea": "Vua bước lên g2 thì Xe f1 sang được h1.",
+    "why": "Kg2 nhường đường cho Xe f1 sang h1 đuổi Hậu. Quân kém nhất được đưa vào trận trước.",
+    "need": "Hãy mở đường cho Xe f1."
+   },
+   {
+    "good": "Rh1",
+    "reply": "Qg4+",
+    "prompt": "Đường đã mở.",
+    "ask": "Đưa Xe vào.",
+    "idea": "Xe sang cột h, đánh thẳng vào Hậu.",
+    "why": "Rh1 đuổi Hậu và chiếm cột h. Giờ chính Vua đen mới là bên phải lo.",
+    "need": "Hãy đưa Xe sang cột h."
+   },
+   {
+    "good": "Rg3",
+    "prompt": "Hậu đen chiếu ở g4.",
+    "ask": "Chặn chiếu bằng quân nào?",
+    "idea": "Xe d3 đã chờ sẵn trên hàng 3.",
+    "why": "Rg3 chặn chiếu và đuổi Hậu lần nữa. Hai Xe của bạn giờ đứng trên hai cột mở trước Vua đen.",
+    "need": "Hãy chặn bằng Xe."
+   }
+  ],
+  "end": "Đen thí quân với hai quân tấn công. Bạn kéo thêm hai Xe về: bên giữ đông hơn, đòn tấn công tắt, và bạn hơn hẳn một quân.",
+  "take": [
+   "Bên tấn công phải đông hơn bên giữ thì đòn thí mới đúng.",
+   "Bị tấn công: thêm một người giữ, bắt đầu từ quân đang đứng chơi.",
+   "Coi chừng chiếu mãi khi mình đang hơn quân."
+  ]
+ },
+ {
+  "id": "m-ep-buoc",
+  "title": "Hơn quân: mời đổi, rồi tìm nước ép buộc",
+  "tag": "Ván mẫu: khai cuộc Ý",
+  "you": "w",
+  "intro": "e4 e5 Nf3 Nc6 Bc4 Bc5 Nc3 Nf6 d3 d6 O-O O-O h3 h6 Be3 Bb6 Qd2 Be6 Bb3 Qd7 Rad1 Rad8 Bxb6 axb6 d4 exd4 Nxd4 Nxd4 Qxd4 Bxh3 gxh3 Qxh3 Rd3 Qh4 Kg2 Rfe8 Rh1 Qg4+ Rg3 Qf4",
+  "steps": [
+   {
+    "good": "Qe3",
+    "reply": "Qe5",
+    "prompt": "Bạn hơn một quân. Hậu đen f4 là quân tấn công cuối cùng còn ở phần sân của bạn.",
+    "ask": "Làm gì với Hậu f4?",
+    "idea": "Hơn quân thì mời đổi Hậu.",
+    "why": "Qe3 mời đổi Hậu. Đổi xong thì ván cờ chỉ còn là kỹ thuật; Đen tránh đổi thì Hậu bạn nhìn sang h6.",
+    "need": "Hãy đưa Hậu ra đối mặt Hậu f4."
+   },
+   {
+    "good": "Rxg7+",
+    "reply": "Kxg7",
+    "prompt": "Đen tránh đổi. Nhưng Xe g3 và Xe h1 đang nhìn thẳng vào Vua đen, Hậu e3 nhìn h6.",
+    "ask": "Xét các nước ép buộc theo thứ tự: chiếu, ăn quân, đe dọa.",
+    "idea": "Có một nước chiếu bằng cách thí Xe.",
+    "why": "Rxg7+! Kxg7 Qxh6+ Kg8 Qh8 chiếu hết. Nước chiếu luôn được xét trước.",
+    "need": "Hãy xem tất cả các nước chiếu.",
+    "notes": {
+     "Rxh6": "Cũng thắng, nhưng có chiếu hết thì đừng ăn tốt."
+    }
+   },
+   {
+    "good": "Qxh6+",
+    "reply": "Kg8",
+    "prompt": "Vua đen ăn Xe.",
+    "ask": "Chiếu tiếp.",
+    "idea": "Hậu ăn h6 kèm chiếu, Xe h1 đứng sau.",
+    "why": "Qxh6+ và Vua chỉ còn g8.",
+    "need": "Hãy chiếu bằng Hậu."
+   },
+   {
+    "good": "Qh8#",
+    "prompt": "Vua về g8.",
+    "ask": "Chiếu hết.",
+    "idea": "Hậu được Xe h1 đỡ.",
+    "why": "Qh8 chiếu hết: Hậu được Xe h1 giữ.",
+    "need": "Hãy tìm nước chiếu hết."
+   }
+  ],
+  "end": "Nước ép buộc đi theo thứ tự chiếu, ăn quân, đe dọa. Tính hết các nước chiếu trước khi nghĩ tới nước khác.",
+  "take": [
+   "Hơn quân thì mời đổi quân tấn công của đối thủ.",
+   "Luôn xét nước chiếu trước, kể cả nước chiếu thí quân."
+  ]
+ },
+ {
+  "id": "m-marshall09",
+  "title": "Trước kế hoạch: có quân nào treo?",
+  "tag": "Marshall – Capablanca, 1909",
+  "you": "b",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Rb8",
+    "reply": "Bd3",
+    "threats": [
+     "e4a8"
+    ],
+    "prompt": "Capablanca nói nguyên tắc đầu tiên của trung cuộc là đừng để mất quân. Hãy nhìn Hậu trắng e4.",
+    "ask": "Hậu e4 đang đánh quân nào của bạn?",
+    "idea": "Dọc đường chéo dài, Hậu nhìn tới tận a8.",
+    "why": "Rb8 rút Xe khỏi đường chéo. Việc này phải làm trước mọi kế hoạch.",
+    "need": "Hãy tìm quân đang bị Hậu e4 đánh.",
+    "notes": {
+     "Bb7": "Qxb7: Tượng vào đúng đường của Hậu mà không ai giữ.",
+     "cxd4": "Qxa8: bạn mất Xe.",
+     "Nf6": "Qxa8: bạn mất Xe."
+    }
+   },
+   {
+    "good": "Nf6",
+    "reply": "Qf4",
+    "threats": [
+     "e4h7"
+    ],
+    "prompt": "Trắng đưa Tượng về d3: Hậu và Tượng cùng nhắm h7.",
+    "ask": "Chặn chiếu hết ở h7 bằng nước ra quân nào?",
+    "idea": "Mã d7 ra f6 thì giữ h7 và đánh luôn Hậu.",
+    "why": "Nf6 giữ h7 và đuổi Hậu. Phòng ngự bằng một nước ra quân có nhịp.",
+    "need": "Hãy giữ h7 bằng Mã.",
+    "notes": {
+     "Bb7": "Qh7 chiếu hết."
+    }
+   },
+   {
+    "good": "Bb7",
+    "prompt": "Hậu trắng rời đường chéo dài.",
+    "ask": "Giờ quân nào ra?",
+    "idea": "Đường chéo a8–h1 vừa bỏ trống.",
+    "why": "Bb7: giờ mới an toàn. Tượng chiếm đường chéo mà Hậu trắng vừa bỏ. Thế cờ cân bằng, bạn đã ra hết quân.",
+    "need": "Hãy ra Tượng c8."
+   }
+  ],
+  "end": "Cùng nước Bb7 mà hai nước trước thì mất quân hoặc bị chiếu hết. Thứ tự: an toàn trước, ra quân sau.",
+  "take": [
+   "Trước mỗi nước: quân nào của mình đang bị đánh mà không ai giữ?",
+   "Một nước tốt đi sai thời điểm là nước sai."
+  ],
+  "fen": "r1b2rk1/pp1nqpp1/4p2p/2p5/2BP4/2P1PN2/P1Q2PPP/R3R1K1 b - - 0 13",
+  "intro": "b6 Qe4"
+ },
+ {
+  "id": "m-nimzo14",
+  "title": "Đưa Mã tới ô tốt nhất",
+  "tag": "Nimzowitsch – Capablanca, St Petersburg 1914",
+  "you": "b",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Ne5",
+    "reply": "Qe2",
+    "prompt": "Bạn kém một tốt, nhưng có hai cột a, b mở và Tượng g7 nhìn dọc đường chéo dài tới b2.",
+    "ask": "Mã d7 đang đứng chơi. Nó đi đâu?",
+    "idea": "Tìm đường tới c4, nơi Mã cùng Tượng g7 ép b2. Trạm đầu tiên có nhịp.",
+    "why": "Ne5 đưa Mã ra giữa bàn với nhịp đánh Hậu, trên đường tới c4.",
+    "need": "Hãy đưa Mã ra giữa bàn kèm đe dọa."
+   },
+   {
+    "good": "Nc4",
+    "prompt": "Hậu trắng lùi.",
+    "ask": "Trạm tiếp theo của Mã?",
+    "idea": "Từ c4 Mã đánh Tượng d2 và tốt b2.",
+    "why": "Nc4: Mã và Tượng g7 cùng ép tốt b2, Mã còn đánh Tượng d2. Mọi quân Đen nhắm vào cánh Hậu trắng; Capablanca thắng ván này dù kém tốt.",
+    "need": "Hãy đưa Mã tới c4.",
+    "notes": {
+     "d5": "Mở trung tâm lúc này giúp Trắng: b3 và Mã bạn không còn ô c4."
+    }
+   }
+  ],
+  "end": "Kế hoạch không cần phức tạp: tìm quân đứng kém nhất, tìm ô tốt nhất cho nó, rồi đưa nó tới đó bằng các nước có nhịp.",
+  "take": [
+   "Hỏi: quân nào của mình đang làm ít việc nhất?",
+   "Quân hoạt động có thể đáng giá hơn một tốt."
+  ],
+  "fen": "2r1r1k1/2p2pbp/2ppqnp1/8/4P3/2NQ1P2/PPP3PP/R1B2RK1 b - - 0 16",
+  "intro": "Nd7 Bd2"
+ },
+ {
+  "id": "m-yates28",
+  "title": "Mã tiến vào tiền đồn",
+  "tag": "Capablanca – Yates, Bad Kissingen 1928",
+  "you": "w",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Nb6",
+    "reply": "Bf8",
+    "threats": [
+     "b5a4"
+    ],
+    "prompt": "Tốt b5 đuổi Mã a4. Xe bạn đã ở d6, tốt c5 là tốt thông.",
+    "ask": "Mã lùi về b2, hay có ô nào ở phía trước?",
+    "idea": "Ô b6 được tốt c5 đỡ, và không tốt đen nào đuổi được Mã ở đó.",
+    "why": "Nb6! Mã tiến vào tiền đồn có tốt đỡ, từ đó nhảy tiếp vào d5.",
+    "need": "Hãy tìm ô tiến có tốt của bạn giữ.",
+    "notes": {
+     "Nb2": "Bf8! đánh Xe d6 và tốt c5; quân bạn phải lùi hết."
+    }
+   },
+   {
+    "good": "Nd5",
+    "reply": "Rxc5",
+    "threats": [
+     "f8d6"
+    ],
+    "prompt": "Tượng f8 đánh Xe d6.",
+    "ask": "Lùi Xe, hay tạo đe dọa lớn hơn?",
+    "idea": "Mã vào d5 đánh Xe c7 và nhắm f6, ô chĩa Vua với Xe e8.",
+    "why": "Nd5! Mã đánh Xe c7 và dọa Nf6+. Nếu Bxd6 thì Nf6+ thắng lại Xe e8 rồi Hậu ăn Tượng d6.",
+    "need": "Hãy đưa Mã vào giữa bàn kèm hai đe dọa."
+   },
+   {
+    "good": "Nf6+",
+    "prompt": "Đen ăn tốt c5 bằng Xe.",
+    "ask": "Nước chĩa đôi?",
+    "idea": "Mã chiếu ở f6 và đánh Xe e8.",
+    "why": "Nf6+ chĩa Vua và Xe e8. Bạn thắng chất.",
+    "need": "Hãy chiếu bằng Mã."
+   }
+  ],
+  "end": "Mã đi a4–b6–d5–f6: ba nước tiến, nước nào cũng có đe dọa.",
+  "take": [
+   "Quân bị đuổi: xem ô tiến trước khi nghĩ tới ô lùi.",
+   "Tiền đồn là ô có tốt mình đỡ và không tốt địch nào đuổi được."
+  ],
+  "fen": "1q2r1k1/1pr2pbp/p2Rb1p1/2P5/N4P2/1P2QB2/P5PP/2R3K1 w - - 1 24",
+  "intro": "Qd2 b5"
+ },
+ {
+  "id": "m-tylor30",
+  "title": "Hai Mã áp sát Vua",
+  "tag": "Capablanca – Tylor, Hastings 1930",
+  "you": "w",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Nde5",
+    "reply": "fxe4",
+    "prompt": "Đen có tốt chồng cột g; tốt g5 đứng phía trước không ai giữ.",
+    "ask": "Mã d3 tới ô nào?",
+    "idea": "Ô e5: không tốt đen nào đuổi được, và từ đó Mã đánh Tượng g6.",
+    "why": "Nde5: Mã vào tiền đồn, đánh Tượng g6. Tốt g5 giờ bị Hậu e3 và Mã f3 đánh.",
+    "need": "Hãy đưa Mã vào ô e5."
+   },
+   {
+    "good": "Nxg5",
+    "reply": "c5",
+    "threats": [
+     "e4f3"
+    ],
+    "prompt": "Đen ăn e4, tốt đó đánh Mã f3.",
+    "ask": "Mã f3 thoát bằng nước nào có lợi nhất?",
+    "idea": "Ăn tốt g5 đang treo.",
+    "why": "Nxg5: Mã thoát bằng cách ăn tốt. Hai Mã đứng ở e5 và g5 sát Vua đen, cột h mở cho Xe h1.",
+    "need": "Hãy rút Mã kèm ăn tốt."
+   },
+   {
+    "good": "Qf4",
+    "prompt": "Đen phản công c5.",
+    "ask": "Đưa thêm quân nào tới gần Vua đen?",
+    "idea": "Hậu sang cột f, đứng sau Mã e5.",
+    "why": "Qf4 dọa Nxg6: sau cxd4 Nxg6 Qxf4 Nxf4 bạn hơn một quân. Hậu còn giữ chắc Mã e5.",
+    "need": "Hãy đưa Hậu sang cột f."
+   }
+  ],
+  "end": "Tiền đồn cho Mã, rồi Hậu đến sau lưng. Khi ba quân đứng cạnh Vua đối thủ, đòn chiến thuật tự xuất hiện.",
+  "take": [
+   "Tốt chồng để lại ô yếu phía trước nó.",
+   "Dồn quân tới gần Vua địch trước khi tìm đòn."
+  ],
+  "fen": "3rrnk1/pp4p1/2pqppb1/6p1/P2PP1P1/3NQN1P/1P3PK1/2R4R w - - 9 28",
+  "intro": "Rcd1 f5"
+ },
+ {
+  "id": "m-golmayo29",
+  "title": "Mã chặn cột mở",
+  "tag": "Capablanca – Golmayo, Barcelona 1929",
+  "you": "w",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Ne5",
+    "reply": "Nxe5",
+    "threats": [
+     "e7e3"
+    ],
+    "prompt": "Đen dồn hai Xe trên cột e, nhắm tốt e3.",
+    "ask": "Giữ tốt e3 thế nào cho chủ động?",
+    "idea": "Chặn cột e ở phía trước tốt, bằng một quân đứng ở ô không tốt nào đuổi được.",
+    "why": "Ne5 chặn cột e. Hai Xe đen dồn đôi mà không còn gì để ăn.",
+    "need": "Hãy đặt Mã chắn trên cột e.",
+    "notes": {
+     "b5": "Rxe3: Đen ăn tốt và hai Xe tràn vào."
+    }
+   },
+   {
+    "good": "dxe5",
+    "accept": {
+     "fxe5": "Cũng tốt; máy chấm gần bằng. Capablanca chọn dxe5 để lấy ô d4 cho Hậu."
+    },
+    "prompt": "Đen đổi Mã.",
+    "ask": "Ăn lại bằng tốt nào?",
+    "idea": "Ăn bằng tốt d thì ô d4 trống cho Hậu và tốt e5 thành tốt thông có tốt f4 đỡ.",
+    "why": "dxe5: tốt thông được đỡ ở e5, ô d4 cho Hậu. Cột e vẫn đóng với Xe đen.",
+    "need": "Hãy ăn lại bằng tốt.",
+    "notes": {
+     "e4": "Nc4 và Mã đen thoát, bạn mất quân."
+    }
+   }
+  ],
+  "end": "Xe cần cột mở. Đóng cột lại bằng một quân nhẹ được tốt đỡ là cách phòng ngự gọn nhất.",
+  "take": [
+   "Chặn cột mở bằng Mã có tốt đỡ.",
+   "Khi ăn lại bằng tốt, nghĩ xem ô nào sẽ trống ra cho quân mình."
+  ],
+  "fen": "4r1k1/1p1nr2p/1qp1b1p1/3p1p2/1p1P1P2/P1QNP2P/5RPK/1BR5 w - - 0 34",
+  "intro": "axb4 Bf7"
+ },
+ {
+  "id": "m-tartakower28",
+  "title": "Cột mở quan trọng hơn một tốt",
+  "tag": "Capablanca – Tartakower, Bad Kissingen 1928",
+  "you": "w",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Rad1",
+    "reply": "Bxb2",
+    "threats": [
+     "f6b2"
+    ],
+    "prompt": "Bạn hơn hai tốt. Tượng đen f6 đang đánh tốt b2; cột d là cột mở duy nhất.",
+    "ask": "Giữ tốt b2, hay tranh cột d?",
+    "idea": "Nếu Đen ăn b2, bạn đổi Xe trên cột d rồi Tượng ăn h7.",
+    "why": "Rad1 tranh cột mở. Nếu Bxb2 thì Rxd8 Rxd8 Bxh7: bạn lấy lại tốt và có ba tốt liền nhau ở cánh Vua.",
+    "need": "Hãy đưa Xe vào cột mở."
+   },
+   {
+    "good": "Rxd8",
+    "reply": "Rxd8",
+    "prompt": "Đen ăn tốt b2.",
+    "ask": "Đổi Xe trước hay ăn h7 trước?",
+    "idea": "Tốt h7 đang được Xe h8 giữ. Đổi Xe d8 thì Xe h8 phải rời đi.",
+    "why": "Rxd8 kéo Xe h8 khỏi việc giữ h7.",
+    "need": "Hãy đổi Xe trên cột d."
+   },
+   {
+    "good": "Bxh7",
+    "prompt": "Xe h8 đã sang d8.",
+    "ask": "Lấy lại tốt.",
+    "idea": "Tốt h7 hết người giữ.",
+    "why": "Bxh7: bạn có ba tốt thông liền nhau ở cánh Vua. Capablanca luôn nhắm tới một tàn cuộc dễ thắng.",
+    "need": "Hãy ăn tốt h7."
+   }
+  ],
+  "end": "Capablanca chơi trung cuộc với tàn cuộc trong đầu: đổi một tốt biên lấy cột mở và ba tốt thông.",
+  "take": [
+   "Xe phải chiếm cột mở, kể cả khi tốn một tốt.",
+   "Khi hơn quân, đổi quân để tới tàn cuộc đơn giản."
+  ],
+  "fen": "2kr3r/pp5p/2p2b2/5b2/2P3B1/8/PP3PPP/R4RK1 w - - 0 19",
+  "intro": "Bxf5+ Kc7"
+ },
+ {
+  "id": "m-schroeder16",
+  "title": "Quân bị ghim: dồn thêm quân vào",
+  "tag": "Capablanca – Schroeder, New York 1916",
+  "you": "w",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Rhc1",
+    "reply": "Kb6",
+    "threats": [
+     "c4c5",
+     "g5c5"
+    ],
+    "prompt": "Vua đen đứng ở c6, ngay sau Tượng c5. Tượng đó bị Xe c4 ghim và Hậu g5 cũng đang đánh nó.",
+    "ask": "Quân nào của bạn chưa làm gì?",
+    "idea": "Xe h1. Đưa nó vào cột c.",
+    "why": "Rhc1: quân bị ghim thì dồn thêm quân vào đánh. Xe cuối cùng vào trận đúng chỗ đó.",
+    "need": "Hãy đưa Xe h1 vào cột c."
+   },
+   {
+    "good": "h4",
+    "reply": "f5",
+    "prompt": "Vua đen lùi về b6 giữ Tượng. Mọi quân Đen đang bị trói vào việc giữ c5.",
+    "ask": "Đối thủ không đi được gì. Bạn cải thiện gì?",
+    "idea": "Bạn có tốt thông cột h. Không quân đen nào rảnh để chặn nó.",
+    "why": "h4! Khi đối thủ bị trói, đừng vội: đẩy tốt thông. Đen không có quân nào rảnh để chặn.",
+    "need": "Hãy đẩy tốt thông."
+   },
+   {
+    "good": "Qg7",
+    "prompt": "Đen đẩy f5 đuổi Hậu.",
+    "ask": "Hậu đi đâu?",
+    "idea": "Vào hàng 7, sau lưng quân Đen.",
+    "why": "Qg7: Hậu vào hàng 7, sắp sang d7 đánh cả hai Xe. Tượng c5 vẫn bị ghim, tốt h vẫn chạy.",
+    "need": "Hãy đưa Hậu vào hàng 7."
+   }
+  ],
+  "end": "Một thế ghim trói cả đội hình Đen. Capablanca không vội ăn: ông thêm quân, đẩy tốt thông, rồi đưa Hậu vào sau lưng.",
+  "take": [
+   "Quân bị ghim là mục tiêu: dồn thêm quân vào.",
+   "Đối thủ bị trói thì cải thiện thế cờ từng nước."
+  ],
+  "fen": "2r1r3/5p2/p2kp3/q1b3Q1/Pp6/1P2P3/4KPPP/2R4R w - - 3 25",
+  "intro": "Rc4 Kc6"
+ },
+ {
+  "id": "m-marshall09b",
+  "title": "Giữ thế căng, đánh quân không ai giữ",
+  "tag": "Capablanca – Marshall, 1909",
+  "you": "w",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Bf4",
+    "reply": "Nfd7",
+    "prompt": "Tượng g5 của bạn đang ghì Mã f6. Mã đen e5 đứng giữa bàn nhưng không quân nào giữ nó.",
+    "ask": "Đổi ở f6, hay đánh vào quân không ai giữ?",
+    "idea": "“Ăn là sai”: Bxf6 chỉ giúp Tượng d8 ra quân. Mã e5 mới là mục tiêu.",
+    "why": "Bf4 đánh Mã e5 không ai giữ. Mã f6 phải lùi về đỡ, và tốt e4 của Đen mất người bảo vệ.",
+    "need": "Hãy đánh vào Mã e5.",
+    "notes": {
+     "Bxf6": "Ăn là sai: Bxf6 và Tượng đen đánh thẳng Mã h4, quân không ai giữ. Bạn mất một quân.",
+     "Rxd8": "Rxd8: bạn đổi Xe lấy Tượng, lỗ chất."
+    }
+   },
+   {
+    "good": "Bxd7",
+    "reply": "Nxd7",
+    "threats": [
+     "d8h4"
+    ],
+    "prompt": "Mã lùi về d7. Giờ Tượng d8 đánh Mã h4, và Đen dọa b5 đuổi Tượng a4.",
+    "ask": "Lần này ăn có đúng không?",
+    "idea": "Tượng a4 sắp bị đuổi. Đổi nó lấy Mã thì bạn rảnh một nhịp để cứu Mã h4.",
+    "why": "Bxd7: lần này ăn là đúng, vì nó gỡ được hai đe dọa cùng lúc. Sau Nxd7 bạn kịp giữ Mã h4.",
+    "need": "Hãy đổi Tượng a4."
+   },
+   {
+    "good": "Bg3",
+    "prompt": "Đen ăn lại. Mã h4 vẫn bị Tượng d8 đánh.",
+    "ask": "Giữ Mã h4 bằng quân nào?",
+    "idea": "Tượng f4 lùi một ô là giữ được Mã.",
+    "why": "Bg3 giữ Mã h4. Tốt e4 của Đen giờ yếu và Xe d1 nhìn thẳng Mã d7. Máy chấm bạn hơn hơn một điểm.",
+    "need": "Hãy giữ Mã h4."
+   }
+  ],
+  "end": "Ăn hay không ăn tùy vào câu hỏi: nước ăn này giúp ai? Bxf6 giúp Đen; Bxd7 gỡ rối cho bạn.",
+  "take": [
+   "Quân không ai giữ là mục tiêu số một.",
+   "Ăn là đúng khi nó gỡ được đe dọa cho mình."
+  ],
+  "fen": "r1bb1rk1/1pp3pp/p4n2/1B2nPB1/4p2N/2N4P/PPP2PP1/2KR3R w - - 0 13",
+  "intro": "Ba4 c5"
+ },
+ {
+  "id": "m-gilg29",
+  "title": "Đổi Mã lấy Tượng, rồi mở đường chéo",
+  "tag": "Capablanca – Gilg, Karlsbad 1929",
+  "you": "w",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Nxb8",
+    "reply": "Rxb8",
+    "prompt": "Mã d7 của bạn đã vào sâu và đang bị đánh. Nó ăn được Tượng b8 hoặc Mã f6.",
+    "ask": "Đổi lấy quân nào?",
+    "idea": "Capablanca khuyên: giữ Tượng của mình, đổi Mã lấy Tượng của đối thủ.",
+    "why": "Nxb8 lấy Tượng. Tượng g3 của bạn hết đối thủ trên đường chéo b8–h2.",
+    "need": "Hãy đổi Mã lấy Tượng.",
+    "notes": {
+     "Nxf6+": "Đổi lấy Mã thì Tượng b8 còn sống: Bxg3 phá cánh Vua của bạn."
+    }
+   },
+   {
+    "good": "f5",
+    "prompt": "Xe đen ăn lại, đứng ở b8, đúng trên đường chéo của Tượng g3. Tốt f4 đang che đường đó.",
+    "ask": "Nước tốt nào mở đường cho Tượng g3?",
+    "idea": "Tốt f tiến lên: mở đường chéo, và đánh vào e6.",
+    "why": "f5! Tốt tiến mở đường chéo cho Tượng g3 đánh Xe b8, đồng thời đánh e6 trước mặt Xe e1.",
+    "need": "Hãy đẩy tốt f."
+   }
+  ],
+  "end": "Đổi quân đúng rồi mới đột phá: Tượng g3 không còn đối thủ nên nước f5 mạnh gấp đôi.",
+  "take": [
+   "Có lựa chọn thì đổi Mã lấy Tượng.",
+   "Một nước tốt tiến có thể mở đường cho quân đứng sau nó."
+  ],
+  "fen": "1br2qk1/1b3pp1/1p2pn1p/p2nN3/3P1P2/P2Q2B1/1P1N2PP/1B2R1K1 w - - 1 24",
+  "intro": "Nd7 Qe8"
+ },
+ {
+  "id": "m-marshall28",
+  "title": "Loại quân giữ",
+  "tag": "Marshall – Capablanca, Berlin 1928",
+  "you": "b",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Nxd3",
+    "reply": "Rxd3",
+    "threats": [
+     "b7e4",
+     "e8e4"
+    ],
+    "prompt": "Tượng b7 và Xe e8 của bạn cùng nhắm tốt e4. Chỉ có Tượng d3 giữ nó.",
+    "ask": "Làm sao thắng tốt e4?",
+    "idea": "Đổi Mã lấy quân đang giữ.",
+    "why": "Nxd3! đổi Mã lấy Tượng vì đó là quân duy nhất giữ e4. Sau Rxd3 tốt e4 rơi.",
+    "need": "Hãy ăn quân đang giữ tốt e4."
+   },
+   {
+    "good": "Rxe4",
+    "reply": "Rxe4",
+    "accept": {
+     "Bxe4": "Cũng thắng tốt; máy chấm hơi thấp hơn."
+    },
+    "prompt": "Quân giữ đã mất.",
+    "ask": "Ăn tốt e4.",
+    "idea": "Ăn bằng Xe để mời đổi Xe.",
+    "why": "Rxe4 thắng tốt và mời đổi Xe. Hơn tốt thì đổi bớt quân.",
+    "need": "Hãy ăn tốt e4."
+   },
+   {
+    "good": "Bxe4",
+    "prompt": "Trắng đổi Xe.",
+    "ask": "Ăn lại.",
+    "idea": "Tượng b7 ăn lại và đánh luôn Xe d3.",
+    "why": "Bxe4 ăn lại với nhịp đánh Xe d3. Bạn hơn một tốt giữa bàn và Tượng chiếm đường chéo dài.",
+    "need": "Hãy ăn lại bằng Tượng."
+   }
+  ],
+  "end": "Đếm quân đánh và quân giữ ở e4: hai đánh, một giữ. Loại quân giữ đi là xong.",
+  "take": [
+   "Mục tiêu được giữ bởi một quân: đổi quân đó.",
+   "Hơn tốt thì mời đổi quân."
+  ],
+  "fen": "4rrk1/pb1n1pp1/1p5p/2p3q1/2P1PR1N/2RB1Q2/PP4PP/6K1 b - - 2 20",
+  "intro": "Ne5 Qf2"
+ },
+ {
+  "id": "m-flohr38",
+  "title": "Đổi Hậu để gỡ thế bí",
+  "tag": "Capablanca – Flohr, AVRO 1938",
+  "you": "w",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Qb4",
+    "reply": "Qxb4",
+    "threats": [
+     "c3b3",
+     "a5e1"
+    ],
+    "prompt": "Xe đen c3 đánh Hậu b3. Nếu Xe rời c3, Hậu a5 chiếu mở Vua bạn. Tượng a6 cũng đang treo.",
+    "ask": "Hậu đi đâu để hết chiếu mở?",
+    "idea": "Đặt Hậu vào đường chéo a5–e1, đối mặt Hậu đen.",
+    "why": "Qb4! Hậu thoát khỏi Xe bằng cách mời đổi Hậu và chắn luôn đường chéo. Hết Hậu đen thì hết chiếu mở.",
+    "need": "Hãy đưa Hậu ra chắn đường chéo a5–e1.",
+    "notes": {
+     "O-O": "Rxb3: bạn mất Hậu.",
+     "Qxb7": "Rb3+ chiếu mở: bạn mất Hậu."
+    }
+   },
+   {
+    "good": "Rxb4",
+    "prompt": "Đen đổi Hậu.",
+    "ask": "Ăn lại.",
+    "idea": "Xe b1 ăn lại.",
+    "why": "Rxb4. Bạn còn kém một chút nhưng Vua đã an toàn; Capablanca giữ hòa ván này.",
+    "need": "Hãy ăn lại Hậu.",
+    "notes": {
+     "O-O": "Qxb1: bạn mất Xe."
+    }
+   }
+  ],
+  "end": "Khi nguy hiểm đến từ một quân cụ thể, đổi được quân đó là giải quyết xong vấn đề.",
+  "take": [
+   "Bị chiếu mở đe dọa: chắn đường quân đứng sau.",
+   "Đổi Hậu là cách phòng ngự, không phải dấu hiệu yếu thế."
+  ],
+  "fen": "r5k1/pp1bppbp/n5p1/q1rP4/3N1B2/1QN1P3/P4PPP/1R2KB1R w K - 2 16",
+  "intro": "Bxa6 Rxc3"
+ },
+ {
+  "id": "m-czerniak39",
+  "title": "Đánh vào trung tâm thiếu quân đỡ",
+  "tag": "Czerniak – Capablanca, Buenos Aires 1939",
+  "you": "b",
+  "near": 15,
+  "steps": [
+   {
+    "good": "e5",
+    "reply": "dxe5",
+    "prompt": "Trắng có ba tốt giữa bàn, nhưng Vua chưa nhập thành và quân cánh Vua chưa ra.",
+    "ask": "Trung tâm to mà thiếu quân đỡ thì đánh vào đâu?",
+    "idea": "Đẩy tốt e đánh d4. Nếu Trắng ăn, Mã f6 có ô g4 để lấy lại.",
+    "why": "e5! đánh vào trung tâm khi Vua trắng còn ở e1. Sau dxe5 Ng4 Mã lấy lại tốt và đứng giữa bàn.",
+    "need": "Hãy đẩy tốt đánh vào d4.",
+    "notes": {
+     "Nbd7": "Ra quân bình thường, nhưng cho Trắng một nhịp để củng cố trung tâm. Đột phá phải đúng lúc."
+    }
+   },
+   {
+    "good": "Ng4",
+    "reply": "Be2",
+    "threats": [
+     "e5f6"
+    ],
+    "prompt": "Trắng ăn e5, tốt đó đánh Mã f6.",
+    "ask": "Mã đi đâu để lấy lại tốt?",
+    "idea": "Từ g4 Mã đánh tốt e5.",
+    "why": "Ng4 đánh tốt e5. Bạn lấy lại tốt ở nước sau và Mã sẽ đứng giữa bàn.",
+    "need": "Hãy đưa Mã tới ô đánh tốt e5.",
+    "notes": {
+     "Qxe5": "Qxb7! và Xe a8 mất."
+    }
+   },
+   {
+    "good": "Nxe5",
+    "prompt": "Trắng ra Tượng e2.",
+    "ask": "Lấy lại tốt.",
+    "idea": "Mã ăn e5 và đứng trước tốt e4 cô lập.",
+    "why": "Nxe5: Mã đứng ở ô không tốt nào đuổi được, ngay trước tốt e4 cô lập. Trung tâm Trắng thành điểm yếu.",
+    "need": "Hãy ăn tốt e5."
+   }
+  ],
+  "end": "Trung tâm tốt chỉ mạnh khi có quân đứng sau. Capablanca đánh vào nó trước khi Trắng kịp ra quân.",
+  "take": [
+   "Đối thủ chậm ra quân: mở thế cờ ngay.",
+   "Ô phía trước tốt cô lập là chỗ cho Mã."
+  ],
+  "fen": "rn2kb1r/ppq2ppp/2p1pnb1/3p4/2PPP3/1QN2P2/PP1N2PP/R1B1KB1R b KQkq - 0 9",
+  "intro": "dxe4 fxe4"
+ },
+ {
+  "id": "m-balla28",
+  "title": "Đột phá khi Vua địch chưa nhập thành",
+  "tag": "Capablanca – Balla, Budapest 1928",
+  "you": "w",
+  "near": 15,
+  "steps": [
+   {
+    "good": "c5",
+    "reply": "e5",
+    "prompt": "Đen chưa nhập thành. Tốt d6 bị Mã b5 và Tượng f4 nhắm; Tượng e7 và Hậu b8 giữ nó.",
+    "ask": "Thêm một quân đánh vào d6. Quân nào?",
+    "idea": "Tốt c tiến lên đánh cả d6 lẫn b6.",
+    "why": "c5! thêm tốt đánh vào d6. Ba đánh, hai giữ: thế cờ Đen vỡ trước khi Vua kịp nhập thành.",
+    "need": "Hãy đẩy tốt đánh vào d6.",
+    "notes": {
+     "O-O": "Nước tốt thông thường, nhưng cho Đen đúng một nhịp để a6 đuổi Mã b5. Cơ hội qua mất."
+    }
+   },
+   {
+    "good": "cxd6",
+    "reply": "Bxd6",
+    "threats": [
+     "e5f4"
+    ],
+    "prompt": "Đen đẩy e5 đánh Tượng f4.",
+    "ask": "Cứu Tượng, hay ăn trước?",
+    "idea": "Tốt c5 ăn d6 sẽ đánh Tượng e7. Đe dọa của bạn đi trước.",
+    "why": "cxd6 ăn tốt kèm đánh Tượng e7. Đen phải ăn lại, chưa kịp ăn Tượng f4.",
+    "need": "Hãy ăn tốt d6."
+   },
+   {
+    "good": "Rd1",
+    "reply": "O-O",
+    "threats": [
+     "e5f4"
+    ],
+    "prompt": "Tượng f4 vẫn bị tốt e5 đánh. Tượng d6 của Đen bị Mã b5 đánh.",
+    "ask": "Đưa thêm quân nào vào?",
+    "idea": "Xe a1 vào cột d, sau đó Tượng d6 bị đánh hai lần.",
+    "why": "Rd1 thêm Xe đánh Tượng d6. Nếu exf4 thì Nxd6+ thắng lại ngay với lãi.",
+    "need": "Hãy đưa Xe vào cột d.",
+    "notes": {
+     "Nxd6+": "Ăn vội: Qxd6 và Đen kịp nhập thành. Đưa thêm quân vào trước rồi mới ăn."
+    }
+   },
+   {
+    "good": "Nxd6",
+    "prompt": "Đen nhập thành.",
+    "ask": "Giờ thì ăn.",
+    "idea": "Mã ăn Tượng d6 và từ đó đánh Tượng b7.",
+    "why": "Nxd6: sau exf4 Nh4! Tượng b7 bị đánh hai lần, và Capablanca thắng quân vài nước sau.",
+    "need": "Hãy ăn Tượng d6."
+   }
+  ],
+  "end": "Đếm quân đánh và quân giữ ở một điểm. Khi bạn thêm được người đánh mà đối thủ không thêm được người giữ, điểm đó sụp.",
+  "take": [
+   "Vua địch chưa nhập thành: mở thế cờ bằng tốt.",
+   "Đưa thêm quân vào rồi mới ăn."
+  ],
+  "fen": "r3k2r/pbq1bppp/1pnppn2/8/1PP2B2/P1N2NP1/2Q1PPBP/R3K2R w KQkq - 0 12",
+  "intro": "Nb5 Qb8"
+ },
+ {
+  "id": "m-sergeant29",
+  "title": "Thí tốt mở đường cho Hậu",
+  "tag": "Capablanca – Sergeant, Ramsgate 1929",
+  "you": "w",
+  "near": 15,
+  "steps": [
+   {
+    "good": "e4",
+    "reply": "fxe4",
+    "prompt": "Vua đen h8 không có tốt h che. Hậu bạn ở a3, xa trận địa, nhưng hàng 3 gần như trống.",
+    "ask": "Nước tốt nào mở hàng 3 và cột e?",
+    "idea": "Tốt e3 tiến lên: nếu Đen ăn, Hậu a3 nhìn ngang sang h3.",
+    "why": "e4! thí tốt mở hàng 3 cho Hậu sang h3 và mở cột e cho Xe. Vua đen không có tốt che ở cột h.",
+    "need": "Hãy đẩy tốt e."
+   },
+   {
+    "good": "Ng5",
+    "reply": "Nf6",
+    "threats": [
+     "e4f3"
+    ],
+    "prompt": "Đen ăn tốt, đánh Mã f3.",
+    "ask": "Mã đi đâu?",
+    "idea": "Tới sát Vua đen, đánh e6, và mở hàng 3.",
+    "why": "Ng5: Mã tới sát Vua, đánh tốt e6, và hàng 3 trống hẳn cho Qh3+.",
+    "need": "Hãy đưa Mã tới gần Vua đen."
+   },
+   {
+    "good": "Qh3+",
+    "prompt": "Đen đưa Mã về f6 giữ Vua.",
+    "ask": "Hậu sang cánh Vua.",
+    "idea": "Hậu đi ngang hàng 3 tới h3 kèm chiếu.",
+    "why": "Qh3+ rồi ăn lại e4. Hậu từ a3 sang h3 trong một nước; bạn lấy lại tốt với thế công mạnh.",
+    "need": "Hãy chiếu bằng Hậu."
+   }
+  ],
+  "end": "Một tốt đổi lấy hai đường mở: hàng 3 cho Hậu và cột e cho Xe.",
+  "take": [
+   "Hậu đứng xa trận địa: tìm đường ngang đưa nó sang.",
+   "Thí tốt để mở đường là món đầu tư, không phải mất mát."
+  ],
+  "fen": "2rq1r1k/p2n2p1/1p2p3/3b1p2/2pP4/Q3PN2/PP1N1PPP/2RR2K1 w - - 0 19",
+  "intro": "Re1 Qc7"
+ },
+ {
+  "id": "m-vidmar22",
+  "title": "Quân treo thoát bằng nước chiếu",
+  "tag": "Capablanca – Vidmar, London 1922",
+  "you": "w",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Bh7+",
+    "reply": "Kxh7",
+    "threats": [
+     "b2c2"
+    ],
+    "prompt": "Hậu đen đánh Tượng c2. Sau Tượng là Xe c1, đối mặt Xe c8.",
+    "ask": "Tượng rút đi đâu để mở cột c có lợi?",
+    "idea": "Rút kèm chiếu thì Đen không có nhịp nào để giữ Xe c8.",
+    "why": "Bh7+! Tượng treo thoát bằng nước chiếu và mở cột c: Kxh7 Rxc8 Rxc8 Qxc8, bạn hơn chất.",
+    "need": "Hãy rút Tượng kèm chiếu.",
+    "notes": {
+     "Qxd7": "Rxc2: quân đổi quân, thế cờ hòa."
+    }
+   },
+   {
+    "good": "Rxc8",
+    "reply": "Rxc8",
+    "prompt": "Vua ăn Tượng. Cột c đã mở.",
+    "ask": "Ăn Xe c8 bằng Xe hay bằng Hậu?",
+    "idea": "Ăn bằng Xe trước, Hậu ăn lại sau.",
+    "why": "Rxc8 rồi Qxc8: bạn được hai Xe đổi lấy Xe và Tượng.",
+    "need": "Hãy ăn bằng Xe.",
+    "notes": {
+     "Qxc8": "Rxc8 Rxc8: bạn mất Hậu lấy hai Xe, mà Tượng đã thí rồi."
+    }
+   },
+   {
+    "good": "Qxc8",
+    "prompt": "Đen ăn lại.",
+    "ask": "Lấy Xe.",
+    "idea": "Hậu b7 ăn c8.",
+    "why": "Qxc8: bạn hơn chất và Hậu vẫn đánh Mã d7.",
+    "need": "Hãy ăn Xe c8."
+   }
+  ],
+  "end": "Nước chiếu không cho đối thủ thời gian. Dùng nó để vừa cứu quân vừa mở đường.",
+  "take": [
+   "Quân bị đánh: xem nó có rút được kèm chiếu không.",
+   "Trước khi đổi liên hoàn, tính xem ăn bằng quân nào trước."
+  ],
+  "fen": "2r2rk1/p1QN1pp1/1p2pn1p/3p4/P2P4/4P2P/1qB2PP1/2R2RK1 w - - 1 21",
+  "intro": "Qb7 Nxd7"
+ },
+ {
+  "id": "m-tennenwurzel11",
+  "title": "Đủ quân rồi thì thí",
+  "tag": "Capablanca – Tennenwurzel, New York 1911",
+  "you": "w",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Nxf7",
+    "reply": "Kxf7",
+    "prompt": "Đếm quân Trắng nhắm vào cánh Vua đen: Hậu h3, hai Tượng, hai Mã, hai Xe. Bên giữ ít hơn hẳn.",
+    "ask": "Đã tới lúc mở Vua đen. Bằng nước thí nào?",
+    "idea": "Ô f7 chỉ có Vua giữ.",
+    "why": "Nxf7! Bên tấn công đông hơn bên giữ thì thí quân mở Vua là đúng. Sau Kxf7 Mã e4 mất quân che.",
+    "need": "Hãy thí Mã vào f7."
+   },
+   {
+    "good": "Rxe4",
+    "reply": "Bc8",
+    "prompt": "Vua đen ra f7. Mã e4 là quân che chính của Đen.",
+    "ask": "Dọn Mã e4 bằng quân nào?",
+    "idea": "Thí thêm chất: nếu tốt d5 ăn lại thì Tượng d3 chiếu ở c4.",
+    "why": "Rxe4! Nếu dxe4 thì Bc4+ và Vua không còn chỗ trốn. Đen không dám ăn.",
+    "need": "Hãy ăn Mã e4."
+   },
+   {
+    "good": "Rxe7+",
+    "threats": [
+     "c8h3"
+    ],
+    "prompt": "Tượng c8 đánh Hậu h3.",
+    "ask": "Cứu Hậu, hay có nước chiếu?",
+    "idea": "Xe ăn Tượng e7 kèm chiếu. Quân nào ăn lại cũng bị Tượng g5 đánh.",
+    "why": "Rxe7+! Chiếu đi trước. Qxe7 thì f5! chắn Tượng c8 và Tượng g5 đánh Hậu; Rxe7 thì Qh4 và Xe e7 bị ghim. Bạn hơn quân với thế công thắng.",
+    "need": "Hãy tìm nước chiếu ăn quân."
+   }
+  ],
+  "end": "Ba nước thí liền, nhưng không phải liều: Capablanca đã đưa đủ bảy quân tới trước khi thí quân đầu tiên.",
+  "take": [
+   "Đếm quân tấn công và quân giữ trước khi thí.",
+   "Hậu bị đánh vẫn có thể đáp bằng nước chiếu."
+  ],
+  "fen": "r2qrnk1/1b2bppp/pp3n2/2ppN1B1/3P1P2/2PB3Q/PP1N2PP/4RRK1 w - - 4 16",
+  "intro": "Ndf3 Ne4"
+ },
+ {
+  "id": "m-steiner33",
+  "title": "Xe cuối cùng vào trận",
+  "tag": "Capablanca – Steiner, Los Angeles 1933",
+  "you": "w",
+  "near": 15,
+  "steps": [
+   {
+    "good": "Rf1+",
+    "reply": "Nf5",
+    "prompt": "Bạn đã thí một quân; Vua đen đứng ở f6 giữa bàn. Hậu và Mã đã tới, còn Xe a1 chưa đi nước nào.",
+    "ask": "Đưa quân cuối cùng vào trận.",
+    "idea": "Cột f mở, Vua đen đứng ngay trên đó.",
+    "why": "Rf1+: Xe vào trận bằng một nước chiếu. Mọi nước khác chỉ hòa.",
+    "need": "Hãy đưa Xe a1 vào cột f."
+   },
+   {
+    "good": "Nxf5",
+    "reply": "exf5",
+    "accept": {
+     "exf5": "Máy thích nước này hơn một chút; cả hai đều thắng."
+    },
+    "prompt": "Mã đen chắn ở f5.",
+    "ask": "Phá lớp chắn.",
+    "idea": "Ăn Mã f5.",
+    "why": "Nxf5: ăn quân chắn. Sau exf5 Xe f1 nhìn thẳng f5.",
+    "need": "Hãy ăn Mã f5."
+   },
+   {
+    "good": "Rxf5+",
+    "reply": "Ke7",
+    "prompt": "Tốt đen ăn lại ở f5.",
+    "ask": "Nước chiếu nào kéo Vua ra?",
+    "idea": "Xe ăn f5, được tốt e4 giữ nên Vua không ăn lại được.",
+    "why": "Rxf5+! Xe được tốt e4 giữ. Vua đen phải chạy ra giữa bàn.",
+    "need": "Hãy ăn f5 bằng Xe."
+   },
+   {
+    "good": "Qf7+",
+    "reply": "Kd6",
+    "prompt": "Vua chạy về e7.",
+    "ask": "Chiếu tiếp bằng Hậu.",
+    "idea": "Hậu vào f7, có Xe f5 đỡ.",
+    "why": "Qf7+ đẩy Vua sang d6.",
+    "need": "Hãy chiếu bằng Hậu."
+   },
+   {
+    "good": "Rf6+",
+    "prompt": "Vua ở d6.",
+    "ask": "Một nước thí Xe nữa.",
+    "idea": "Xe chiếu ở f6. Nếu Hậu ăn, Hậu bạn ăn lại kèm chiếu.",
+    "why": "Rf6+! Qxf6 thì Qxf6+ thắng Hậu; Kc5 thì Qxb7 và lưới chiếu hết khép lại. Ván đấu kết thúc bằng Qb4 chiếu hết.",
+    "need": "Hãy chiếu bằng Xe."
+   }
+  ],
+  "end": "Đòn tấn công chỉ thành khi quân cuối cùng tham gia. Trước khi tính đòn, hỏi: còn quân nào của mình chưa vào trận?",
+  "take": [
+   "Đưa quân cuối cùng vào trận trước khi tìm đòn kết thúc.",
+   "Vua địch ra giữa bàn: chiếu liên tục, đừng cho nó thời gian."
+  ],
+  "fen": "r2q2r1/pp2n1kp/2p1pp2/4p2Q/4P2N/2PP4/P1P3PP/R4RK1 w - - 0 17",
+  "intro": "Rxf6 Kxf6"
+ }
+]
